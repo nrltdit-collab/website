@@ -1,0 +1,493 @@
+@extends('layouts.frontend')
+@section('title', 'Priority Funding Review | Trust Bridge Funding')
+@section('description', 'Request a priority business funding review and compare tailored funding options. Free eligibility check, soft inquiry, no obligation to accept.')
+@section('canonical', url('offers'))
+@php($minimalChrome = true)
+@section('content')
+@php($pageFaqs = json_decode('[{"q":"Will checking my eligibility in the 60-second form affect my credit score?","a":"No. Submitting your initial pre-qualification request uses a soft credit inquiry only, which has zero impact on your personal or business FICO® score."},{"q":"How are my financing terms and pricing determined?","a":"Rather than quoting generic placeholder numbers upfront, our underwriting team evaluates your actual monthly deposit consistency, time in business, industry profile, and requested capital amount. You receive customized, transparent written offers to review with no obligation to accept."},{"q":"What are the minimum requirements to qualify?","a":"Most programs require at least 6 months of active U.S. business operations, $15,000 or more in average monthly gross deposits into a business bank account, and a personal credit score starting around 500+."},{"q":"How quickly can funds be deposited once approved?","a":"Pre-qualification decisions are commonly issued within 2 business hours. Once you select an offer and complete digital closing verification, funds can be wired to your business checking account the same day or within 24 hours."}]', true))
+<script>window.TBF_FAQS = @json($pageFaqs);</script>
+<script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$item['a']]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
+<section id="prequal-form" class="hero-mesh grid-subtle relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-slate-200/80">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 hero-animate">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200/80 shadow-xs mb-6">
+              <span class="w-2 h-2 rounded-full bg-royal-600"></span>
+              <span class="text-[11px] sm:text-xs font-bold tracking-wide text-navy-900 uppercase">Capital Acceleration Offers</span>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-navy-950 tracking-tight leading-[1.12]">
+              A Clear Path to <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-700 to-royal-500">Tailored Offers</span>
+            </h1>
+            <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              Complete the quick eligibility check to request a priority review and compare tailored commercial funding options. Checking is free, and you are under no obligation to accept an offer.
+            </p>
+            <div class="mt-7 grid grid-cols-3 gap-3 max-w-xl">
+              <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <i data-lucide="zap" class="w-3.5 h-3.5 text-royal-600"></i> Decision Speed
+                </div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">~2 Hours</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-royal-600"></i> Credit Impact
+                </div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">None — Soft Pull</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <i data-lucide="wallet" class="w-3.5 h-3.5 text-royal-600"></i> Funding Range
+                </div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">$5K – $600K</div>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <button type="button" x-on:click="scrollToForm()" class="px-6 py-3.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-display font-bold text-sm shadow-md shadow-royal-600/20 transition inline-flex items-center gap-2 cursor-pointer">
+                <span>Check Eligibility Now</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <a href="tel:8445018662" class="px-6 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-royal-400 text-navy-950 font-display font-bold text-sm transition inline-flex items-center gap-2">
+                <i data-lucide="phone" class="w-4 h-4 text-royal-600"></i>
+                (844) 501-8662
+              </a>
+            </div>
+            <div class="mt-8 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg pt-6 border-t border-slate-200/80">
+              <div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">4.9 / 5</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Verified Client Rating</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-royal-600">$3B+</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Capital Facilitated</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">2 Hrs</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Approval Decisions</div>
+              </div>
+            </div>
+          </div>
+          <!-- Right Column: 60-SECOND AUTO-ADVANCING 8-STEP FUNDING APPLICATION FORM -->
+          <div class="lg:col-span-6 hero-animate">
+            <div class="bg-white rounded-3xl border border-slate-200/95 shadow-2xl shadow-navy-950/10 p-6 sm:p-8 relative overflow-hidden sm:min-h-[470px]">
+              <!-- Top Royal Blue Accent Bar -->
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-navy-900 via-royal-600 to-royal-500"></div>
+
+              <!-- Form Header: Progress Bar, Step Counter & Time Remaining -->
+              <div x-show="!formState.isProcessing && !formState.isCompleted" class="mb-6">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      x-show="formState.step > 1"
+                      x-cloak
+                      x-on:click="prevStep()"
+                      class="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-royal-600 transition cursor-pointer"
+                    >
+                      <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                      <span>Back</span>
+                    </button>
+                    <span x-show="formState.step === 1" class="inline-flex items-center gap-1.5 text-xs font-bold text-royal-600">
+                      <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                      <span>60-Second Eligibility Check</span>
+                    </span>
+                  </div>
+
+                  <span class="text-xs font-bold text-slate-500">
+                    Step <span class="text-navy-950" x-text="formState.step"></span> of 8 &bull;
+                    <span class="text-royal-600" x-text="'~' + secondsRemaining + ' sec left'"></span>
+                  </span>
+                </div>
+
+                <!-- Animated Progress Track -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div
+                    class="h-full bg-gradient-to-r from-royal-700 to-royal-500 rounded-full transition-all duration-300 ease-out"
+                    :style="'width: ' + Math.round((formState.step / 8) * 100) + '%'"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- STEP 1: Funding Amount Needed -->
+              <div x-show="formState.step === 1 && !formState.isProcessing && !formState.isCompleted" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 1 of 7</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
+                  How much business funding do you need?
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <template x-for="opt in stepOptions.amounts" :key="opt.value">
+                    <button
+                      type="button"
+                      x-on:click="selectAndAdvance('amount', opt.value)"
+                      :class="formData.amount === opt.value
+                        ? 'border-royal-600 bg-sky-50 ring-2 ring-royal-600/20 text-navy-950'
+                        : 'border-slate-200 bg-white hover:border-royal-400 hover:bg-slate-50/80 text-navy-950'"
+                      class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between group cursor-pointer"
+                    >
+                      <div>
+                        <div class="font-display font-extrabold text-base sm:text-lg" x-text="opt.label"></div>
+                        <div class="text-xs text-slate-500 mt-0.5" x-text="opt.sub"></div>
+                      </div>
+                      <span
+                        :class="formData.amount === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent group-hover:border-royal-400'"
+                        class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
+                      >
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- STEP 2: Purpose of Funding -->
+              <div x-show="formState.step === 2 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 2 of 7</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
+                  What is the primary purpose of this capital?
+                </h2>
+                <div class="space-y-2.5">
+                  <template x-for="opt in stepOptions.purposes" :key="opt.value">
+                    <button
+                      type="button"
+                      x-on:click="selectAndAdvance('purpose', opt.value)"
+                      :class="formData.purpose === opt.value
+                        ? 'border-royal-600 bg-sky-50 ring-2 ring-royal-600/20'
+                        : 'border-slate-200 bg-white hover:border-royal-400 hover:bg-slate-50/80'"
+                      class="w-full p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 group cursor-pointer"
+                    >
+                      <div class="flex items-center gap-3.5">
+                        <div
+                          :class="formData.purpose === opt.value ? 'bg-royal-600 text-white' : 'bg-blue-50 text-royal-600 group-hover:bg-royal-600 group-hover:text-white'"
+                          class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition"
+                        >
+                          <i :data-lucide="opt.icon" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-display font-bold text-sm sm:text-base text-navy-950" x-text="opt.label"></span>
+                      </div>
+                      <span
+                        :class="formData.purpose === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
+                        class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
+                      >
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- STEP 3: Time in Business -->
+              <div x-show="formState.step === 3 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 3 of 7</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
+                  How long has your business been operating?
+                </h2>
+                <div class="space-y-2.5">
+                  <template x-for="opt in stepOptions.timeInBusiness" :key="opt.value">
+                    <button
+                      type="button"
+                      x-on:click="selectAndAdvance('timeInBusiness', opt.value)"
+                      :class="formData.timeInBusiness === opt.value
+                        ? 'border-royal-600 bg-sky-50 ring-2 ring-royal-600/20'
+                        : 'border-slate-200 bg-white hover:border-royal-400 hover:bg-slate-50/80'"
+                      class="w-full p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 group cursor-pointer"
+                    >
+                      <div>
+                        <div class="font-display font-bold text-sm sm:text-base text-navy-950" x-text="opt.label"></div>
+                        <div class="text-xs text-slate-500" x-text="opt.sub"></div>
+                      </div>
+                      <span
+                        :class="formData.timeInBusiness === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
+                        class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
+                      >
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- STEP 4: Average Monthly Revenue -->
+              <div x-show="formState.step === 4 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 4 of 7</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
+                  What is your average monthly gross revenue?
+                </h2>
+                <div class="space-y-2.5">
+                  <template x-for="opt in stepOptions.monthlyRevenue" :key="opt.value">
+                    <button
+                      type="button"
+                      x-on:click="selectAndAdvance('monthlyRevenue', opt.value)"
+                      :class="formData.monthlyRevenue === opt.value
+                        ? 'border-royal-600 bg-sky-50 ring-2 ring-royal-600/20'
+                        : 'border-slate-200 bg-white hover:border-royal-400 hover:bg-slate-50/80'"
+                      class="w-full p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 group cursor-pointer"
+                    >
+                      <div>
+                        <div class="font-display font-bold text-sm sm:text-base text-navy-950" x-text="opt.label"></div>
+                        <div class="text-xs text-slate-500" x-text="opt.sub"></div>
+                      </div>
+                      <span
+                        :class="formData.monthlyRevenue === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
+                        class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
+                      >
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- STEP 5: Estimated Credit Score -->
+              <div x-show="formState.step === 5 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 5 of 7</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
+                  What is your estimated personal credit score?
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <template x-for="opt in stepOptions.creditScore" :key="opt.value">
+                    <button
+                      type="button"
+                      x-on:click="selectAndAdvance('creditScore', opt.value)"
+                      :class="formData.creditScore === opt.value
+                        ? 'border-royal-600 bg-sky-50 ring-2 ring-royal-600/20'
+                        : 'border-slate-200 bg-white hover:border-royal-400 hover:bg-slate-50/80'"
+                      class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 group cursor-pointer"
+                    >
+                      <div>
+                        <div class="font-display font-extrabold text-base text-navy-950" x-text="opt.label"></div>
+                        <div class="text-xs text-slate-500 mt-0.5" x-text="opt.sub"></div>
+                      </div>
+                      <span
+                        :class="formData.creditScore === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
+                        class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
+                      >
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- STEP 6: Business Entity Type -->
+              <div x-show="formState.step === 6 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 6 of 7</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
+                  What is your business entity structure?
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <template x-for="opt in stepOptions.entityType" :key="opt.value">
+                    <button
+                      type="button"
+                      x-on:click="selectAndAdvance('entityType', opt.value)"
+                      :class="formData.entityType === opt.value
+                        ? 'border-royal-600 bg-sky-50 ring-2 ring-royal-600/20'
+                        : 'border-slate-200 bg-white hover:border-royal-400 hover:bg-slate-50/80'"
+                      class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 group cursor-pointer"
+                    >
+                      <div>
+                        <div class="font-display font-bold text-sm sm:text-base text-navy-950" x-text="opt.label"></div>
+                        <div class="text-xs text-slate-500 mt-0.5" x-text="opt.sub"></div>
+                      </div>
+                      <span
+                        :class="formData.entityType === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
+                        class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
+                      >
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- STEP 7: Industry / Business Sector -->
+              <div x-show="formState.step === 7 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 7 of 7</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
+                  Which industry best describes your business?
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <template x-for="opt in stepOptions.industry" :key="opt.value">
+                    <button
+                      type="button"
+                      x-on:click="selectAndAdvance('industry', opt.value)"
+                      :class="formData.industry === opt.value
+                        ? 'border-royal-600 bg-sky-50 ring-2 ring-royal-600/20'
+                        : 'border-slate-200 bg-white hover:border-royal-400 hover:bg-slate-50/80'"
+                      class="p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between gap-2.5 group cursor-pointer"
+                    >
+                      <div class="flex items-center gap-2.5">
+                        <div
+                          :class="formData.industry === opt.value ? 'bg-royal-600 text-white' : 'bg-blue-50 text-royal-600'"
+                          class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition"
+                        >
+                          <i :data-lucide="opt.icon" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-display font-bold text-xs sm:text-sm text-navy-950" x-text="opt.label"></span>
+                      </div>
+                      <span
+                        :class="formData.industry === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
+                        class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition"
+                      >
+                        <i data-lucide="check" class="w-3 h-3"></i>
+                      </span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- STEP 8: FINAL CONTACT CAPTURE (Business, Name, Email, Mobile)-->
+              <div x-show="formState.step === 8 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold mb-2">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  <span>Profile Complete — Final Step</span>
+                </div>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">
+                  Where should we send your custom funding offers?
+                </h2>
+                <p class="text-xs text-slate-500 mt-1 mb-5">
+                  Reviewing <strong class="text-navy-950" x-text="formData.amount"></strong> for <strong class="text-navy-950" x-text="formData.purpose"></strong>.
+                </p>
+
+                <form x-on:submit.prevent="submitFinalForm($el)" class="space-y-3.5">
+                  @csrf
+                  <x-honeypot />
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Business Legal Name *</label>
+                    <input
+                      type="text"
+                      required
+                      x-model.trim="formData.businessName"
+                      placeholder="e.g. Apex Logistics LLC"
+                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      x-model.trim="formData.fullName"
+                      placeholder="Jordan Vance"
+                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Work Email *</label>
+                      <input
+                        type="email"
+                        required
+                        x-model.trim="formData.email"
+                        placeholder="jordan@company.com"
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                      <input
+                        type="tel"
+                        required
+                        x-model="formData.phone"
+                        x-on:input="formatPhone()"
+                        placeholder="(555) 234-5678"
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  @if (config('services.turnstile.site_key'))
+                  <div class="pt-1">
+                    <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}" data-theme="light"></div>
+                  </div>
+                  @endif
+                  <button
+                    type="submit"
+                    class="w-full mt-2 py-3.5 px-6 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-display font-bold text-sm shadow-md shadow-royal-600/20 hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>See My Custom Funding Offers</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </form>
+              </div>
+
+              <!-- ANIMATED UNDERWRITING SPINNER (1.2 SECONDS) -->
+              <div x-show="formState.isProcessing" x-cloak class="py-14 text-center space-y-4">
+                <div class="w-14 h-14 rounded-full border-4 border-blue-100 border-t-royal-600 animate-spin mx-auto"></div>
+                <h3 class="font-display font-extrabold text-xl text-navy-950">Matching you with direct capital &amp; lending partners...</h3>
+                <p class="text-xs text-slate-500 max-w-xs mx-auto">
+                  Calibrating programs for <span class="font-bold text-navy-950" x-text="formData.businessName || 'your business'"></span> based on cash-flow profile.
+                </p>
+              </div>
+
+              <!-- INSTANT PRE-QUALIFICATION SUMMARY (STRICTLY RATE-FREE) -->
+              <div x-show="formState.isCompleted" x-cloak x-transition.opacity.duration.250ms class="space-y-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                      Pre-Qualification Profile Verified
+                    </span>
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-2">
+                      You're Pre-Qualified, <span x-text="formData.fullName.split(' ')[0]"></span>!
+                    </h3>
+                  </div>
+                  <button type="button" x-on:click="resetForm()" class="text-xs font-bold text-royal-600 hover:underline shrink-0 cursor-pointer">
+                    Edit Answers
+                  </button>
+                </div>
+
+                <!-- Highlighted Approval Capacity Box (NO Rates / NO APRs) -->
+                <div class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 p-5 text-white">
+                  <div class="flex items-center justify-between text-xs text-blue-200">
+                    <span>Estimated Approval Range</span>
+                    <span class="px-2 py-0.5 rounded bg-white/15 text-white font-semibold">As fast as 2 hours</span>
+                  </div>
+                  <div class="font-display font-extrabold text-2xl sm:text-3xl mt-1" x-text="prequalSummary.estimatedRange"></div>
+                  <p class="text-xs text-blue-100 mt-2">
+                    Best Program Match: <strong class="text-white" x-text="prequalSummary.recommendedProgram"></strong>
+                  </p>
+                </div>
+
+                <!-- Submitted Profile Summary Grid -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 grid grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <span class="text-slate-400 block">Business Entity</span>
+                    <span class="font-bold text-navy-950" x-text="formData.businessName + ' (' + formData.entityType + ')'"></span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block">Industry &amp; Tenure</span>
+                    <span class="font-bold text-navy-950" x-text="formData.industry + ' • ' + formData.timeInBusiness"></span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block">Monthly Revenue</span>
+                    <span class="font-bold text-navy-950" x-text="formData.monthlyRevenue"></span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block">Selected Use</span>
+                    <span class="font-bold text-navy-950" x-text="formData.purpose"></span>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-sky-50 border border-blue-200/70 text-xs text-navy-900 leading-relaxed">
+                  A senior funding specialist has received your profile and will reach out to <strong x-text="formData.phone"></strong> and <strong x-text="formData.email"></strong> with tailored written term sheets.
+                </div>
+              </div>
+
+              <!-- Footer Security Lock Note -->
+              <p class="text-[11px] text-slate-400 text-center mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5">
+                <i data-lucide="lock" class="w-3.5 h-3.5 text-royal-600"></i>
+                <span>Soft pull only &bull; Won't affect your credit score &bull; 256-bit SSL encrypted</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="py-10 sm:py-14 bg-white border-b border-slate-100"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[270px]"><img src="{{ asset('images/blog-owner-transport.jpg') }}" alt="A small-business owner planning operations beside a commercial truck" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[270px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">Built around your business</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">One simple check. A focused funding review.</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">Share a few basics about your business. A funding specialist can review your goals and discuss options that may fit your cash flow.</p><button type="button" x-on:click="scrollToForm()" class="mt-5 inline-flex self-start items-center gap-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white px-5 py-3 text-sm font-bold">Start my eligibility check <i data-lucide="arrow-right" class="w-4 h-4"></i></button></div></div></div></section>
+
+<section class="py-14 sm:py-18 bg-slate-50 border-b border-slate-200/80"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center max-w-2xl mx-auto mb-9"><span class="text-xs font-bold uppercase tracking-widest text-royal-600">What to expect</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-2">A straightforward review, built around your needs</h2><p class="text-sm text-slate-600 mt-3">No generic rate tables or obligation to move forward. Review any written offer before making a decision.</p></div><div class="grid md:grid-cols-3 gap-4"><article class="rounded-2xl bg-white border border-slate-200 p-6"><span class="w-10 h-10 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center"><i data-lucide="timer" class="w-5 h-5"></i></span><h3 class="font-display font-bold text-lg text-navy-950 mt-4">Quick eligibility check</h3><p class="text-sm text-slate-600 mt-2 leading-relaxed">Answer a few questions about your business. The initial check is described as a soft inquiry and does not affect your credit score.</p></article><article class="rounded-2xl bg-white border border-slate-200 p-6"><span class="w-10 h-10 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center"><i data-lucide="messages-square" class="w-5 h-5"></i></span><h3 class="font-display font-bold text-lg text-navy-950 mt-4">Dedicated specialist review</h3><p class="text-sm text-slate-600 mt-2 leading-relaxed">Discuss your funding goal, cash flow, and questions with a specialist—without pressure to accept an offer.</p></article><article class="rounded-2xl bg-white border border-slate-200 p-6"><span class="w-10 h-10 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center"><i data-lucide="file-check-2" class="w-5 h-5"></i></span><h3 class="font-display font-bold text-lg text-navy-950 mt-4">Clear written terms</h3><p class="text-sm text-slate-600 mt-2 leading-relaxed">Compare any proposed amount, payment schedule, total obligation, fees, and conditions before deciding.</p></article></div></div></section>
+<section class="py-14 sm:py-18 bg-white border-b border-slate-100"><div class="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-9"><span class="text-xs font-bold uppercase tracking-widest text-royal-600">Simple process</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-2">What happens after you start</h2></div><div class="grid md:grid-cols-3 gap-5"><div class="flex gap-4"><span class="w-10 h-10 rounded-xl bg-navy-950 text-white font-display font-extrabold flex items-center justify-center shrink-0">01</span><div><h3 class="font-display font-bold text-navy-950">Share the basics</h3><p class="text-sm text-slate-600 mt-2">Complete the short eligibility form—about a minute for most business owners.</p></div></div><div class="flex gap-4"><span class="w-10 h-10 rounded-xl bg-royal-600 text-white font-display font-extrabold flex items-center justify-center shrink-0">02</span><div><h3 class="font-display font-bold text-navy-950">Review your profile</h3><p class="text-sm text-slate-600 mt-2">A specialist may follow up to clarify your goals and required documents.</p></div></div><div class="flex gap-4"><span class="w-10 h-10 rounded-xl bg-royal-500 text-white font-display font-extrabold flex items-center justify-center shrink-0">03</span><div><h3 class="font-display font-bold text-navy-950">Compare before deciding</h3><p class="text-sm text-slate-600 mt-2">Review the written terms carefully. There is no obligation to accept an offer.</p></div></div></div><div class="text-center mt-9"><button type="button" x-on:click="scrollToForm()" class="inline-flex items-center gap-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white px-6 py-3.5 text-sm font-bold shadow-md">Start the eligibility check <i data-lucide="arrow-up" class="w-4 h-4"></i></button></div></div></section>
+<section class="py-14 sm:py-16 bg-slate-50 border-b border-slate-200/80"><div class="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-8"><span class="text-xs font-bold uppercase tracking-widest text-royal-600">Questions before you begin</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-2">Frequently asked questions</h2></div><div class="space-y-3"><template x-for="(faq, idx) in faqs" :key="idx"><div class="rounded-2xl border border-slate-200 bg-white overflow-hidden"><button type="button" x-on:click="activeFaq = activeFaq === idx ? null : idx" class="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left"><span class="font-display font-bold text-sm sm:text-base text-navy-950" x-text="faq.q"></span><i data-lucide="chevron-down" class="w-4 h-4 text-royal-600 shrink-0" :class="activeFaq === idx ? 'rotate-180' : ''"></i></button><div x-show="activeFaq === idx" x-collapse class="px-4 sm:px-5 pb-5 text-sm text-slate-600 leading-relaxed" x-text="faq.a"></div></div></template></div><div class="text-center mt-8"><button type="button" x-on:click="scrollToForm()" class="font-bold text-royal-600 hover:text-royal-700 text-sm">Ready to check eligibility? Start here ↑</button></div></div></section>
+
+@endsection

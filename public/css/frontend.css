@@ -1,0 +1,236 @@
+
+    
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #FFFFFF;
+      color: #061021;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .hero-mesh {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(at 88% 12%, rgba(22, 101, 216, 0.11) 0px, transparent 52%),
+        radial-gradient(at 12% 85%, rgba(11, 25, 51, 0.06) 0px, transparent 50%);
+    }
+
+    .grid-subtle {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    }
+
+    input[type="range"].tbf-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].tbf-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+    }
+    input[type="range"].tbf-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #1665D8;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(22, 101, 216, 0.45);
+      margin-top: -8px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].tbf-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    [x-cloak] {
+      display: none !important;
+    }
+  
+
+/* TRUST BRIDGE FUNDING — CENTRAL BRAND COLOR CONTROL PANEL
+   Update LIGHT and DARK values here. All pages use this one stylesheet.
+   Change hex values to recolor buttons, links, backgrounds, text and borders.
+*/
+:root {
+  color-scheme: light;
+  --brand-primary: #1665D8;
+  --brand-primary-hover: #0E4DA4;
+  --brand-accent: #257BF4;
+  --brand-navy: #061021;
+  --brand-navy-mid: #0B1933;
+  --brand-navy-soft: #13284C;
+  --brand-highlight: #F0F6FF;
+  --brand-page: #FFFFFF;
+  --brand-surface: #F8FAFC;
+  --brand-surface-raised: #FFFFFF;
+  --brand-text: #061021;
+  --brand-muted: #475569;
+  --brand-border: #E2E8F0;
+  --brand-header: rgba(255,255,255,.9);
+
+  /* Tailwind color utility mappings */
+  --color-royal-700: var(--brand-primary-hover) !important;
+  --color-royal-600: var(--brand-primary) !important;
+  --color-royal-500: var(--brand-accent) !important;
+  --color-navy-950: var(--brand-navy) !important;
+  --color-navy-900: var(--brand-navy-mid) !important;
+  --color-navy-800: var(--brand-navy-soft) !important;
+  --color-sky-50: var(--brand-highlight) !important;
+  /* Keep white as a true foreground utility; dark card backgrounds are handled below. */
+  --color-white: #FFFFFF !important;
+  --color-slate-50: var(--brand-surface) !important;
+  --color-slate-100: #F1F5F9 !important;
+  --color-slate-200: var(--brand-border) !important;
+  --color-slate-300: #CBD5E1 !important;
+  --color-slate-400: #94A3B8 !important;
+  --color-slate-500: #64748B !important;
+  --color-slate-600: var(--brand-muted) !important;
+  --color-slate-700: #334155 !important;
+  --color-slate-800: #1E293B !important;
+}
+
+/* DARK MODE PALETTE — safe to customize independently from light mode */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-primary: #6EA8FF;
+  --brand-primary-hover: #1D4ED8;
+  --brand-accent: #93C5FD;
+  --brand-navy: #08111F;
+  --brand-navy-mid: #0E1B2C;
+  --brand-navy-soft: #13243A;
+  --brand-highlight: #132842;
+  --brand-page: #08111F;
+  --brand-surface: #0E1B2C;
+  --brand-surface-raised: #122238;
+  --brand-text: #EAF1FB;
+  --brand-muted: #B2C0D2;
+  --brand-border: #26384F;
+  --brand-header: rgba(8,17,31,.92);
+  --color-slate-50: #0E1B2C !important;
+  --color-slate-100: #16263B !important;
+  --color-slate-200: #26384F !important;
+  --color-slate-300: #3D5068 !important;
+  --color-slate-400: #91A2B8 !important;
+  --color-slate-500: #B2C0D2 !important;
+  --color-slate-600: #C4D0E0 !important;
+  --color-slate-700: #D3DEEC !important;
+  --color-slate-800: #EAF1FB !important;
+}
+
+html, body { background: var(--brand-page); color: var(--brand-text); }
+/* Tailwind's embedded starter body rule has the same selector weight, so the dark-mode root must win explicitly. */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color:var(--brand-page) !important;
+  color:var(--brand-text) !important;
+}
+.glass-header { background: var(--brand-header) !important; }
+body { transition: background-color .22s ease, color .22s ease; }
+html[data-theme="dark"] [class~="bg-white"] { background-color: var(--brand-surface-raised) !important; }
+html[data-theme="dark"] [class~="bg-slate-50"],
+html[data-theme="dark"] [class~="bg-slate-100"] { background-color: var(--brand-surface) !important; }
+html[data-theme="dark"] [class~="text-navy-950"],
+html[data-theme="dark"] [class~="text-navy-900"],
+html[data-theme="dark"] [class~="text-slate-900"] { color: var(--brand-text) !important; }
+html[data-theme="dark"] [class~="text-slate-800"],
+html[data-theme="dark"] [class~="text-slate-700"] { color: #D3DEEC !important; }
+html[data-theme="dark"] [class~="text-slate-600"],
+html[data-theme="dark"] [class~="text-slate-500"] { color: var(--brand-muted) !important; }
+html[data-theme="dark"] [class*="border-slate-"] { border-color: var(--brand-border) !important; }
+html[data-theme="dark"] input:not([type="range"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select { background: var(--brand-surface-raised); color: var(--brand-text); border-color: var(--brand-border); }
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #91A2B8; }
+html[data-theme="dark"] .hero-mesh { background-color: #0A1728; }
+html[data-theme="dark"] .grid-subtle {
+  background-image: linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);
+}
+html[data-theme="dark"] .shadow-sm,
+html[data-theme="dark"] .shadow-lg,
+html[data-theme="dark"] .shadow-xl,
+html[data-theme="dark"] .shadow-2xl { --tw-shadow-color: rgba(0,0,0,.42); }
+
+/* Dark-mode surfaces: avoid glaring pastel blocks while keeping hierarchy. */
+html[data-theme="dark"] [class~="bg-blue-50"],
+html[data-theme="dark"] [class~="bg-blue-100"],
+html[data-theme="dark"] [class~="bg-sky-50"],
+html[data-theme="dark"] [class~="bg-sky-50/80"],
+html[data-theme="dark"] [class~="bg-sky-50/90"] { background-color:#14263D !important; }
+html[data-theme="dark"] [class~="bg-slate-50/70"],
+html[data-theme="dark"] [class~="bg-slate-50/80"],
+html[data-theme="dark"] [class~="bg-slate-100/60"],
+html[data-theme="dark"] [class~="bg-slate-100/80"] { background-color:#111F32 !important; }
+html[data-theme="dark"] [class~="bg-red-50"] { background-color:#351D29 !important; }
+html[data-theme="dark"] [class~="bg-blue-500/20"],
+html[data-theme="dark"] [class~="bg-blue-500/25"] { background-color:rgba(59,130,246,.20) !important; }
+html[data-theme="dark"] [class~="bg-emerald-50"] { background-color:#103126 !important; }
+html[data-theme="dark"] [class~="bg-emerald-100"] { background-color:#174333 !important; }
+html[data-theme="dark"] [class~="bg-amber-50"] { background-color:#352B16 !important; }
+html[data-theme="dark"] [class~="bg-slate-50/60"] { background-color:rgba(18,34,56,.72) !important; }
+html[data-theme="dark"] [class~="bg-white/95"],
+html[data-theme="dark"] [class~="bg-white/90"] { background-color:rgba(18,34,56,.94) !important; }
+html[data-theme="dark"] [class~="hover:bg-slate-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-50/70"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-50/80"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-100"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-100/60"]:hover { background-color:#1A2B42 !important; }
+html[data-theme="dark"] [class~="hover:bg-blue-50"]:hover { background-color:#1C3553 !important; }
+html[data-theme="dark"] [class~="border-slate-100"],
+html[data-theme="dark"] [class~="border-slate-300"],
+html[data-theme="dark"] [class~="border-blue-100"],
+html[data-theme="dark"] [class~="border-emerald-200"] { border-color:#2B3E56 !important; }
+html[data-theme="dark"] [class~="text-slate-950"] { color:#F1F5F9 !important; }
+html[data-theme="dark"] [class~="text-blue-700"] { color:#9CC5FF !important; }
+html[data-theme="dark"] [class~="text-red-500"] { color:#FDA4AF !important; }
+html[data-theme="dark"] [class~="hover:bg-sky-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-sky-50/80"]:hover { background-color:#18304C !important; }
+html[data-theme="dark"] [class~="text-royal-700"] { color:#9BC5FF !important; }
+html[data-theme="dark"] [class~="text-emerald-700"] { color:#7EE0B0 !important; }
+html[data-theme="dark"] [class~="text-amber-400"] { color:#F5C96A !important; }
+html[data-theme="dark"] input[type="range"]::-webkit-slider-runnable-track { background:#34465D; }
+html[data-theme="dark"] input[type="range"]::-moz-range-track { background:#34465D; }
+html[data-theme="dark"] .theme-toggle { background:#122238; border-color:#34465D; color:#EAF1FB; }
+html[data-theme="dark"] .theme-toggle:hover { border-color:#6EA8FF; background:#192B43; }
+
+.theme-toggle {
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.65rem .9rem; border:1px solid var(--brand-border); border-radius:999px;
+  background:var(--brand-surface-raised); color:var(--brand-text); font:600 12px Inter,sans-serif;
+  box-shadow:0 4px 16px rgba(6,16,33,.10); cursor:pointer; transition:all .2s ease;
+}
+.theme-toggle:hover { transform:translateY(-1px); border-color:var(--brand-primary); }
+.display-controls {
+  position:fixed; left:18px; bottom:18px; z-index:90;
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.display-controls .theme-toggle { position:static; white-space:nowrap; }
+@media (max-width:640px) {
+  .display-controls { left:10px; bottom:10px; gap:6px; }
+  .display-controls .theme-toggle { padding:.58rem .7rem; font-size:11px; }
+}
+/* Small-phone safeguards for grid/flex min-content sizing (notably contact details). */
+@media (max-width:360px) {
+  .grid > *, .flex > * { min-width:0; }
+  a { overflow-wrap:anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { body,.theme-toggle { transition:none; } }
