@@ -174,21 +174,21 @@ $pageFaqs = [
         <div class="rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-royal-700 p-7 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-xl">
           <div class="max-w-2xl">
             <span class="inline-block px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/30 text-blue-200 text-xs font-bold uppercase tracking-wider mb-4">
-              {{ \App\Models\Setting::value('page_contact_cta_badge') }}
+              {{ \App\Models\Setting::value('cta_badge') }}
             </span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
-              {{ \App\Models\Setting::value('page_contact_cta_title') }}
+              {{ \App\Models\Setting::value('cta_title') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              {{ \App\Models\Setting::value('page_contact_cta_desc') }}
+              {{ \App\Models\Setting::value('cta_desc') }}
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">
             <button type="button" x-on:click="scrollToForm()" class="px-6 py-3.5 rounded-xl bg-white text-navy-950 hover:bg-blue-50 font-display font-bold text-sm text-center transition cursor-pointer">
-              {{ \App\Models\Setting::value('page_contact_cta_btn1') }}
+              {{ \App\Models\Setting::value('cta_btn1') }}
             </button>
             <a href="{{ \App\Models\Setting::phoneHref() }}" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm text-center transition">
-              {{ \App\Models\Setting::value('page_contact_cta_btn2') }}
+              {{ \App\Models\Setting::value('cta_btn2') }}
             </a>
           </div>
         </div>

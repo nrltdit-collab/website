@@ -7,7 +7,9 @@
         'home' => 'home',
         'cards' => 'layout-grid',
         'trust' => 'shield-check',
+        'cta' => 'badge-percent',
         'page_contact' => 'message-square',
+        'page_faq' => 'help-circle',
     ];
     $imageLabels = [
         'header_logo' => 'Header Logo',
@@ -111,7 +113,7 @@
                                 @elseif ($groupKey === 'seo')
                                     Fallback meta tags for pages without their own title or description.
                                 @else
-                                    All headline copy, stats, FAQs, and calls-to-action on the homepage.
+                                    {{ $group['desc'] ?? 'All headline copy, stats, FAQs, and calls-to-action on the homepage.' }}
                                 @endif
                             </p>
                         </div>

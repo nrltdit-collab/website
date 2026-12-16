@@ -1,9 +1,22 @@
 @extends('layouts.frontend')
-@section('title', 'Frequently Asked Questions | Trust Bridge Funding')
-@section('description', 'Answers about eligibility, soft credit pulls, required documents, funding timelines, and how Trust Bridge cash-flow underwriting works.')
+@section('title', \App\Models\Setting::value('page_faq_meta_title'))
+@section('description', \App\Models\Setting::value('page_faq_meta_desc'))
 @section('canonical', url('faq'))
 @section('content')
-@php($pageFaqs = json_decode('[{"q":"Will checking my eligibility in the 60-second form affect my credit score?","a":"No. Submitting your initial pre-qualification request uses a soft credit inquiry only, which has zero impact on your personal or business FICO® score."},{"q":"How are my financing terms and pricing determined?","a":"Rather than quoting generic placeholder numbers upfront, our underwriting team evaluates your actual monthly deposit consistency, time in business, industry profile, and requested capital amount. You receive customized, transparent written offers to review with no obligation to accept."},{"q":"What are the minimum requirements to qualify?","a":"Most programs require at least 6 months of active U.S. business operations, $15,000 or more in average monthly gross deposits into a business bank account, and a personal credit score starting around 500+."},{"q":"How quickly can funds be deposited once approved?","a":"Pre-qualification decisions are commonly issued within 2 business hours. Once you select an offer and complete digital closing verification, funds can be wired to your business checking account the same day or within 24 hours."},{"q":"What documents do I need to apply?","a":"The 60-second form is all you need to start. For final underwriting we typically review your last 3 months of business bank statements and a valid ID. Larger allocations may require 4 months of statements and a YTD profit & loss."},{"q":"How much funding can my business qualify for?","a":"Approvals range from $5,000 to $600,000 depending on your monthly deposits, time in business, and the program selected. Use our estimator for a preliminary range, then complete the 60-second check for a tailored offer."},{"q":"What if my credit score is below 620?","a":"Many of our programs underwrite primarily on cash flow rather than credit score, with personal scores starting around 500+. Your deposit history often matters more than your FICO®."},{"q":"Is there a fee to apply or check eligibility?","a":"No. Checking eligibility and receiving offers is completely free. You only pay if you accept and close on a funding offer."},{"q":"Can startups or businesses under 6 months old apply?","a":"Most direct programs require at least 6 months of operations. If you\'re earlier-stage, complete the form anyway — our partner network may have options for you."},{"q":"How do I repay the funding?","a":"Repayment structures vary by program: daily or weekly remittances for working capital and MCA products, monthly schedules for term loans, and draw-based repayment for lines of credit. Your advisor will detail the exact structure on your written offer."}]', true))
+@php
+$pageFaqs = [
+    ['q' => \App\Models\Setting::value('faq_1_q'), 'a' => \App\Models\Setting::value('faq_1_a')],
+    ['q' => \App\Models\Setting::value('faq_2_q'), 'a' => \App\Models\Setting::value('faq_2_a')],
+    ['q' => \App\Models\Setting::value('faq_3_q'), 'a' => \App\Models\Setting::value('faq_3_a')],
+    ['q' => \App\Models\Setting::value('faq_4_q'), 'a' => \App\Models\Setting::value('faq_4_a')],
+    ['q' => \App\Models\Setting::value('faq_5_q'), 'a' => \App\Models\Setting::value('faq_5_a')],
+    ['q' => \App\Models\Setting::value('faq_6_q'), 'a' => \App\Models\Setting::value('faq_6_a')],
+    ['q' => \App\Models\Setting::value('faq_7_q'), 'a' => \App\Models\Setting::value('faq_7_a')],
+    ['q' => \App\Models\Setting::value('faq_8_q'), 'a' => \App\Models\Setting::value('faq_8_a')],
+    ['q' => \App\Models\Setting::value('faq_9_q'), 'a' => \App\Models\Setting::value('faq_9_a')],
+    ['q' => \App\Models\Setting::value('faq_10_q'), 'a' => \App\Models\Setting::value('faq_10_a')],
+];
+@endphp
 <script>window.TBF_FAQS = @json($pageFaqs);</script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$item['a']]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
 
@@ -15,56 +28,56 @@
             <nav class="flex items-center gap-1.5 text-xs font-medium text-slate-500 mb-5 flex-wrap"><a href="{{ route('frontend.home') }}" class="hover:text-royal-600 transition">Home</a><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i><span class="text-navy-950 font-semibold">FAQ</span></nav>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200/80 shadow-xs mb-6">
               <span class="w-2 h-2 rounded-full bg-royal-600"></span>
-              <span class="text-[11px] sm:text-xs font-bold tracking-wide text-navy-900 uppercase">Underwriting FAQ</span>
+              <span class="text-[11px] sm:text-xs font-bold tracking-wide text-navy-900 uppercase">{{ \App\Models\Setting::value('page_faq_hero_badge') }}</span>
             </div>
             <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-navy-950 tracking-tight leading-[1.12]">
-              Answers, <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-700 to-royal-500">Before You Apply</span>
+              {!! \App\Models\Setting::titleWithHighlight(\App\Models\Setting::value('page_faq_hero_title')) !!}
             </h1>
             <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Everything business owners ask us before completing the 60-second check — eligibility, credit pulls, documents, timelines, and how our cash-flow underwriting actually works.
+              {{ \App\Models\Setting::value('page_faq_hero_desc') }}
             </p>
             <div class="mt-7 grid grid-cols-3 gap-3 max-w-xl">
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
                 <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <i data-lucide="help-circle" class="w-3.5 h-3.5 text-royal-600"></i> Questions Answered
+                  <i data-lucide="help-circle" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_faq_chip1_label') }}
                 </div>
-                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">10</div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ count($pageFaqs) }}</div>
               </div>
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
                 <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <i data-lucide="clock" class="w-3.5 h-3.5 text-royal-600"></i> Avg. Decision
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_faq_chip2_label') }}
                 </div>
-                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">~2 Hours</div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ \App\Models\Setting::value('page_faq_chip2_value') }}</div>
               </div>
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
                 <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-royal-600"></i> Credit Impact
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_faq_chip3_label') }}
                 </div>
-                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">None — Soft Pull</div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ \App\Models\Setting::value('page_faq_chip3_value') }}</div>
               </div>
             </div>
             <div class="mt-7 flex flex-wrap gap-3">
               <button type="button" x-on:click="scrollToForm()" class="px-6 py-3.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-display font-bold text-sm shadow-md shadow-royal-600/20 transition inline-flex items-center gap-2 cursor-pointer">
-                <span>Check Eligibility Now</span>
+                <span>{{ \App\Models\Setting::value('page_faq_hero_btn') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
-              <a href="tel:8445018662" class="px-6 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-royal-400 text-navy-950 font-display font-bold text-sm transition inline-flex items-center gap-2">
+              <a href="{{ \App\Models\Setting::phoneHref() }}" class="px-6 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-royal-400 text-navy-950 font-display font-bold text-sm transition inline-flex items-center gap-2">
                 <i data-lucide="phone" class="w-4 h-4 text-royal-600"></i>
-                (844) 501-8662
+                {{ \App\Models\Setting::value('phone') }}
               </a>
             </div>
             <div class="mt-8 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg pt-6 border-t border-slate-200/80">
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">4.9 / 5</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Verified Client Rating</div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">{{ \App\Models\Setting::value('page_faq_stat1_value') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_faq_stat1_label') }}</div>
               </div>
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-2xl text-royal-600">$3B+</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Capital Facilitated</div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-royal-600">{{ \App\Models\Setting::value('page_faq_stat2_value') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_faq_stat2_label') }}</div>
               </div>
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">2 Hrs</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Approval Decisions</div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">{{ \App\Models\Setting::value('page_faq_stat3_value') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_faq_stat3_label') }}</div>
               </div>
             </div>
           </div>
@@ -486,7 +499,7 @@
         </div>
       </div>
     </section>
-<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-cashflow-planning.jpg') }}" alt="A business owner reviewing cash-flow records" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">Business owners, at work</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">A business owner reviewing cash-flow records</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">Clear answers help owners compare options and decide what makes sense for their next step.</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">How we work <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
+<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-cashflow-planning.jpg') }}" alt="{{ \App\Models\Setting::value('page_faq_band_title') }}" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('page_faq_band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('page_faq_band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{{ \App\Models\Setting::value('page_faq_band_desc') }}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('page_faq_band_link') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
 
 
     <x-trust-strip />
@@ -495,9 +508,9 @@
     <section class="py-16 sm:py-20 lg:py-28 bg-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12 reveal-up">
-          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Complete FAQ</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('page_faq_list_eyebrow') }}</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-            All Frequently Asked Questions
+            {{ \App\Models\Setting::value('page_faq_list_title') }}
           </h2>
         </div>
 
@@ -525,21 +538,21 @@
         <div class="rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-royal-700 p-7 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-xl">
           <div class="max-w-2xl">
             <span class="inline-block px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/30 text-blue-200 text-xs font-bold uppercase tracking-wider mb-4">
-              Capital Acceleration Offer
+              {{ \App\Models\Setting::value('cta_badge') }}
             </span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
-              Priority Same-Day Underwriting + Dedicated Advisor Review
+              {{ \App\Models\Setting::value('cta_title') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Complete the 60-second form today to unlock expedited 2-hour underwriting and a side-by-side comparison of tailored commercial funding options.
+              {{ \App\Models\Setting::value('cta_desc') }}
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">
             <button type="button" x-on:click="scrollToForm()" class="px-6 py-3.5 rounded-xl bg-white text-navy-950 hover:bg-blue-50 font-display font-bold text-sm text-center transition cursor-pointer">
-              Start 60-Second Check
+              {{ \App\Models\Setting::value('cta_btn1') }}
             </button>
-            <a href="tel:8445018662" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm text-center transition">
-              Call (844) 501-8662
+            <a href="{{ \App\Models\Setting::phoneHref() }}" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm text-center transition">
+              {{ \App\Models\Setting::value('cta_btn2') }}
             </a>
           </div>
         </div>
