@@ -5,32 +5,45 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <title>{{ \App\Models\Setting::brandName() }} · CMS</title>
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <body class="font-sans antialiased bg-slate-100 text-navy-950" x-data="{ sidebarOpen: false }">
+        <div class="min-h-screen">
             @include('layouts.navigation')
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow-sm">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+            <div class="lg:pl-64 flex min-h-screen flex-col">
+                <!-- Mobile Top Bar -->
+                <div class="lg:hidden sticky top-0 z-30 flex h-14 items-center justify-between gap-3 bg-navy-950 px-4 text-white shadow-sm">
+                    <a href="{{ route('dashboard') }}" class="font-display font-extrabold text-sm tracking-tight truncate">
+                        {{ \App\Models\Setting::brandName() }}
+                    </a>
+                    <button
+                        type="button"
+                        x-on:click="sidebarOpen = ! sidebarOpen"
+                        class="rounded-lg border border-white/20 p-2 text-white hover:bg-white/10 transition"
+                        aria-label="Toggle navigation"
+                    >
+                        <i data-lucide="menu" class="h-5 w-5"></i>
+                    </button>
+                </div>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                <!-- Page Heading -->
+                @isset($header)
+                    <header class="border-b border-slate-200 bg-white">
+                        <div class="px-4 py-5 sm:px-6 lg:px-8">
+                            {{ $header }}
+                        </div>
+                    </header>
+                @endisset
+
+                <!-- Page Content -->
+                <main class="flex-1">
+                    {{ $slot }}
+                </main>
+            </div>
         </div>
     </body>
 </html>

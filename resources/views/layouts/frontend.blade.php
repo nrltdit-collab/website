@@ -2,10 +2,37 @@
 <html lang="en-US" class="scroll-smooth">
 @php
     $siteUrl = rtrim(config('app.url') ?: request()->getSchemeAndHttpHost(), '/');
-    $seoTitle = trim($__env->yieldContent('title', $seoTitle ?? 'Trust Bridge Funding | Business Funding Options'));
-    $seoDescription = trim($__env->yieldContent('description', $seoDescription ?? 'Explore tailored business funding options with Trust Bridge Funding. Start with a soft-inquiry eligibility check.'));
+    $seoTitle = trim($__env->yieldContent('title', $seoTitle ?? \App\Models\Setting::value('default_title') ?? 'Trust Bridge Funding | Business Funding Options'));
+    $seoDescription = trim($__env->yieldContent('description', $seoDescription ?? \App\Models\Setting::value('default_description') ?? 'Explore tailored business funding options with Trust Bridge Funding. Start with a soft-inquiry eligibility check.'));
     $seoCanonical = trim($__env->yieldContent('canonical', request()->url()));
     $seoImage = trim($__env->yieldContent('og_image', asset('images/blog-owner-shop.jpg')));
+
+    $brandName = \App\Models\Setting::brandName();
+    $brandLines = \App\Models\Setting::brandLines();
+    $headerLogo = \App\Models\Setting::imageUrl('header_logo');
+    $footerLogo = \App\Models\Setting::imageUrl('footer_logo') ?? $headerLogo;
+    $phone = (string) (\App\Models\Setting::value('phone') ?? '');
+    $phoneHref = 'tel:'.preg_replace('/[^0-9+]/', '', $phone);
+    $email = (string) (\App\Models\Setting::value('email') ?? '');
+    $address = (string) (\App\Models\Setting::value('address') ?? '');
+    $footerAbout = (string) (\App\Models\Setting::value('about') ?? '');
+    $footerDisclosure = (string) (\App\Models\Setting::value('disclosure') ?? '');
+    $footerCopyright = (string) (\App\Models\Setting::value('copyright') ?? '');
+    $footerMinimalDisclaimer = (string) (\App\Models\Setting::value('minimal_disclaimer') ?? '');
+
+    $phoneE164 = preg_replace('/\D/', '', $phone);
+    if (strlen($phoneE164) === 10) {
+        $phoneE164 = '+1'.$phoneE164;
+    }
+    $brandLogoJsonLd = $headerLogo ?? asset('images/trust-bridge-mark.svg');
+
+    $socials = [];
+    foreach (['facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'twitter' => 'X', 'instagram' => 'Instagram'] as $socialKey => $socialLabel) {
+        $socialUrl = \App\Models\Setting::value($socialKey);
+        if (filled($socialUrl)) {
+            $socials[] = ['url' => $socialUrl, 'label' => $socialLabel, 'icon' => $socialKey];
+        }
+    }
 @endphp
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,7 +55,11 @@
   <meta name="twitter:title" content="{{ $seoTitle }}">
   <meta name="twitter:description" content="{{ $seoDescription }}">
   <meta name="twitter:image" content="{{ $seoImage }}">
-  <link rel="icon" type="image/svg+xml" href="{{ asset('images/trust-bridge-mark.svg') }}">
+  @if (\App\Models\Setting::imageUrl('favicon'))
+    <link rel="icon" href="{{ \App\Models\Setting::imageUrl('favicon') }}">
+  @else
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/trust-bridge-mark.svg') }}">
+  @endif
   @fonts
   @vite(['resources/css/app.css', 'resources/js/app.js'])
   @if (config('services.turnstile.site_key'))
@@ -37,8 +68,8 @@
   <script type="application/ld+json">{!! json_encode([
     '@context' => 'https://schema.org',
     '@graph' => [
-      ['@type'=>'Organization','@id'=>$siteUrl.'/#organization','name'=>'Trust Bridge Funding','url'=>$siteUrl,'logo'=>asset('images/trust-bridge-mark.svg'),'telephone'=>'+1-844-501-8662','email'=>'funding@trustbridgefunding.com','address'=>['@type'=>'PostalAddress','streetAddress'=>'270 Madison Ave, Suite 1406','addressLocality'=>'New York','addressRegion'=>'NY','postalCode'=>'10016','addressCountry'=>'US']],
-      ['@type'=>'FinancialService','@id'=>$siteUrl.'/#financial-service','name'=>'Trust Bridge Funding','url'=>$siteUrl,'provider'=>['@id'=>$siteUrl.'/#organization'],'areaServed'=>['@type'=>'Country','name'=>'United States'],'telephone'=>'+1-844-501-8662'],
+      ['@type'=>'Organization','@id'=>$siteUrl.'/#organization','name'=>$brandName,'url'=>$siteUrl,'logo'=>$brandLogoJsonLd,'telephone'=>$phoneE164,'email'=>$email,'address'=>['@type'=>'PostalAddress','streetAddress'=>$address,'addressCountry'=>'US']],
+      ['@type'=>'FinancialService','@id'=>$siteUrl.'/#financial-service','name'=>$brandName,'url'=>$siteUrl,'provider'=>['@id'=>$siteUrl.'/#organization'],'areaServed'=>['@type'=>'Country','name'=>'United States'],'telephone'=>$phoneE164],
       ['@type'=>'WebSite','@id'=>$siteUrl.'/#website','url'=>$siteUrl.'/','name'=>'Trust Bridge Funding','publisher'=>['@id'=>$siteUrl.'/#organization'],'inLanguage'=>'en-US'],
       ['@type'=>'WebPage','@id'=>$seoCanonical.'#webpage','url'=>$seoCanonical,'name'=>$seoTitle,'description'=>$seoDescription,'isPartOf'=>['@id'=>$siteUrl.'/#website'],'about'=>['@id'=>$siteUrl.'/#financial-service'],'inLanguage'=>'en-US','speakable'=>['@type'=>'SpeakableSpecification','cssSelector'=>['h1','.seo-summary']]]
     ]
@@ -73,11 +104,15 @@
 <header class="sticky top-0 z-40 glass-header border-b border-slate-200/80">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 shrink-0" aria-label="Trust Bridge Funding">
+        @if ($headerLogo)
+          <img src="{{ $headerLogo }}" alt="{{ $brandName }}" class="h-10 w-auto max-w-[190px] object-contain" />
+        @else
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 via-royal-700 to-royal-500 flex items-center justify-center text-white shadow-sm">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17V9a7 7 0 0 1 14 0v8"/><path d="M9 17v-5a3 3 0 0 1 6 0v5"/></svg>
-        </div><div><span class="font-display font-extrabold text-[18px] tracking-tight text-navy-950 block leading-none">TRUST BRIDGE</span><span class="text-[10px] font-bold tracking-[0.22em] text-royal-600 uppercase mt-1 block">Funding</span></div>
+        </div><div><span class="font-display font-extrabold text-[18px] tracking-tight text-navy-950 block leading-none">{{ $brandLines[0] }}</span><span class="text-[10px] font-bold tracking-[0.22em] text-royal-600 uppercase mt-1 block">{{ $brandLines[1] }}</span></div>
+        @endif
       </div>
-      <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-500"><i data-lucide="lock" class="w-4 h-4 text-royal-600"></i> Secure eligibility check <span class="text-slate-300">·</span> Soft inquiry</div>
+      <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-500"><i data-lucide="lock" class="w-4 h-4 text-royal-600"></i> {{ \App\Models\Setting::value('trust_note') }}</div>
       <a href="#prequal-form" class="inline-flex items-center gap-2 rounded-full bg-royal-600 hover:bg-royal-700 text-white px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition">Check Eligibility <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
   </header>
@@ -87,12 +122,12 @@
     <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
       <div class="flex items-center gap-2 truncate">
         <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shrink-0"></span>
-        <span class="truncate">Same-day funding decisions — <strong class="text-white font-semibold">Soft credit pull only</strong></span>
+        <span class="truncate">{!! \App\Models\Setting::boldText(\App\Models\Setting::value('announcement') ?? '', 'text-white font-semibold') !!}</span>
       </div>
       <div class="hidden sm:flex items-center gap-5 shrink-0 font-medium">
-        <a href="tel:8445018662" class="hover:text-white transition inline-flex items-center gap-1.5">
+        <a href="{{ $phoneHref }}" class="hover:text-white transition inline-flex items-center gap-1.5">
           <i data-lucide="phone" class="w-3.5 h-3.5 text-blue-400"></i>
-          (844) 501-8662
+          {{ $phone }}
         </a>
         <a href="{{ route('login') }}" class="hover:text-white transition">Client Portal</a>
       </div>
@@ -108,7 +143,10 @@
       <div class="flex items-center justify-between h-[76px]">
 
         <!-- Brand Wordmark -->
-        <a href="{{ route('frontend.home') }}" class="flex items-center gap-3 group shrink-0">
+        <a href="{{ route('frontend.home') }}" class="flex items-center gap-3 group shrink-0" aria-label="{{ $brandName }}">
+          @if ($headerLogo)
+            <img src="{{ $headerLogo }}" alt="{{ $brandName }}" class="h-10 w-auto max-w-[200px] object-contain" />
+          @else
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 via-royal-700 to-royal-500 flex items-center justify-center text-white shadow-sm group-hover:shadow-md transition">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 17h18"/>
@@ -117,9 +155,10 @@
             </svg>
           </div>
           <div>
-            <span class="font-display font-extrabold text-[19px] tracking-tight text-navy-950 block leading-none">TRUST BRIDGE</span>
-            <span class="text-[10px] font-bold tracking-[0.24em] text-royal-600 uppercase mt-1 block">Funding</span>
+            <span class="font-display font-extrabold text-[19px] tracking-tight text-navy-950 block leading-none">{{ $brandLines[0] }}</span>
+            <span class="text-[10px] font-bold tracking-[0.24em] text-royal-600 uppercase mt-1 block">{{ $brandLines[1] }}</span>
           </div>
+          @endif
         </a>
 
         <!-- Desktop Primary Navigation -->
@@ -372,8 +411,8 @@
           <button type="button" x-on:click="mobileMenu = false; scrollToForm()" class="w-full py-3 rounded-xl bg-royal-600 text-white text-center text-sm font-bold shadow-sm">
             Start 60-Second Application &rarr;
           </button>
-          <a href="tel:8445018662" class="w-full py-2.5 rounded-xl border border-slate-200 text-navy-950 text-center text-xs font-bold">
-            Call (844) 501-8662
+          <a href="{{ $phoneHref }}" class="w-full py-2.5 rounded-xl border border-slate-200 text-navy-950 text-center text-xs font-bold">
+            Call {{ $phone }}
           </a>
         </div>
       </div>
@@ -382,13 +421,16 @@
 @endif
 @yield('content')
 @if(!empty($minimalChrome))
-<footer class="bg-navy-950 text-slate-400 py-7 border-t border-white/10"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs"><span>© 2026 Trust Bridge Funding LLC. All Rights Reserved.</span><div class="flex flex-wrap justify-center gap-4"><a href="{{ route('frontend.privacy') }}" class="hover:text-white">Privacy</a><a href="{{ route('frontend.terms') }}" class="hover:text-white">Terms</a><a href="{{ route('frontend.commercial_financing_disclosure') }}" class="hover:text-white">Financing Disclosure</a><a href="{{ route('frontend.state_disclosures') }}" class="hover:text-white">State Disclosures</a></div></div><p class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-4 text-[10px] leading-relaxed text-slate-500">Eligibility and estimated timing are not guarantees. Any financing is subject to verification, underwriting, partner requirements, and final written agreements.</p></footer>
+<footer class="bg-navy-950 text-slate-400 py-7 border-t border-white/10"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs"><span>{{ $footerCopyright }}</span><div class="flex flex-wrap justify-center gap-4"><a href="{{ route('frontend.privacy') }}" class="hover:text-white">Privacy</a><a href="{{ route('frontend.terms') }}" class="hover:text-white">Terms</a><a href="{{ route('frontend.commercial_financing_disclosure') }}" class="hover:text-white">Financing Disclosure</a><a href="{{ route('frontend.state_disclosures') }}" class="hover:text-white">State Disclosures</a></div></div><p class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-4 text-[10px] leading-relaxed text-slate-500">{{ $footerMinimalDisclaimer }}</p></footer>
 @else
 <footer class="bg-navy-950 text-slate-400 pt-16 pb-12 border-t border-white/10 mt-auto">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <div class="lg:col-span-4">
-          <a href="{{ route('frontend.home') }}" class="flex items-center gap-3">
+          <a href="{{ route('frontend.home') }}" class="flex items-center gap-3" aria-label="{{ $brandName }}">
+            @if ($footerLogo)
+              <img src="{{ $footerLogo }}" alt="{{ $brandName }}" class="h-10 w-auto max-w-[200px] object-contain" />
+            @else
             <div class="w-9 h-9 rounded-xl bg-royal-600 flex items-center justify-center text-white">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 17h18"/>
@@ -397,13 +439,29 @@
               </svg>
             </div>
             <div>
-              <span class="font-display font-extrabold text-lg tracking-tight text-white block leading-none">TRUST BRIDGE</span>
-              <span class="text-[10px] font-bold tracking-[0.22em] text-blue-400 uppercase mt-1 block">Funding</span>
+              <span class="font-display font-extrabold text-lg tracking-tight text-white block leading-none">{{ $brandLines[0] }}</span>
+              <span class="text-[10px] font-bold tracking-[0.22em] text-blue-400 uppercase mt-1 block">{{ $brandLines[1] }}</span>
             </div>
+            @endif
           </a>
           <p class="mt-4 text-xs leading-relaxed text-slate-400 max-w-sm">
-            Streamlined commercial financing solutions designed for small and mid-sized U.S. businesses. Fast underwriting, transparent terms, and dedicated capital specialists.
+            {{ $footerAbout }}
           </p>
+          @if (count($socials))
+            <div class="mt-4 flex items-center gap-2.5">
+              @foreach ($socials as $social)
+                <a
+                  href="{{ $social['url'] }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-9 h-9 rounded-lg bg-white/10 hover:bg-royal-600 text-slate-300 hover:text-white flex items-center justify-center transition"
+                  aria-label="{{ $social['label'] }}"
+                >
+                  <i data-lucide="{{ $social['icon'] }}" class="w-4 h-4"></i>
+                </a>
+              @endforeach
+            </div>
+          @endif
         </div>
 
         <div class="lg:col-span-3">
@@ -432,16 +490,16 @@
 
         <div class="lg:col-span-3">
           <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Corporate Offices</h4>
-          <ul class="space-y-3 text-xs"><li><strong class="text-slate-200 block">Corporate Office</strong>270 Madison Ave, Suite 1406, New York, NY 10016</li></ul>
+          <ul class="space-y-3 text-xs"><li><strong class="text-slate-200 block">Corporate Office</strong>{{ $address }}</li></ul>
         </div>
       </div>
 
       <div class="pt-8 text-[11px] leading-relaxed text-slate-500 space-y-3">
         <p>
-          <strong>Commercial Financing Disclosure:</strong> Trust Bridge Funding provides direct commercial financing solutions and access to a curated network of institutional funding partners. Submitting a pre-qualification request involves a soft credit inquiry only and will not impact your personal credit score. Final approval amounts, repayment structures, and commercial terms are subject to formal underwriting verification of business bank statements and entity standing.
+          <strong>Commercial Financing Disclosure:</strong> {{ $footerDisclosure }}
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 text-slate-400">
-          <span>&copy; 2026 Trust Bridge Funding LLC. All Rights Reserved.</span>
+          <span>{{ $footerCopyright }}</span>
           <div class="flex gap-5">
             <a href="{{ route('frontend.privacy') }}" class="hover:text-white transition">Privacy Policy</a>
             <a href="{{ route('frontend.terms') }}" class="hover:text-white transition">Terms of Use</a>
