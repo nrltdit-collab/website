@@ -1,0 +1,181 @@
+<?php
+
+use App\Models\Setting;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+
+uses(RefreshDatabase::class);
+
+/**
+ * Build a payload containing every required text setting.
+ *
+ * @param  array<string, string>  $overrides
+ * @return array<string, string>
+ */
+function settingsPayload(array $overrides = []): array
+{
+    $settings = [];
+
+    foreach (Setting::fields() as $key => $field) {
+        if (($field['type'] ?? 'text') === 'image') {
+            continue;
+        }
+
+        if ($field['required'] ?? false) {
+            $settings[$key] = (string) ($field['default'] ?? '');
+        }
+    }
+
+    return array_merge($settings, $overrides);
+}
+
+it('redirects guests away from the settings screen', function () {
+    $this->get(route('settings.edit'))->assertRedirect(route('login'));
+
+    $this->post(route('settings.update'), ['settings' => []])->assertRedirect(route('login'));
+});
+
+it('renders the settings screen for authenticated users', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('settings.edit'))
+        ->assertOk()
+        ->assertSee('Branding & Header')
+        ->assertSee('Header Logo')
+        ->assertSee('Homepage');
+});
+
+it('falls back to schema defaults when no rows exist', function () {
+    expect(Setting::value('site_name'))->toBe('Trust Bridge Funding')
+        ->and(Setting::value('phone'))->toBe('(844) 501-8662')
+        ->and(Setting::value('hero_title'))->toBe('Get Pre-Qualified for [[$5K – $600K]] in 60 Seconds.')
+        ->and(Setting::imageUrl('header_logo'))->toBeNull();
+});
+
+it('persists updated settings and reflects them on the homepage', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => settingsPayload([
+                'site_name' => 'Summit Capital Partners',
+                'hero_title' => 'Fresh Hero Headline',
+                'phone' => '(555) 100-2000',
+            ]),
+        ])
+        ->assertRedirect(route('settings.edit'))
+        ->assertSessionHas('status', 'settings-updated');
+
+    expect(Setting::value('site_name'))->toBe('Summit Capital Partners')
+        ->and(Setting::value('hero_title'))->toBe('Fresh Hero Headline')
+        ->and(Setting::value('phone'))->toBe('(555) 100-2000');
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('Fresh Hero Headline')
+        ->assertSee('(555) 100-2000');
+});
+
+it('requires the mandatory settings to be filled', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => [
+                'site_name' => '',
+                'phone' => '',
+                'email' => '',
+                'hero_title' => '',
+            ],
+        ])
+        ->assertSessionHasErrors([
+            'settings.site_name',
+            'settings.phone',
+            'settings.email',
+            'settings.hero_title',
+        ]);
+
+    expect(Setting::value('site_name'))->toBe('Trust Bridge Funding');
+});
+
+it('validates social link fields as urls', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => settingsPayload(['facebook' => 'not-a-url']),
+        ])
+        ->assertSessionHasErrors('settings.facebook');
+});
+
+it('uploads a header logo and reflects it on the homepage', function () {
+    Storage::fake('public');
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => settingsPayload(),
+            'files' => [
+                'header_logo' => UploadedFile::fake()->image('logo.png', 200, 80),
+            ],
+        ])
+        ->assertRedirect(route('settings.edit'))
+        ->assertSessionMissing('errors');
+
+    $path = Setting::value('header_logo');
+
+    expect($path)->not->toBeNull();
+    Storage::disk('public')->assertExists($path);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('/storage/'.$path, false);
+});
+
+it('removes an uploaded logo when the remove flag is sent', function () {
+    Storage::fake('public');
+    $user = User::factory()->create();
+    $path = UploadedFile::fake()->image('old.png')->store('logos', 'public');
+    Setting::setValue('header_logo', $path);
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => settingsPayload(),
+            'remove' => ['header_logo' => '1'],
+        ])
+        ->assertRedirect(route('settings.edit'))
+        ->assertSessionMissing('errors');
+
+    expect(Setting::value('header_logo'))->toBeNull();
+    Storage::disk('public')->assertMissing($path);
+});
+
+it('rejects non-image logo uploads', function () {
+    Storage::fake('public');
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => settingsPayload(),
+            'files' => [
+                'favicon' => UploadedFile::fake()->create('notes.pdf', 10, 'application/pdf'),
+            ],
+        ])
+        ->assertSessionHasErrors('files.favicon');
+
+    expect(Setting::value('favicon'))->toBeNull();
+});
+
+it('renders the gradient highlight and bold markers in homepage copy', function () {
+    expect(Setting::titleWithHighlight('Get [[$5K]] now'))
+        ->toContain('<span class="text-transparent bg-clip-text')
+        ->toContain('$5K');
+
+    expect(Setting::boldText('with **zero obligation** today'))
+        ->toContain('<strong class="text-navy-950 font-semibold">zero obligation</strong>');
+
+    expect(Setting::boldText('<script>alert(1)</script>'))->not->toContain('<script>');
+});

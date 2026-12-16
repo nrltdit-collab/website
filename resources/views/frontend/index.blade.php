@@ -1,9 +1,14 @@
 @extends('layouts.frontend')
-@section('title', 'Trust Bridge Funding | 60-Second Business Funding Pre-Qualification ($5K–$600K)')
-@section('description', 'Get pre-qualified for $5K–$600K in business funding in 60 seconds. Soft credit pull only, decisions in as little as 2 hours, same-day wire funding.')
+@section('title', \App\Models\Setting::value('seo_title'))
+@section('description', \App\Models\Setting::value('seo_description'))
 @section('canonical', url('/'))
 @section('content')
-@php($pageFaqs = json_decode('[{"q":"Will checking my eligibility in the 60-second form affect my credit score?","a":"No. Submitting your initial pre-qualification request uses a soft credit inquiry only, which has zero impact on your personal or business FICO® score."},{"q":"How are my financing terms and pricing determined?","a":"Rather than quoting generic placeholder numbers upfront, our underwriting team evaluates your actual monthly deposit consistency, time in business, industry profile, and requested capital amount. You receive customized, transparent written offers to review with no obligation to accept."},{"q":"What are the minimum requirements to qualify?","a":"Most programs require at least 6 months of active U.S. business operations, $15,000 or more in average monthly gross deposits into a business bank account, and a personal credit score starting around 500+."},{"q":"How quickly can funds be deposited once approved?","a":"Pre-qualification decisions are commonly issued within 2 business hours. Once you select an offer and complete digital closing verification, funds can be wired to your business checking account the same day or within 24 hours."}]', true))
+@php($pageFaqs = [
+    ['q' => \App\Models\Setting::value('faq_1_q'), 'a' => \App\Models\Setting::value('faq_1_a')],
+    ['q' => \App\Models\Setting::value('faq_2_q'), 'a' => \App\Models\Setting::value('faq_2_a')],
+    ['q' => \App\Models\Setting::value('faq_3_q'), 'a' => \App\Models\Setting::value('faq_3_a')],
+    ['q' => \App\Models\Setting::value('faq_4_q'), 'a' => \App\Models\Setting::value('faq_4_a')],
+])
 <script>window.TBF_FAQS = @json($pageFaqs);</script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$item['a']]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
 
@@ -16,44 +21,44 @@
           <div class="lg:col-span-6 hero-animate">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200/80 shadow-xs mb-6">
               <span class="w-2 h-2 rounded-full bg-royal-600"></span>
-              <span class="text-[11px] sm:text-xs font-bold tracking-wide text-navy-900 uppercase">Direct Capital &amp; Institutional Funding Network</span>
+              <span class="text-[11px] sm:text-xs font-bold tracking-wide text-navy-900 uppercase">{{ \App\Models\Setting::value('hero_badge') }}</span>
             </div>
 
             <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-navy-950 tracking-tight leading-[1.12]">
-              Get Pre-Qualified for <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-700 to-royal-500">$5K – $600K</span> in 60 Seconds.
+              {!! \App\Models\Setting::titleWithHighlight(\App\Models\Setting::value('hero_title') ?? '') !!}
             </h1>
 
             <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Answer 7 quick questions about your business cash flow. Receive custom-underwritten commercial funding offers in as little as 2 hours—with <strong class="text-navy-950 font-semibold">zero obligation</strong> and <strong class="text-navy-950 font-semibold">no hard credit pull</strong>.
+              {!! \App\Models\Setting::boldText(\App\Models\Setting::value('hero_subtitle') ?? '') !!}
             </p>
 
             <!-- Trust & Qualification Highlights -->
             <div class="mt-7 bg-white/95 border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs max-w-xl">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Why Business Owners Choose Trust Bridge</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">{{ \App\Models\Setting::value('trust_heading') }}</p>
               <div class="grid sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-slate-700">
                 <div class="flex items-center gap-2.5">
                   <span class="w-5 h-5 rounded-full bg-blue-100 text-royal-600 flex items-center justify-center shrink-0">
                     <i data-lucide="check" class="w-3.5 h-3.5"></i>
                   </span>
-                  <span>6+ Months in Business</span>
+                  <span>{{ \App\Models\Setting::value('trust_item_1') }}</span>
                 </div>
                 <div class="flex items-center gap-2.5">
                   <span class="w-5 h-5 rounded-full bg-blue-100 text-royal-600 flex items-center justify-center shrink-0">
                     <i data-lucide="check" class="w-3.5 h-3.5"></i>
                   </span>
-                  <span>$15,000+ Monthly Revenue</span>
+                  <span>{{ \App\Models\Setting::value('trust_item_2') }}</span>
                 </div>
                 <div class="flex items-center gap-2.5">
                   <span class="w-5 h-5 rounded-full bg-blue-100 text-royal-600 flex items-center justify-center shrink-0">
                     <i data-lucide="check" class="w-3.5 h-3.5"></i>
                   </span>
-                  <span>No Collateral Required</span>
+                  <span>{{ \App\Models\Setting::value('trust_item_3') }}</span>
                 </div>
                 <div class="flex items-center gap-2.5">
                   <span class="w-5 h-5 rounded-full bg-blue-100 text-royal-600 flex items-center justify-center shrink-0">
                     <i data-lucide="check" class="w-3.5 h-3.5"></i>
                   </span>
-                  <span>Same-Day Wire Funding</span>
+                  <span>{{ \App\Models\Setting::value('trust_item_4') }}</span>
                 </div>
               </div>
             </div>
@@ -61,16 +66,16 @@
             <!-- Key Social Proof Metrics -->
             <div class="mt-8 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg pt-6 border-t border-slate-200/80">
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-3xl text-navy-950">4.9 / 5</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Verified Client Rating</div>
+                <div class="font-display font-extrabold text-xl sm:text-3xl text-navy-950">{{ \App\Models\Setting::value('stat_1_value') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('stat_1_label') }}</div>
               </div>
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-3xl text-royal-600">$3B+</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Capital Facilitated</div>
+                <div class="font-display font-extrabold text-xl sm:text-3xl text-royal-600">{{ \App\Models\Setting::value('stat_2_value') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('stat_2_label') }}</div>
               </div>
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-3xl text-navy-950">2 Hrs</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Approval Decisions</div>
+                <div class="font-display font-extrabold text-xl sm:text-3xl text-navy-950">{{ \App\Models\Setting::value('stat_3_value') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('stat_3_label') }}</div>
               </div>
             </div>
           </div>
@@ -493,7 +498,7 @@
         </div>
       </div>
     </section>
-<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-shop.jpg') }}" alt="A small-business owner reviewing the day’s operations" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">Business owners, at work</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">A small-business owner reviewing the day’s operations</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">The best funding conversations start with understanding the people and plans behind the business.</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">How we work <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
+<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-shop.jpg') }}" alt="A small-business owner reviewing the day’s operations" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{{ \App\Models\Setting::value('band_desc') }}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('band_cta') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
 
 
     <!-- Social Proof & Institutional Trust Strip -->
@@ -508,13 +513,13 @@
               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
             </div>
-            <span class="text-xs font-bold text-navy-950">Trusted by 55,000+ Small Businesses &amp; Institutional Partners</span>
+            <span class="text-xs font-bold text-navy-950">{{ \App\Models\Setting::value('proof_line') }}</span>
           </div>
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-4 sm:gap-9 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-slate-400 w-full sm:w-auto">
-            <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-royal-600 shrink-0"></i> AICPA SOC 2</span>
-            <span class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-royal-600 shrink-0"></i> BBB Accredited A+</span>
-            <span class="flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-royal-600 shrink-0"></i> $3B+ Funded</span>
-            <span class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-royal-600 shrink-0"></i> Bank-Grade Security</span>
+            <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-royal-600 shrink-0"></i> {{ \App\Models\Setting::value('proof_badge_1') }}</span>
+            <span class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-royal-600 shrink-0"></i> {{ \App\Models\Setting::value('proof_badge_2') }}</span>
+            <span class="flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-royal-600 shrink-0"></i> {{ \App\Models\Setting::value('proof_badge_3') }}</span>
+            <span class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-royal-600 shrink-0"></i> {{ \App\Models\Setting::value('proof_badge_4') }}</span>
           </div>
         </div>
       </div>
@@ -525,36 +530,36 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal-up">
           <div class="max-w-2xl">
-            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Streamlined Underwriting</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('how_eyebrow') }}</span>
             <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-              From 60-Second Form to Funded Account in 3 Steps
+              {{ \App\Models\Setting::value('how_title') }}
             </h2>
           </div>
           <p class="text-sm text-slate-600 max-w-md">
-            When traditional banks slow you down with months of paperwork, Trust Bridge Funding blends real-time cash-flow data with dedicated advisors.
+            {{ \App\Models\Setting::value('how_intro') }}
           </p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-navy-950 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">01</span>
-            <h3 class="font-display font-bold text-xl text-navy-950">Complete the 60-Second Form</h3>
+            <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('how_step_1_title') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              Answer 7 quick questions about your revenue and capital goals. Checking your eligibility utilizes a soft credit inquiry only—zero impact on your FICO score.
+              {{ \App\Models\Setting::value('how_step_1_desc') }}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-600 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">02</span>
-            <h3 class="font-display font-bold text-xl text-navy-950">Compare Custom Offers in ~2 Hours</h3>
+            <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('how_step_2_title') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              A senior funding specialist reviews your last 3 months of business bank statements and walks you through tailored term sheets with full transparency.
+              {{ \App\Models\Setting::value('how_step_2_desc') }}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-500 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">03</span>
-            <h3 class="font-display font-bold text-xl text-navy-950">Receive Funds Same Day</h3>
+            <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('how_step_3_title') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              Sign your digital closing agreement and receive capital via direct ACH or FedWire into your business checking account—often the very same business day.
+              {{ \App\Models\Setting::value('how_step_3_desc') }}
             </p>
           </div>
         </div>
@@ -565,12 +570,12 @@
     <section id="funding-options" class="py-16 sm:py-20 lg:py-28 bg-white">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-14 reveal-up">
-          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Tailored Capital Programs</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('fund_eyebrow') }}</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-            The Right Funding Option for Every Stage of Growth
+            {{ \App\Models\Setting::value('fund_title') }}
           </h2>
           <p class="mt-4 text-slate-600 text-sm sm:text-lg leading-relaxed">
-            Select any financing program below to pre-load your 60-second eligibility check with custom terms built around your business deposits.
+            {{ \App\Models\Setting::value('fund_intro') }}
           </p>
         </div>
 
@@ -806,12 +811,12 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-5 reveal-up">
-            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Cash-Flow Underwriting Model</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('calc_eyebrow') }}</span>
             <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-              Estimate Your Business Borrowing Capacity
+              {{ \App\Models\Setting::value('calc_title') }}
             </h2>
             <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Unlike traditional banks that rely solely on rigid credit formulas, we evaluate your gross monthly deposits and operational momentum. Adjust your figures to preview your estimated funding range—with zero generic rates guessed upfront.
+              {{ \App\Models\Setting::value('calc_desc') }}
             </p>
             <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-3.5">
               <i data-lucide="info" class="w-5 h-5 text-royal-600 shrink-0 mt-0.5"></i>
@@ -901,9 +906,9 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal-up">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Sector Expertise</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-400">{{ \App\Models\Setting::value('ind_eyebrow') }}</span>
             <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-2 tracking-tight">
-              Built for 1,000+ Small Business Industries
+              {{ \App\Models\Setting::value('ind_title') }}
             </h2>
           </div>
           <a href="{{ route('frontend.industries.restaurants') }}" class="inline-flex items-center gap-2 text-sm font-bold text-blue-300 hover:text-white transition">
@@ -961,9 +966,9 @@
     <section class="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-100">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
-          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Funded Business Stories</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('test_eyebrow') }}</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-            Trusted by Growth-Focused Business Owners
+            {{ \App\Models\Setting::value('test_title') }}
           </h2>
         </div>
 
@@ -1025,21 +1030,21 @@
         <div class="rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-royal-700 p-7 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-xl">
           <div class="max-w-2xl">
             <span class="inline-block px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/30 text-blue-200 text-xs font-bold uppercase tracking-wider mb-4">
-              Capital Acceleration Offer
+              {{ \App\Models\Setting::value('cta_badge') }}
             </span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
-              Priority Same-Day Underwriting + Dedicated Advisor Review
+              {{ \App\Models\Setting::value('cta_title') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Complete the 60-second form today to unlock expedited 2-hour underwriting and a side-by-side comparison of tailored commercial funding options.
+              {{ \App\Models\Setting::value('cta_desc') }}
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">
             <button type="button" x-on:click="scrollToForm()" class="px-6 py-3.5 rounded-xl bg-white text-navy-950 hover:bg-blue-50 font-display font-bold text-sm text-center transition cursor-pointer">
-              Start 60-Second Check
+              {{ \App\Models\Setting::value('cta_btn_primary') }}
             </button>
-            <a href="tel:8445018662" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm text-center transition">
-              Call (844) 501-8662
+            <a href="{{ \App\Models\Setting::phoneHref() }}" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm text-center transition">
+              Call {{ \App\Models\Setting::value('phone') }}
             </a>
           </div>
         </div>
@@ -1050,9 +1055,9 @@
     <section class="py-16 sm:py-20 lg:py-28 bg-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12 reveal-up">
-          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Common Questions</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('faq_eyebrow') }}</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-            Frequently Asked Questions
+            {{ \App\Models\Setting::value('faq_title') }}
           </h2>
         </div>
 
@@ -1079,21 +1084,21 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="rounded-3xl bg-white border border-slate-200 p-8 sm:p-12 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7">
-            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Direct Underwriting Desk</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('contact_eyebrow') }}</span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-2 tracking-tight">
-              Prefer to Speak With a Funding Specialist First?
+              {{ \App\Models\Setting::value('contact_title') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Our commercial capital advisors are available Monday–Friday, 8:30 AM – 7:00 PM EST to help structure the right financing solution for your business.
+              {{ \App\Models\Setting::value('contact_desc') }}
             </p>
             <div class="mt-6 flex flex-wrap gap-6 text-sm">
-              <a href="tel:8445018662" class="inline-flex items-center gap-2.5 font-bold text-navy-950 hover:text-royal-600 transition">
+              <a href="{{ \App\Models\Setting::phoneHref() }}" class="inline-flex items-center gap-2.5 font-bold text-navy-950 hover:text-royal-600 transition">
                 <span class="w-9 h-9 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center"><i data-lucide="phone" class="w-4 h-4"></i></span>
-                (844) 501-8662
+                {{ \App\Models\Setting::value('phone') }}
               </a>
-              <a href="mailto:funding@trustbridgefunding.com" class="inline-flex items-center gap-2.5 font-bold text-navy-950 hover:text-royal-600 transition">
+              <a href="mailto:{{ \App\Models\Setting::value('email') }}" class="inline-flex items-center gap-2.5 font-bold text-navy-950 hover:text-royal-600 transition">
                 <span class="w-9 h-9 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center"><i data-lucide="mail" class="w-4 h-4"></i></span>
-                funding@trustbridgefunding.com
+                {{ \App\Models\Setting::value('email') }}
               </a>
             </div>
           </div>
