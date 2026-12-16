@@ -95,6 +95,27 @@ it('persists updated settings and reflects them on the homepage', function () {
         ->assertSee('Dynamic Working Capital');
 });
 
+it('persists page settings and reflects them on the contact page', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => settingsPayload([
+                'page_contact_hero_title' => 'Talk to a [[Capital Advisor]]',
+                'page_contact_office_1_name' => 'Brooklyn Hub',
+                'trust_line' => 'Trusted by 42,000+ operators',
+            ]),
+        ])
+        ->assertRedirect(route('settings.edit'))
+        ->assertSessionHas('status', 'settings-updated');
+
+    $this->get('/contact')
+        ->assertOk()
+        ->assertSee('Talk to a')
+        ->assertSee('Brooklyn Hub')
+        ->assertSee('Trusted by 42,000+ operators');
+});
+
 it('requires the mandatory settings to be filled', function () {
     $user = User::factory()->create();
 

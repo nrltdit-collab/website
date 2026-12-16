@@ -6,12 +6,16 @@
         'seo' => 'search',
         'home' => 'home',
         'cards' => 'layout-grid',
+        'trust' => 'shield-check',
+        'page_contact' => 'message-square',
     ];
     $imageLabels = [
         'header_logo' => 'Header Logo',
         'footer_logo' => 'Footer Logo',
         'favicon' => 'Favicon',
     ];
+    $globalGroups = array_filter($schema, fn ($group) => empty($group['page']));
+    $pageGroups = array_filter($schema, fn ($group) => ! empty($group['page']));
 @endphp
 
 <x-app-layout>
@@ -51,8 +55,8 @@
                 @csrf
 
                 <!-- Tab Bar -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-1.5 flex flex-wrap gap-1.5">
-                    @foreach ($schema as $groupKey => $group)
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-1.5 flex flex-wrap gap-1.5 items-center">
+                    @foreach ($globalGroups as $groupKey => $group)
                         <button
                             type="button"
                             x-on:click="tab = '{{ $groupKey }}'"
@@ -65,6 +69,22 @@
                             <span>{{ $group['label'] }}</span>
                         </button>
                     @endforeach
+
+                    @if ($pageGroups)
+                        <div class="ml-auto flex items-center gap-2 pr-2">
+                            <label for="page-picker" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Page content</label>
+                            <select
+                                id="page-picker"
+                                x-model="tab"
+                                class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-navy-950 cursor-pointer focus:border-royal-600 focus:outline-none"
+                            >
+                                <option value="" disabled>Choose a page…</option>
+                                @foreach ($pageGroups as $groupKey => $group)
+                                    <option value="{{ $groupKey }}">{{ $group['label'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
                 </div>
 
                 <!-- Panels -->
@@ -80,7 +100,9 @@
                         <div class="mb-6 pb-5 border-b border-slate-100">
                             <h3 class="font-display font-extrabold text-lg text-navy-950">{{ $group['label'] }}</h3>
                             <p class="text-xs text-slate-500 mt-1">
-                                @if ($groupKey === 'branding')
+                                @if (! empty($group['page']))
+                                    {{ $group['desc'] ?? 'Copy displayed on this page of the website.' }}
+                                @elseif ($groupKey === 'branding')
                                     Upload your own logo to replace the default “Trust Bridge Funding” text + icon in the header and footer.
                                 @elseif ($groupKey === 'contact')
                                     Phone, email, and office details shown across the site. Social links appear in the footer only when filled in.
