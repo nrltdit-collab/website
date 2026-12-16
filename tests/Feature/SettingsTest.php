@@ -8,6 +8,20 @@ use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
 
+/*
+|-----------------------------------------------------------------------
+| Settings isolation
+|--------------------------------------------------------------------------
+| Clear the Setting model's per-request static cache and wipe any rows
+| so each test starts from schema defaults, regardless of how the
+| database connection behaves between tests.
+*/
+
+beforeEach(function () {
+    Setting::flush();
+    Setting::query()->delete();
+});
+
 /**
  * Build a payload containing every required text setting.
  *
