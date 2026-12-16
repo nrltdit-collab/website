@@ -34,6 +34,7 @@ class Setting extends Model
         return [
             'branding' => [
                 'label' => 'Branding & Header',
+                'desc' => 'Logo, favicon, and brand name shown in the header and footer of the website.',
                 'fields' => [
                     'site_name' => [
                         'label' => 'Site Name',
@@ -85,6 +86,7 @@ class Setting extends Model
             ],
             'contact' => [
                 'label' => 'Contact & Social',
+                'desc' => 'Phone, email, office address, and social links used across the whole site.',
                 'fields' => [
                     'phone' => [
                         'label' => 'Phone Number',
@@ -135,6 +137,7 @@ class Setting extends Model
             ],
             'footer' => [
                 'label' => 'Footer',
+                'desc' => 'Footer copy, legal disclosure, and copyright line.',
                 'fields' => [
                     'about' => [
                         'label' => 'Footer About Text',
@@ -165,6 +168,7 @@ class Setting extends Model
             ],
             'seo' => [
                 'label' => 'SEO Defaults',
+                'desc' => 'Fallback meta title and description for pages without their own.',
                 'fields' => [
                     'default_title' => [
                         'label' => 'Default Meta Title',
@@ -183,6 +187,7 @@ class Setting extends Model
             ],
             'home' => [
                 'label' => 'Homepage',
+                'desc' => 'All headline copy, stats, FAQs, and section text on the homepage.',
                 'fields' => [
                     'seo_title' => [
                         'label' => 'Homepage Meta Title',
@@ -451,30 +456,6 @@ class Setting extends Model
                         'default' => 'Trusted by Growth-Focused Business Owners',
                         'max' => 200,
                     ],
-                    'cta_badge' => [
-                        'label' => 'CTA Band — Badge',
-                        'type' => 'text',
-                        'default' => 'Capital Acceleration Offer',
-                        'max' => 120,
-                    ],
-                    'cta_title' => [
-                        'label' => 'CTA Band — Heading',
-                        'type' => 'text',
-                        'default' => 'Priority Same-Day Underwriting + Dedicated Advisor Review',
-                        'max' => 250,
-                    ],
-                    'cta_desc' => [
-                        'label' => 'CTA Band — Text',
-                        'type' => 'textarea',
-                        'default' => 'Complete the 60-second form today to unlock expedited 2-hour underwriting and a side-by-side comparison of tailored commercial funding options.',
-                        'max' => 600,
-                    ],
-                    'cta_btn_primary' => [
-                        'label' => 'CTA Band — Primary Button',
-                        'type' => 'text',
-                        'default' => 'Start 60-Second Check',
-                        'max' => 80,
-                    ],
                     'faq_eyebrow' => [
                         'label' => 'FAQ — Eyebrow',
                         'type' => 'text',
@@ -629,6 +610,7 @@ class Setting extends Model
             ],
             'cards' => [
                 'label' => 'Homepage Cards & Grids',
+                'desc' => 'Funding cards, industry grid, testimonials, and calculator copy on the homepage.',
                 'fields' => [
                     'fund_card_1_badge' => [
                         'label' => 'Funding Card 1 — Badge',
@@ -1685,6 +1667,81 @@ class Setting extends Model
             '<strong class="'.$strongClass.'">$1</strong>',
             $escaped,
         );
+    }
+
+    /**
+     * Optional in-page section heading for large settings groups.
+     *
+     * Fields that share a consecutive section label are rendered under
+     * one sub-heading on the settings section screens.
+     */
+    public static function fieldSection(string $group, string $key): ?string
+    {
+        if ($group === 'cards') {
+            if (preg_match('/^fund_card_(\\d)_/', $key, $m)) {
+                return 'Funding Card '.$m[1];
+            }
+
+            if (str_starts_with($key, 'fund_card_')) {
+                return 'Card Buttons';
+            }
+
+            if (str_starts_with($key, 'ind_card_')) {
+                return 'Industry Cards';
+            }
+
+            if (preg_match('/^test_(\\d)_/', $key, $m)) {
+                return 'Testimonial '.$m[1];
+            }
+
+            if (str_starts_with($key, 'calc_')) {
+                return 'Calculator';
+            }
+
+            return null;
+        }
+
+        if ($group === 'home') {
+            return match (true) {
+                str_starts_with($key, 'seo_') => 'SEO',
+                str_starts_with($key, 'hero_') => 'Hero',
+                str_starts_with($key, 'trust_') => 'Trust Items',
+                str_starts_with($key, 'stat_') => 'Stats',
+                str_starts_with($key, 'band_') => 'Image Band',
+                str_starts_with($key, 'proof_') => 'Proof Strip',
+                str_starts_with($key, 'how_') => 'How It Works',
+                str_starts_with($key, 'fund_') => 'Funding Section',
+                str_starts_with($key, 'calc_') => 'Calculator',
+                str_starts_with($key, 'ind_') => 'Industries Section',
+                str_starts_with($key, 'test_') => 'Testimonials',
+                str_starts_with($key, 'cta_') => 'Calls to Action',
+                str_starts_with($key, 'faq_') => 'FAQ',
+                str_starts_with($key, 'contact_') => 'Contact Section',
+                default => null,
+            };
+        }
+
+        return null;
+    }
+
+    /**
+     * Icon shown for a settings group on the hub and section screens.
+     */
+    public static function groupIcon(string $group): string
+    {
+        return match ($group) {
+            'branding' => 'palette',
+            'contact' => 'phone',
+            'footer' => 'layout-template',
+            'seo' => 'search',
+            'home' => 'home',
+            'cards' => 'layout-grid',
+            'trust' => 'shield-check',
+            'cta' => 'badge-percent',
+            'page_contact' => 'message-square',
+            'page_faq' => 'help-circle',
+            default => 'file-text',
+        };
     }
 
     /**

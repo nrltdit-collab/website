@@ -10,12 +10,12 @@
     class="fixed inset-y-0 left-0 z-40 w-64 bg-navy-950 border-r border-white/10 flex flex-col transition-transform duration-200 ease-out"
 >
     <!-- Brand -->
-    <div class="h-16 px-5 flex items-center border-b border-white/10 shrink-0">
+    <div class="h-16 px-5 flex items-center border-b border-white/10 shrink-0 bg-gradient-to-br from-white/[0.06] via-transparent to-transparent">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 min-w-0" aria-label="{{ $brandName }}">
             @if ($brandLogo)
                 <img src="{{ $brandLogo }}" alt="{{ $brandName }}" class="h-9 w-auto max-w-[160px] object-contain" />
             @else
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-royal-700 to-royal-500 flex items-center justify-center text-white shrink-0">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-royal-700 to-royal-500 flex items-center justify-center text-white shrink-0 shadow-lg shadow-royal-600/30">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17V9a7 7 0 0 1 14 0v8"/><path d="M9 17v-5a3 3 0 0 1 6 0v5"/></svg>
                 </span>
                 <span class="min-w-0">
@@ -36,12 +36,18 @@
             href="{{ route('dashboard') }}"
             x-on:click="sidebarOpen = false"
             @class([
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
-                'bg-royal-600 text-white shadow-sm shadow-royal-600/30' => request()->routeIs('dashboard'),
+                'group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
+                'bg-gradient-to-r from-royal-600 to-royal-500 text-white shadow-lg shadow-royal-600/25' => request()->routeIs('dashboard'),
                 'text-slate-300 hover:text-white hover:bg-white/10' => ! request()->routeIs('dashboard'),
             ])
         >
-            <i data-lucide="layout-dashboard" class="w-4.5 h-4.5 shrink-0"></i>
+            <span @class([
+                'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition',
+                'bg-white/15' => request()->routeIs('dashboard'),
+                'bg-white/5 group-hover:bg-white/10' => ! request()->routeIs('dashboard'),
+            ])>
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            </span>
             <span>Dashboard</span>
         </a>
 
@@ -49,12 +55,18 @@
             href="{{ route('settings.edit') }}"
             x-on:click="sidebarOpen = false"
             @class([
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
-                'bg-royal-600 text-white shadow-sm shadow-royal-600/30' => request()->routeIs('settings.*'),
+                'group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
+                'bg-gradient-to-r from-royal-600 to-royal-500 text-white shadow-lg shadow-royal-600/25' => request()->routeIs('settings.*'),
                 'text-slate-300 hover:text-white hover:bg-white/10' => ! request()->routeIs('settings.*'),
             ])
         >
-            <i data-lucide="settings" class="w-4.5 h-4.5 shrink-0"></i>
+            <span @class([
+                'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition',
+                'bg-white/15' => request()->routeIs('settings.*'),
+                'bg-white/5 group-hover:bg-white/10' => ! request()->routeIs('settings.*'),
+            ])>
+                <i data-lucide="settings" class="w-4 h-4"></i>
+            </span>
             <span>Site Settings</span>
         </a>
 
@@ -64,12 +76,18 @@
             href="{{ route('profile.edit') }}"
             x-on:click="sidebarOpen = false"
             @class([
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
-                'bg-royal-600 text-white shadow-sm shadow-royal-600/30' => request()->routeIs('profile.*'),
+                'group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
+                'bg-gradient-to-r from-royal-600 to-royal-500 text-white shadow-lg shadow-royal-600/25' => request()->routeIs('profile.*'),
                 'text-slate-300 hover:text-white hover:bg-white/10' => ! request()->routeIs('profile.*'),
             ])
         >
-            <i data-lucide="user" class="w-4.5 h-4.5 shrink-0"></i>
+            <span @class([
+                'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition',
+                'bg-white/15' => request()->routeIs('profile.*'),
+                'bg-white/5 group-hover:bg-white/10' => ! request()->routeIs('profile.*'),
+            ])>
+                <i data-lucide="user" class="w-4 h-4"></i>
+            </span>
             <span>Profile</span>
         </a>
 
@@ -78,9 +96,11 @@
             target="_blank"
             rel="noopener"
             x-on:click="sidebarOpen = false"
-            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition"
+            class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition"
         >
-            <i data-lucide="external-link" class="w-4.5 h-4.5 shrink-0"></i>
+            <span class="w-8 h-8 rounded-lg bg-white/5 group-hover:bg-white/10 flex items-center justify-center shrink-0 transition">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+            </span>
             <span>View Website</span>
         </a>
     </nav>
@@ -92,12 +112,14 @@
             data-theme-toggle
             class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
         >
-            <i data-lucide="moon" class="w-4 h-4 shrink-0"></i>
+            <span class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
+                <i data-lucide="moon" class="w-4 h-4"></i>
+            </span>
             <span>Dark mode</span>
         </button>
 
-        <div class="flex items-center gap-3 px-3 py-2.5">
-            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-royal-600 to-royal-500 text-white text-xs font-bold flex items-center justify-center shrink-0">
+        <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/5">
+            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-royal-600 to-royal-500 text-white text-xs font-bold flex items-center justify-center shrink-0 ring-2 ring-white/10">
                 {{ strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}
             </span>
             <span class="min-w-0">
@@ -112,7 +134,9 @@
                 type="submit"
                 class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
             >
-                <i data-lucide="log-out" class="w-4.5 h-4.5 shrink-0"></i>
+                <span class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                </span>
                 <span>Log Out</span>
             </button>
         </form>
