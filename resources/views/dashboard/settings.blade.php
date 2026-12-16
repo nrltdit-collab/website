@@ -5,6 +5,7 @@
         'footer' => 'layout-template',
         'seo' => 'search',
         'home' => 'home',
+        'cards' => 'layout-grid',
     ];
     $imageLabels = [
         'header_logo' => 'Header Logo',
