@@ -1,12 +1,19 @@
 <?php
 
-test('registration screen can be rendered', function () {
-    $response = $this->get('/register');
+/*
+|--------------------------------------------------------------------------
+| Registration is intentionally disabled
+|--------------------------------------------------------------------------
+| Public registration routes were removed from routes/auth.php; only
+| provisioned accounts may sign in. FormSubmissionTest also asserts that
+| POST /register returns 404.
+*/
 
-    $response->assertStatus(200);
+test('registration screen is not available', function () {
+    $this->get('/register')->assertNotFound();
 });
 
-test('new users can register', function () {
+test('new users can not register', function () {
     $response = $this->post('/register', [
         'name' => 'Test User',
         'email' => 'test@example.com',
@@ -14,6 +21,6 @@ test('new users can register', function () {
         'password_confirmation' => 'password',
     ]);
 
-    $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertNotFound();
+    $this->assertGuest();
 });
