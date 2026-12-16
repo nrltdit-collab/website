@@ -116,6 +116,27 @@ it('persists page settings and reflects them on the contact page', function () {
         ->assertSee('Trusted by 42,000+ operators');
 });
 
+it('persists faq page settings and reflects them on the faq page', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => settingsPayload([
+                'page_faq_hero_title' => 'Quick [[Answers]]',
+                'faq_5_q' => 'Do you fund restaurants?',
+                'cta_badge' => 'Limited-Time Offer',
+            ]),
+        ])
+        ->assertRedirect(route('settings.edit'))
+        ->assertSessionHas('status', 'settings-updated');
+
+    $this->get('/faq')
+        ->assertOk()
+        ->assertSee('Quick')
+        ->assertSee('Do you fund restaurants?')
+        ->assertSee('Limited-Time Offer');
+});
+
 it('requires the mandatory settings to be filled', function () {
     $user = User::factory()->create();
 
