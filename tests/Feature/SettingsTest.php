@@ -78,6 +78,7 @@ it('persists updated settings and reflects them on the homepage', function () {
                 'site_name' => 'Summit Capital Partners',
                 'hero_title' => 'Fresh Hero Headline',
                 'phone' => '(555) 100-2000',
+                'fund_card_1_title' => 'Dynamic Working Capital',
             ]),
         ])
         ->assertRedirect(route('settings.edit'))
@@ -90,7 +91,8 @@ it('persists updated settings and reflects them on the homepage', function () {
     $this->get('/')
         ->assertOk()
         ->assertSee('Fresh Hero Headline')
-        ->assertSee('(555) 100-2000');
+        ->assertSee('(555) 100-2000')
+        ->assertSee('Dynamic Working Capital');
 });
 
 it('requires the mandatory settings to be filled', function () {

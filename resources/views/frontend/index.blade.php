@@ -586,22 +586,22 @@
                 <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
                   <i data-lucide="briefcase" class="w-6 h-6"></i>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">Direct Capital</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_1_badge') }}</span>
               </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">Working Capital Loan</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">Fast lump-sum financing designed to stabilize cash flow, purchase bulk inventory, launch marketing, or cover immediate operational opportunities.</p>
+              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_1_title') }}</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_1_desc') }}</p>
               <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Funding from $5,000 to $600,000</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_1_b1') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Daily, weekly, or monthly schedules</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_1_b2') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Approvals in as little as 2 hours</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_1_b3') }}</span>
                     </li>
               </ul>
             </div>
@@ -611,10 +611,10 @@
                 x-on:click="selectProgramAndScroll('Working Capital Loan')"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
-                <span>Check Eligibility</span>
+                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ route('frontend.funding_options.working_capital_loan') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">Details</a>
+              <a href="{{ route('frontend.funding_options.working_capital_loan') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
             </div>
           </div>
           <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
@@ -623,22 +623,22 @@
                 <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
                   <i data-lucide="trending-up" class="w-6 h-6"></i>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">Direct Capital</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_2_badge') }}</span>
               </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">Merchant Cash Advance</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">Ideal for seasonal businesses or fluctuating card sales. Remittances flex naturally with your daily revenue so slower weeks never strain liquidity.</p>
+              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_2_title') }}</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_2_desc') }}</p>
               <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Evaluated on gross sales, not just FICO</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_2_b1') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>No hard collateral requirements</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_2_b2') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Same-day wire funding available</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_2_b3') }}</span>
                     </li>
               </ul>
             </div>
@@ -648,10 +648,10 @@
                 x-on:click="selectProgramAndScroll('Merchant Cash Advance')"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
-                <span>Check Eligibility</span>
+                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ route('frontend.funding_options.merchant_cash_advance') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">Details</a>
+              <a href="{{ route('frontend.funding_options.merchant_cash_advance') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
             </div>
           </div>
           <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
@@ -660,22 +660,22 @@
                 <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
                   <i data-lucide="layers" class="w-6 h-6"></i>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">Revolving Credit</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_3_badge') }}</span>
               </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">Business Line of Credit</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">Qualify once for a revolving credit facility up to $300,000. Draw capital whenever an expense arises and pay only on the funds you utilize.</p>
+              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_3_title') }}</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_3_desc') }}</p>
               <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Credit lines up to $300,000</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_3_b1') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Replenishes automatically as you repay</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_3_b2') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>On-demand ACH draws</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_3_b3') }}</span>
                     </li>
               </ul>
             </div>
@@ -685,10 +685,10 @@
                 x-on:click="selectProgramAndScroll('Business Line of Credit')"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
-                <span>Check Eligibility</span>
+                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ route('frontend.funding_options.business_line_of_credit') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">Details</a>
+              <a href="{{ route('frontend.funding_options.business_line_of_credit') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
             </div>
           </div>
           <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
@@ -697,22 +697,22 @@
                 <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
                   <i data-lucide="truck" class="w-6 h-6"></i>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">Asset-Backed</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_4_badge') }}</span>
               </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">Equipment Financing</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">Purchase or upgrade commercial machinery, vehicles, medical systems, or restaurant equipment without draining your operating cash reserves.</p>
+              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_4_title') }}</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_4_desc') }}</p>
               <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Equipment acts as built-in collateral</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_4_b1') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>New and used commercial gear eligible</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_4_b2') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Preserves existing bank credit lines</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_4_b3') }}</span>
                     </li>
               </ul>
             </div>
@@ -722,10 +722,10 @@
                 x-on:click="selectProgramAndScroll('Equipment Financing')"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
-                <span>Check Eligibility</span>
+                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ route('frontend.funding_options.equipment_financing') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">Details</a>
+              <a href="{{ route('frontend.funding_options.equipment_financing') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
             </div>
           </div>
           <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
@@ -734,22 +734,22 @@
                 <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
                   <i data-lucide="landmark" class="w-6 h-6"></i>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">Growth Capital</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_5_badge') }}</span>
               </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">Long-Term Business Loans</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">Built for established businesses with strong operating histories seeking multi-year capital for location build-outs, acquisitions, or major expansion.</p>
+              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_5_title') }}</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_5_desc') }}</p>
               <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Predictable fixed monthly schedules</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_5_b1') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Larger capital allocations available</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_5_b2') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Dedicated underwriting advisor</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_5_b3') }}</span>
                     </li>
               </ul>
             </div>
@@ -759,10 +759,10 @@
                 x-on:click="selectProgramAndScroll('Long-Term Business Loans')"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
-                <span>Check Eligibility</span>
+                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ route('frontend.funding_options.long_term_business_loans') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">Details</a>
+              <a href="{{ route('frontend.funding_options.long_term_business_loans') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
             </div>
           </div>
           <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
@@ -771,22 +771,22 @@
                 <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
                   <i data-lucide="shield-check" class="w-6 h-6"></i>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">Partner Network</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_6_badge') }}</span>
               </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">SBA Loan Programs</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">Streamlined access to SBA-backed financing through our institutional lending partners, helping qualified owners secure long-horizon capital.</p>
+              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_6_title') }}</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_6_desc') }}</p>
               <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Guided packaging & document prep</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_6_b1') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Commercial real estate & expansion use</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_6_b2') }}</span>
                     </li>
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>Extended repayment horizons</span>
+                      <span>{{ \App\Models\Setting::value('fund_card_6_b3') }}</span>
                     </li>
               </ul>
             </div>
@@ -796,10 +796,10 @@
                 x-on:click="selectProgramAndScroll('SBA Loan Programs')"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
-                <span>Check Eligibility</span>
+                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ route('frontend.funding_options.sba_loans') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">Details</a>
+              <a href="{{ route('frontend.funding_options.sba_loans') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
             </div>
           </div>
         </div>
@@ -821,7 +821,7 @@
             <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-3.5">
               <i data-lucide="info" class="w-5 h-5 text-royal-600 shrink-0 mt-0.5"></i>
               <p class="text-xs text-slate-600 leading-relaxed">
-                <strong>Why don't we post generic rates?</strong> Every business has unique deposit frequency, seasonality, and industry margins. Our underwriters review your actual cash flow so you receive a tailored offer rather than an inflated advertised estimate.
+                <strong>{{ \App\Models\Setting::value('calc_note_title') }}</strong> {{ \App\Models\Setting::value('calc_note_desc') }}
               </p>
             </div>
           </div>
@@ -881,7 +881,7 @@
                     </div>
                   </div>
                   <button type="button" x-on:click="scrollToForm()" class="px-5 py-3 rounded-xl bg-white text-navy-950 hover:bg-blue-50 font-display font-bold text-xs sm:text-sm text-center transition shrink-0 cursor-pointer">
-                    Start 60-Sec Check &rarr;
+                    {{ \App\Models\Setting::value('calc_btn') }}
                   </button>
                 </div>
                 <div class="mt-4 grid sm:grid-cols-2 gap-3 text-xs">
@@ -912,7 +912,7 @@
             </h2>
           </div>
           <a href="{{ route('frontend.industries.restaurants') }}" class="inline-flex items-center gap-2 text-sm font-bold text-blue-300 hover:text-white transition">
-            View All Industries
+            {{ \App\Models\Setting::value('ind_view_all') }}
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
@@ -920,43 +920,43 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             <a href="{{ route('frontend.industries.restaurants') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
               <i data-lucide="utensils" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">Restaurants</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Kitchen upgrades, seasonal staffing, and multi-location build-outs.</p>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_1_title') }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_1_desc') }}</p>
             </a>
             <a href="{{ route('frontend.industries.construction') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
               <i data-lucide="hard-hat" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">Construction</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Bridge mobilization costs and material purchases ahead of draw payouts.</p>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_2_title') }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_2_desc') }}</p>
             </a>
             <a href="{{ route('frontend.industries.healthcare') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
               <i data-lucide="heart-pulse" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">Healthcare</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Diagnostic equipment, clinic expansion, and insurance cycle bridging.</p>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_3_title') }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_3_desc') }}</p>
             </a>
             <a href="{{ route('frontend.industries.retail') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
               <i data-lucide="shopping-bag" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">Retail & E-Com</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Peak-season inventory stocking and omnichannel storefront growth.</p>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_4_title') }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_4_desc') }}</p>
             </a>
             <a href="{{ route('frontend.industries.transportation') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
               <i data-lucide="truck" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">Transportation</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Fleet additions, commercial repairs, fuel reserves, and freight ops.</p>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_5_title') }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_5_desc') }}</p>
             </a>
             <a href="{{ route('frontend.industries.consulting') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
               <i data-lucide="briefcase" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">Consulting & B2B</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Payroll scaling and enterprise contract fulfillment without equity dilution.</p>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_6_title') }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_6_desc') }}</p>
             </a>
             <a href="{{ route('frontend.industries.landscaping') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
               <i data-lucide="trees" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">Landscaping</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Commercial mowers, crew expansion, and spring-to-fall cash flow.</p>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_7_title') }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_7_desc') }}</p>
             </a>
             <a href="{{ route('frontend.industries.auto_gas') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
               <i data-lucide="fuel" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">Auto & Gas</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Bay lifts, POS upgrades, fuel inventory, and convenience store expansion.</p>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_8_title') }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_8_desc') }}</p>
             </a>
         </div>
       </div>
@@ -976,48 +976,48 @@
           <div class="reveal-up rounded-2xl border border-slate-200 p-7 bg-slate-50/60 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-blue-100 text-royal-700 text-xs font-bold">$185,000 Funded</span>
-                <span class="text-xs font-semibold text-slate-500">Construction</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-100 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('test_1_badge') }}</span>
+                <span class="text-xs font-semibold text-slate-500">{{ \App\Models\Setting::value('test_1_sector') }}</span>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed">
-                "Our traditional bank wanted 6 weeks of tax audits just to bridge a commercial project draw. Trust Bridge reviewed our bank statements in under two hours and wired capital the same afternoon."
+                {{ \App\Models\Setting::value('test_1_quote') }}
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80">
-              <div class="font-display font-bold text-sm text-navy-950">Marcus Delgado</div>
-              <div class="text-xs text-slate-500">Managing Partner, Delgado Civil Builders</div>
+              <div class="font-display font-bold text-sm text-navy-950">{{ \App\Models\Setting::value('test_1_name') }}</div>
+              <div class="text-xs text-slate-500">{{ \App\Models\Setting::value('test_1_role') }}</div>
             </div>
           </div>
 
           <div class="reveal-up rounded-2xl border border-slate-200 p-7 bg-slate-50/60 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-blue-100 text-royal-700 text-xs font-bold">$95,000 Funded</span>
-                <span class="text-xs font-semibold text-slate-500">Healthcare</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-100 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('test_2_badge') }}</span>
+                <span class="text-xs font-semibold text-slate-500">{{ \App\Models\Setting::value('test_2_sector') }}</span>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed">
-                "The 60-second form was effortless, and our advisor laid out two clear options tailored to our insurance reimbursement cycle without impacting our personal credit."
+                {{ \App\Models\Setting::value('test_2_quote') }}
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80">
-              <div class="font-display font-bold text-sm text-navy-950">Dr. Elena Rostova</div>
-              <div class="text-xs text-slate-500">Founder, ClearView Dental &amp; Diagnostics</div>
+              <div class="font-display font-bold text-sm text-navy-950">{{ \App\Models\Setting::value('test_2_name') }}</div>
+              <div class="text-xs text-slate-500">{{ \App\Models\Setting::value('test_2_role') }}</div>
             </div>
           </div>
 
           <div class="reveal-up rounded-2xl border border-slate-200 p-7 bg-slate-50/60 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-blue-100 text-royal-700 text-xs font-bold">$240,000 Funded</span>
-                <span class="text-xs font-semibold text-slate-500">Logistics</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-100 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('test_3_badge') }}</span>
+                <span class="text-xs font-semibold text-slate-500">{{ \App\Models\Setting::value('test_3_sector') }}</span>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed">
-                "We needed two additional freight units ahead of Q4 peak contracts. Having direct access to equipment and working capital options under one roof saved us weeks."
+                {{ \App\Models\Setting::value('test_3_quote') }}
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80">
-              <div class="font-display font-bold text-sm text-navy-950">Devon Brooks</div>
-              <div class="text-xs text-slate-500">CEO, Heartland Freight &amp; Transport LLC</div>
+              <div class="font-display font-bold text-sm text-navy-950">{{ \App\Models\Setting::value('test_3_name') }}</div>
+              <div class="text-xs text-slate-500">{{ \App\Models\Setting::value('test_3_role') }}</div>
             </div>
           </div>
         </div>
