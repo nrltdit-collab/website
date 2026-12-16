@@ -11,7 +11,7 @@ use Illuminate\View\View;
 class SettingsController extends Controller
 {
     /**
-     * Show the CMS settings screen.
+     * Settings hub: a card for every global group and every page group.
      */
     public function edit(): View
     {
@@ -21,14 +21,47 @@ class SettingsController extends Controller
     }
 
     /**
+     * One focused form for a single settings group.
+     */
+    public function show(string $group): View
+    {
+        $schema = Setting::schema();
+
+        abort_unless(isset($schema[$group]), 404);
+
+        return view('dashboard.settings-group', [
+            'schema' => $schema,
+            'groupKey' => $group,
+            'group' => $schema[$group],
+        ]);
+    }
+
+    /**
      * Persist text settings plus optional logo uploads/removals.
+     *
+     * When the form carries a `group` field only that group's settings
+     * are validated and saved; without it every setting is saved (used
+     * by full-form posts).
      */
     public function update(Request $request): RedirectResponse
     {
-        $rules = [];
+        $schema = Setting::schema();
+        $postedGroup = $request->input('group');
+        $scoped = is_string($postedGroup) && $postedGroup !== '' && isset($schema[$postedGroup]);
 
-        foreach (Setting::fields() as $key => $field) {
+        $fields = Setting::fields();
+
+        if ($scoped) {
+            $fields = array_filter($fields, fn (array $field) => ($field['group'] ?? null) === $postedGroup);
+        }
+
+        $rules = [];
+        $imageKeys = [];
+
+        foreach ($fields as $key => $field) {
             if ($field['type'] === 'image') {
+                $imageKeys[] = $key;
+
                 continue;
             }
 
@@ -49,14 +82,14 @@ class SettingsController extends Controller
             $rules["settings.$key"] = $fieldRules;
         }
 
-        foreach (Setting::imageKeys() as $key) {
+        foreach ($imageKeys as $key) {
             $rules["files.$key"] = ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'];
             $rules["remove.$key"] = ['sometimes', 'boolean'];
         }
 
         $validated = $request->validate($rules);
 
-        foreach (Setting::fields() as $key => $field) {
+        foreach ($fields as $key => $field) {
             if ($field['type'] === 'image') {
                 continue;
             }
@@ -66,7 +99,7 @@ class SettingsController extends Controller
             Setting::setValue($key, is_string($value) ? trim($value) : null);
         }
 
-        foreach (Setting::imageKeys() as $key) {
+        foreach ($imageKeys as $key) {
             if (filled($validated['remove'][$key] ?? null)) {
                 $this->deleteImage($key);
                 Setting::setValue($key, null);
@@ -82,7 +115,9 @@ class SettingsController extends Controller
             }
         }
 
-        return redirect()->route('settings.edit')->with('status', 'settings-updated');
+        $redirectTo = $scoped ? route('settings.group', $postedGroup) : route('settings.edit');
+
+        return redirect()->to($redirectTo)->with('status', 'settings-updated');
     }
 
     /**

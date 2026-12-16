@@ -63,6 +63,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/dashboard/settings', [SettingsController::class, 'edit'])->name('settings.edit');
+    Route::get('/dashboard/settings/{group}', [SettingsController::class, 'show'])->name('settings.group');
     Route::post('/dashboard/settings', [SettingsController::class, 'update'])->name('settings.update');
 });
 

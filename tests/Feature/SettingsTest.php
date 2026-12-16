@@ -51,15 +51,58 @@ it('redirects guests away from the settings screen', function () {
     $this->post(route('settings.update'), ['settings' => []])->assertRedirect(route('login'));
 });
 
-it('renders the settings screen for authenticated users', function () {
+it('renders the settings hub for authenticated users', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)
         ->get(route('settings.edit'))
         ->assertOk()
+        ->assertSee('Site Settings')
+        ->assertSee('Global settings')
+        ->assertSee('Page content')
         ->assertSee('Branding & Header')
-        ->assertSee('Header Logo')
         ->assertSee('Homepage');
+});
+
+it('renders a focused settings section for a known group', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('settings.group', 'branding'))
+        ->assertOk()
+        ->assertSee('Header Logo')
+        ->assertSee('Favicon')
+        ->assertSee('name="group"', false);
+});
+
+it('404s on an unknown settings group', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('settings.group', 'does-not-exist'))
+        ->assertNotFound();
+});
+
+it('saves only the posted settings group', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'settings' => settingsPayload(['site_name' => 'First Brand Name']),
+        ])
+        ->assertRedirect(route('settings.edit'));
+
+    expect(Setting::value('site_name'))->toBe('First Brand Name');
+
+    $this->actingAs($user)
+        ->post(route('settings.update'), [
+            'group' => 'contact',
+            'settings' => settingsPayload(['phone' => '(555) 222-3333']),
+        ])
+        ->assertRedirect(route('settings.group', 'contact'));
+
+    expect(Setting::value('phone'))->toBe('(555) 222-3333')
+        ->and(Setting::value('site_name'))->toBe('First Brand Name');
 });
 
 it('falls back to schema defaults when no rows exist', function () {

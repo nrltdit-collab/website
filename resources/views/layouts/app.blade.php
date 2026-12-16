@@ -32,7 +32,7 @@
 
                 <!-- Page Heading -->
                 @isset($header)
-                    <header class="border-b border-slate-200 bg-white">
+                    <header class="border-b border-slate-200 bg-white lg:sticky lg:top-0 z-20 shadow-xs">
                         <div class="px-4 py-5 sm:px-6 lg:px-8">
                             {{ $header }}
                         </div>

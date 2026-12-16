@@ -1019,10 +1019,10 @@
           </div>
           <div class="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">
             <button type="button" x-on:click="scrollToForm()" class="px-6 py-3.5 rounded-xl bg-white text-navy-950 hover:bg-blue-50 font-display font-bold text-sm text-center transition cursor-pointer">
-              {{ \App\Models\Setting::value('cta_btn_primary') }}
+              {{ \App\Models\Setting::value('cta_btn1') }}
             </button>
             <a href="{{ \App\Models\Setting::phoneHref() }}" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm text-center transition">
-              Call {{ \App\Models\Setting::value('phone') }}
+              {{ \App\Models\Setting::value('cta_btn2') }}
             </a>
           </div>
         </div>

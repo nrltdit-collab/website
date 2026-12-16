@@ -1,0 +1,181 @@
+@php
+    $imageLabels = [
+        'header_logo' => 'Header Logo',
+        'footer_logo' => 'Footer Logo',
+        'favicon' => 'Favicon',
+    ];
+@endphp
+
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+                <a href="{{ route('settings.edit') }}" class="mt-0.5 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-navy-950 hover:bg-slate-50 transition shrink-0">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Settings</span>
+                </a>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-royal-50 text-royal-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="{{ \App\Models\Setting::groupIcon($groupKey) }}" class="w-4 h-4"></i>
+                        </span>
+                        <h2 class="font-display font-extrabold text-xl text-navy-950 leading-tight truncate">
+                            {{ $group['label'] }}
+                        </h2>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">
+                        {{ $group['desc'] ?? 'Edit this section of the website.' }}
+                    </p>
+                </div>
+            </div>
+            <a href="{{ route('frontend.home') }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-navy-950 text-xs font-bold hover:bg-slate-50 transition shrink-0">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                <span>View Site</span>
+            </a>
+        </div>
+    </x-slot>
+
+    <div class="px-4 sm:px-6 lg:px-8 py-8">
+        <div class="max-w-4xl mx-auto space-y-6">
+
+            @if (session('status') === 'settings-updated')
+                <div class="flex items-start gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-4">
+                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="check-circle-2" class="w-4.5 h-4.5"></i>
+                    </span>
+                    <div>
+                        <p class="text-sm font-bold text-emerald-800">Settings saved</p>
+                        <p class="text-xs text-emerald-600 mt-0.5">Your changes are live on the website now.</p>
+                    </div>
+                </div>
+            @endif
+
+            <form action="{{ route('settings.update') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                @csrf
+                <input type="hidden" name="group" value="{{ $groupKey }}" />
+
+                {{-- Logo upload cards (branding group only) --}}
+                @if ($groupKey === 'branding')
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        @foreach ($imageLabels as $imageKey => $imageLabel)
+                            @php($imageUrl = \App\Models\Setting::imageUrl($imageKey))
+                            <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-4 shadow-xs">
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-xs font-bold text-slate-700">{{ $imageLabel }}</span>
+                                    @if ($imageUrl)
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Uploaded</span>
+                                    @else
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-bold">Default</span>
+                                    @endif
+                                </div>
+
+                                <div class="h-20 mb-3 flex items-center justify-center bg-slate-50 rounded-xl border border-slate-100 overflow-hidden px-3">
+                                    @if ($imageUrl)
+                                        <img src="{{ $imageUrl }}" alt="{{ $imageLabel }}" class="max-h-14 max-w-full object-contain" />
+                                    @else
+                                        <span class="text-[11px] text-slate-400">No upload — default in use</span>
+                                    @endif
+                                </div>
+
+                                <input
+                                    type="file"
+                                    name="files[{{ $imageKey }}]"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    class="block w-full text-[11px] text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-navy-950 file:px-3 file:py-2 file:text-[11px] file:font-bold file:text-white hover:file:bg-royal-600 cursor-pointer"
+                                />
+
+                                @if ($imageUrl)
+                                    <label class="mt-2.5 flex items-center gap-2 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                                        <input type="checkbox" name="remove[{{ $imageKey }}]" value="1" class="rounded border-slate-300 text-royal-600 focus:ring-royal-500" />
+                                        Remove current image
+                                    </label>
+                                @endif
+
+                                @error('files.'.$imageKey)
+                                    <p class="mt-2 text-[11px] font-semibold text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-8">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        @php($lastSection = null)
+                        @foreach ($group['fields'] as $key => $field)
+                            @if (($field['type'] ?? 'text') === 'image')
+                                @continue
+                            @endif
+
+                            @php($section = \App\Models\Setting::fieldSection($groupKey, $key))
+                            @if ($section !== null && $section !== $lastSection)
+                                @php($lastSection = $section)
+                                <div class="sm:col-span-2 @if (! $loop->first) pt-4 mt-1 border-t border-slate-100 @endif">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ $section }}</span>
+                                        <span class="h-px flex-1 bg-slate-100"></span>
+                                    </div>
+                                </div>
+                            @endif
+
+                            @php($value = old('settings.'.$key, \App\Models\Setting::value($key)))
+                            <div class="{{ ($field['type'] ?? 'text') === 'textarea' ? 'sm:col-span-2' : '' }}">
+                                <label for="setting-{{ $key }}" class="block text-xs font-bold text-slate-700 mb-1.5">
+                                    {{ $field['label'] }}
+                                    @if (! empty($field['required']))
+                                        <span class="text-royal-600">*</span>
+                                    @endif
+                                </label>
+
+                                @if (($field['type'] ?? 'text') === 'textarea')
+                                    <textarea
+                                        id="setting-{{ $key }}"
+                                        name="settings[{{ $key }}]"
+                                        rows="3"
+                                        maxlength="{{ $field['max'] ?? 5000 }}"
+                                        class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-navy-950 focus:border-royal-600 focus:outline-none transition"
+                                    >{{ $value }}</textarea>
+                                @else
+                                    <input
+                                        id="setting-{{ $key }}"
+                                        type="{{ in_array($field['type'] ?? 'text', ['url', 'email']) ? $field['type'] : 'text' }}"
+                                        name="settings[{{ $key }}]"
+                                        value="{{ $value }}"
+                                        maxlength="{{ $field['max'] ?? 500 }}"
+                                        class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-navy-950 focus:border-royal-600 focus:outline-none transition"
+                                    />
+                                @endif
+
+                                @if (! empty($field['help']))
+                                    <p class="mt-1.5 text-[11px] text-slate-500 leading-relaxed">{{ $field['help'] }}</p>
+                                @endif
+
+                                @error('settings.'.$key)
+                                    <p class="mt-1.5 text-[11px] font-semibold text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <!-- Save Bar -->
+                <div class="sticky bottom-4 z-10">
+                    <div class="flex items-center justify-between gap-4 rounded-2xl bg-navy-950 text-white px-5 py-4 shadow-xl shadow-navy-950/20 border border-white/10">
+                        <p class="text-xs text-slate-300 hidden sm:block">
+                            <i data-lucide="info" class="w-3.5 h-3.5 inline mr-1.5 -mt-0.5 text-blue-300"></i>
+                            Only this section is saved — changes apply site-wide immediately.
+                        </p>
+                        <button
+                            type="submit"
+                            class="ml-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-sm font-bold transition cursor-pointer"
+                        >
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span>Save {{ $group['label'] }}</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</x-app-layout>
