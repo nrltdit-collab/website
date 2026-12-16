@@ -489,29 +489,7 @@
 <section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-cashflow-planning.jpg') }}" alt="Owner planning weekly business cash flow" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">Business owners, at work</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">Owner planning weekly business cash flow</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">A clear purpose and realistic cash-flow plan can help owners assess a working capital request.</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">How we work <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
 
 
-    <!-- Social Proof & Institutional Trust Strip -->
-    <section class="bg-white py-7 border-b border-slate-100">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-between gap-5 text-slate-500">
-          <div class="flex items-center gap-2.5">
-            <div class="flex text-amber-400">
-              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-            </div>
-            <span class="text-xs font-bold text-navy-950">Trusted by 55,000+ Small Businesses &amp; Institutional Partners</span>
-          </div>
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-4 sm:gap-9 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-slate-400 w-full sm:w-auto">
-            <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-royal-600 shrink-0"></i> AICPA SOC 2</span>
-            <span class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-royal-600 shrink-0"></i> BBB Accredited A+</span>
-            <span class="flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-royal-600 shrink-0"></i> $3B+ Funded</span>
-            <span class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-royal-600 shrink-0"></i> Bank-Grade Security</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <x-trust-strip />
 
     <!-- Overview -->
     <section class="py-16 sm:py-20 bg-white border-b border-slate-100">
