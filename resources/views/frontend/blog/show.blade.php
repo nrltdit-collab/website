@@ -1,0 +1,24 @@
+@extends('layouts.frontend')
+@section('title', $post->seo_title ?: $post->title.' | Trust Bridge Funding Blog')
+@section('description', (string) ($post->seo_description ?: $post->excerpt))
+@section('canonical', url('blog/'.$post->slug))
+@section('og_type', 'article')
+@section('content')
+@php($pageFaqs = [])
+<script>window.TBF_FAQS = @json($pageFaqs);</script>
+@php($articleSchema = ['@context'=>'https://schema.org','@type'=>'Article','headline'=>$post->seo_title ?: $post->title,'description'=>$post->seo_description ?: $post->excerpt,'image'=>$post->imageUrl() ?? asset('images/trust-bridge-mark.svg'),'mainEntityOfPage'=>url('blog/'.$post->slug),'publisher'=>['@type'=>'Organization','name'=>'Trust Bridge Funding','logo'=>['@type'=>'ImageObject','url'=>asset('images/trust-bridge-mark.svg')]]])
+<script type="application/ld+json">{!! json_encode($articleSchema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
+
+<section class="hero-mesh border-b border-slate-200/80 py-10 sm:py-14"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><nav class="flex items-center gap-2 text-xs text-slate-500 mb-6"><a href="{{ route('frontend.home') }}" class="hover:text-royal-600">Home</a><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i><a href="{{ route('frontend.blog.index') }}" class="hover:text-royal-600">Blog</a><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i><span>{{ $post->category ?: 'Article' }}</span></nav><div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"><div class="lg:col-span-6"><span class="inline-flex px-3 py-1.5 rounded-full bg-white border border-blue-200/80 text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ $post->category ?: 'Business Owner Guide' }}</span><h1 class="font-display font-extrabold text-3xl sm:text-5xl text-navy-950 mt-5 leading-tight">{{ $post->title }}</h1><p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">{{ $post->excerpt }}</p>@if ($post->read_time)<p class="mt-5 text-xs font-semibold text-slate-500">Business Owner Guide <span class="mx-2">•</span> {{ $post->read_time }}</p>@endif</div><div class="lg:col-span-6"><img src="{{ $post->imageUrl() ?? asset('images/blog-owner-shop.jpg') }}" alt="{{ $post->title }}" class="w-full h-[260px] sm:h-[360px] object-cover rounded-3xl border border-slate-200 shadow-xl"></div></div></div></section>
+<section class="py-12 sm:py-16 bg-white"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10"><article class="lg:col-span-8">
+            <div class="article-prose">{!! \App\Models\Setting::sanitizeHtml($post->body, '', true) !!}</div>
+
+            @php($takeaways = array_values(array_filter(array_map('trim', explode("\n", (string) $post->takeaways)))))
+            @if (count($takeaways))
+            <div class="mt-10 rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 p-6 sm:p-8 text-white"><span class="text-xs font-bold uppercase tracking-widest text-blue-200">Key takeaways</span><ul class="mt-4 space-y-3 text-sm text-blue-50">@foreach ($takeaways as $takeaway)<li class="flex gap-3"><span class="mt-1 w-5 h-5 rounded-full bg-blue-100 text-royal-600 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span><span>{{ $takeaway }}</span></li>@endforeach</ul></div>
+            @endif
+
+            <div class="mt-10 flex flex-wrap gap-3"><a href="{{ route('frontend.home') }}#prequal-form" class="inline-flex items-center gap-2 bg-royal-600 hover:bg-royal-700 text-white px-5 py-3 rounded-xl text-sm font-bold">Check Eligibility <i data-lucide="arrow-right" class="w-4 h-4"></i></a><a href="{{ route('frontend.home') }}" class="inline-flex items-center gap-2 border border-slate-200 hover:bg-slate-50 text-navy-950 px-5 py-3 rounded-xl text-sm font-bold">More insights</a></div>
+        </article><aside class="lg:col-span-4"><div class="sticky top-28 rounded-2xl bg-slate-50 border border-slate-200 p-6"><span class="text-xs font-bold uppercase tracking-widest text-royal-600">Explore funding options</span><h2 class="font-display font-bold text-xl text-navy-950 mt-3">Have a business goal in mind?</h2><p class="text-sm text-slate-600 mt-2 leading-relaxed">Compare tailored options with a funding specialist. A review is not an approval or an obligation to accept an offer.</p><a href="{{ route('frontend.home') }}#prequal-form" class="mt-5 w-full inline-flex justify-center items-center gap-2 bg-navy-950 text-white rounded-xl px-4 py-3 text-sm font-bold">Start a 60-second check</a><div class="mt-5 pt-5 border-t border-slate-200 text-xs text-slate-500 flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-royal-600"></i> Initial check uses a soft inquiry, as described on this site.</div></div></aside></div></section>
+
+@endsection

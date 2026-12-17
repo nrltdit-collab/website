@@ -1472,6 +1472,86 @@ class Setting extends Model
                     ],
                 ],
             ],
+            'page_blog' => [
+                'page' => true,
+                'label' => 'Blog Page',
+                'desc' => 'Hero, section copy, and the bottom CTA band on /blog. Individual articles are managed from the Blog Posts screen.',
+                'fields' => [
+                    'page_blog_meta_title' => [
+                        'label' => 'Meta Title',
+                        'type' => 'text',
+                        'default' => 'Business Funding Blog | Trust Bridge Funding',
+                        'max' => 200,
+                    ],
+                    'page_blog_meta_desc' => [
+                        'label' => 'Meta Description',
+                        'type' => 'textarea',
+                        'default' => 'Business owner guides on cash flow planning, working capital, equipment financing, and funding preparation.',
+                        'max' => 500,
+                    ],
+                    'page_blog_hero_badge' => [
+                        'label' => 'Hero — Badge',
+                        'type' => 'text',
+                        'default' => 'Business Owner Resources',
+                        'max' => 80,
+                    ],
+                    'page_blog_hero_title' => [
+                        'label' => 'Hero — Title',
+                        'help' => 'Wrap the highlighted part in [[double brackets]].',
+                        'type' => 'text',
+                        'default' => 'Ideas for your next business move.',
+                        'max' => 200,
+                    ],
+                    'page_blog_hero_desc' => [
+                        'label' => 'Hero — Description',
+                        'type' => 'editor',
+                        'default' => 'Straightforward guides on cash flow, funding, equipment, and preparing for growth—made for the people building businesses every day.',
+                        'max' => 1000,
+                    ],
+                    'page_blog_hero_cta' => [
+                        'label' => 'Hero — Button Text',
+                        'type' => 'text',
+                        'default' => 'Explore the latest',
+                        'max' => 80,
+                    ],
+                    'page_blog_eyebrow' => [
+                        'label' => 'Articles — Eyebrow',
+                        'type' => 'text',
+                        'default' => 'The Trust Bridge Journal',
+                        'max' => 80,
+                    ],
+                    'page_blog_title' => [
+                        'label' => 'Articles — Title',
+                        'type' => 'text',
+                        'default' => 'Latest insights',
+                        'max' => 160,
+                    ],
+                    'page_blog_intro' => [
+                        'label' => 'Articles — Intro',
+                        'type' => 'editor',
+                        'default' => 'Practical reads to help you plan, compare, and make confident decisions for your business.',
+                        'max' => 1000,
+                    ],
+                    'page_blog_cta_eyebrow' => [
+                        'label' => 'CTA Band — Eyebrow',
+                        'type' => 'text',
+                        'default' => 'Need a second opinion?',
+                        'max' => 80,
+                    ],
+                    'page_blog_cta_title' => [
+                        'label' => 'CTA Band — Title',
+                        'type' => 'text',
+                        'default' => 'Talk through your next step with a funding specialist.',
+                        'max' => 200,
+                    ],
+                    'page_blog_cta_btn' => [
+                        'label' => 'CTA Band — Button Text',
+                        'type' => 'text',
+                        'default' => 'Contact Trust Bridge',
+                        'max' => 80,
+                    ],
+                ],
+            ],
         ];
     }
 
@@ -1651,9 +1731,11 @@ class Setting extends Model
      * Allowlist sanitizer for editor HTML output.
      *
      * Keeps inline formatting only (bold, italic, underline, strikethrough,
-     * line breaks and links); every other tag or attribute is dropped.
+     * line breaks and links); every other tag or attribute is dropped. Pass
+     * $blocks = true to also keep paragraph/heading/list markup for long
+     * rich-text bodies (blog posts).
      */
-    public static function sanitizeHtml(string $html, string $strongClass = 'text-navy-950 font-semibold'): string
+    public static function sanitizeHtml(string $html, string $strongClass = 'text-navy-950 font-semibold', bool $blocks = false): string
     {
         $html = (string) preg_replace(
             '#<(script|style|iframe|object|embed|form|input|textarea|select|button|link|meta|base|svg|math)\b[^>]*>.*?</\1>#is',
@@ -1661,12 +1743,18 @@ class Setting extends Model
             $html,
         );
 
-        $html = strip_tags($html, '<b><strong><i><em><u><s><br><a>');
+        $allowed = '<b><strong><i><em><u><s><br><a>';
+
+        if ($blocks) {
+            $allowed .= '<p><h2><h3><h4><ul><ol><li><blockquote>';
+        }
+
+        $html = strip_tags($html, $allowed);
 
         $strongOpen = $strongClass !== '' ? '<strong class="'.$strongClass.'">' : '<strong>';
 
         return (string) preg_replace_callback(
-            '#<(/?)(a|b|strong|i|em|u|s|br)\b([^>]*)>#i',
+            '#<(/?)(a|b|strong|i|em|u|s|br|p|h2|h3|h4|ul|ol|li|blockquote)\b([^>]*)>#i',
             function (array $matches) use ($strongOpen): string {
                 $closing = $matches[1];
                 $tag = strtolower($matches[2]);
