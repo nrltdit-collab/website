@@ -20,7 +20,7 @@
             {{ \App\Models\Setting::value('page_estimator_s006') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-700 to-royal-500">{{ \App\Models\Setting::value('page_estimator_s007') }}</span>
           </h1>
           <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
-            {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s008')) !!}}
+            {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s008')) !!}
           </p>
         </div>
       </div>
@@ -38,12 +38,12 @@
               {{ \App\Models\Setting::value('page_estimator_s016') }}
             </h2>
             <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s017')) !!}}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s017')) !!}
             </p>
             <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-3.5">
               <i data-lucide="{{ \App\Models\Setting::value('page_estimator_s018') }}" class="w-5 h-5 text-royal-600 shrink-0 mt-0.5"></i>
               <p class="text-xs text-slate-600 leading-relaxed">
-                <strong>{{ \App\Models\Setting::value('page_estimator_s019') }}</strong> {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s020')) !!}}
+                <strong>{{ \App\Models\Setting::value('page_estimator_s019') }}</strong> {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s020')) !!}
               </p>
             </div>
           </div>
@@ -136,7 +136,7 @@
           <div class="reveal-up rounded-2xl bg-slate-50 border border-slate-200/80 p-7">
             <span class="w-10 h-10 rounded-xl bg-navy-950 text-white font-display font-extrabold text-sm flex items-center justify-center mb-5">01</span>
             <h3 class="font-display font-bold text-lg text-navy-950">{{ \App\Models\Setting::value('page_estimator_s043') }}</h3>
-            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s044')) !!}}</p>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s044')) !!}</p>
           </div>
           <div class="reveal-up rounded-2xl bg-slate-50 border border-slate-200/80 p-7">
             <span class="w-10 h-10 rounded-xl bg-royal-600 text-white font-display font-extrabold text-sm flex items-center justify-center mb-5">02</span>
@@ -146,7 +146,7 @@
           <div class="reveal-up rounded-2xl bg-slate-50 border border-slate-200/80 p-7">
             <span class="w-10 h-10 rounded-xl bg-royal-500 text-white font-display font-extrabold text-sm flex items-center justify-center mb-5">03</span>
             <h3 class="font-display font-bold text-lg text-navy-950">{{ \App\Models\Setting::value('page_estimator_s047') }}</h3>
-            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s048')) !!}}</p>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s048')) !!}</p>
           </div>
         </div>
       </div>
@@ -192,7 +192,7 @@
               {{ \App\Models\Setting::value('page_estimator_s053') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s054')) !!}}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_estimator_s054')) !!}
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">
