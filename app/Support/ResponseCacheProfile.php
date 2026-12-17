@@ -3,11 +3,19 @@
 namespace App\Support;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Spatie\Responsecache\CacheProfiles\CacheProfile;
+use Spatie\ResponseCache\CacheProfiles\CacheProfile;
+use Symfony\Component\HttpFoundation\Response;
 
 class ResponseCacheProfile implements CacheProfile
 {
+    /**
+     * Master switch from config/responsecache.php.
+     */
+    public function enabled(Request $request): bool
+    {
+        return (bool) config('responsecache.enabled', true);
+    }
+
     /**
      * Only cache anonymous GET/HEAD page views. Logged-in users always see
      * fresh pages, and tests are never cached so they cannot leak between
@@ -48,6 +56,14 @@ class ResponseCacheProfile implements CacheProfile
         }
 
         return ! $response->headers->has('Set-Cookie');
+    }
+
+    /**
+     * Cached response lifetime in seconds.
+     */
+    public function cacheLifetimeInSeconds(Request $request): int
+    {
+        return (int) config('responsecache.cache.lifetime_in_seconds', 60 * 60 * 24);
     }
 
     /**
