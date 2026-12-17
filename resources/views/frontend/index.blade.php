@@ -581,7 +581,8 @@
             <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
               <button
                 type="button"
-                x-on:click="selectProgramAndScroll(@json($option->name))"
+                data-program="{{ $option->name }}"
+                x-on:click="selectProgramAndScroll($el.dataset.program)"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
                 <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>

@@ -788,7 +788,8 @@
             <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
               <button
                 type="button"
-                x-on:click="selectProgramAndScroll('{{ ($c['rel_name1'] ?? '') }}')"
+                data-program="{{ ($c['rel_name1'] ?? '') }}"
+                x-on:click="selectProgramAndScroll($el.dataset.program)"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
                 <span>{{ ($c['s170'] ?? '') }}</span>
@@ -825,7 +826,8 @@
             <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
               <button
                 type="button"
-                x-on:click="selectProgramAndScroll('{{ ($c['rel_name2'] ?? '') }}')"
+                data-program="{{ ($c['rel_name2'] ?? '') }}"
+                x-on:click="selectProgramAndScroll($el.dataset.program)"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
                 <span>{{ ($c['s183'] ?? '') }}</span>
@@ -862,7 +864,8 @@
             <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
               <button
                 type="button"
-                x-on:click="selectProgramAndScroll('{{ ($c['rel_name3'] ?? '') }}')"
+                data-program="{{ ($c['rel_name3'] ?? '') }}"
+                x-on:click="selectProgramAndScroll($el.dataset.program)"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
                 <span>{{ ($c['s196'] ?? '') }}</span>
