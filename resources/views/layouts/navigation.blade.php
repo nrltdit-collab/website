@@ -70,6 +70,65 @@
             <span>Site Settings</span>
         </a>
 
+        <p class="px-3 mt-5 mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Content</p>
+
+        <a
+            href="{{ route('funding-options.index') }}"
+            x-on:click="sidebarOpen = false"
+            @class([
+                'group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
+                'bg-gradient-to-r from-royal-600 to-royal-500 text-white shadow-lg shadow-royal-600/25' => request()->routeIs('funding-options.*'),
+                'text-slate-300 hover:text-white hover:bg-white/10' => ! request()->routeIs('funding-options.*'),
+            ])
+        >
+            <span @class([
+                'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition',
+                'bg-white/15' => request()->routeIs('funding-options.*'),
+                'bg-white/5 group-hover:bg-white/10' => ! request()->routeIs('funding-options.*'),
+            ])>
+                <i data-lucide="banknote" class="w-4 h-4"></i>
+            </span>
+            <span>Funding Options</span>
+        </a>
+
+        <a
+            href="{{ route('industries.index') }}"
+            x-on:click="sidebarOpen = false"
+            @class([
+                'group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
+                'bg-gradient-to-r from-royal-600 to-royal-500 text-white shadow-lg shadow-royal-600/25' => request()->routeIs('industries.*'),
+                'text-slate-300 hover:text-white hover:bg-white/10' => ! request()->routeIs('industries.*'),
+            ])
+        >
+            <span @class([
+                'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition',
+                'bg-white/15' => request()->routeIs('industries.*'),
+                'bg-white/5 group-hover:bg-white/10' => ! request()->routeIs('industries.*'),
+            ])>
+                <i data-lucide="store" class="w-4 h-4"></i>
+            </span>
+            <span>Industries</span>
+        </a>
+
+        <a
+            href="{{ route('blog.index') }}"
+            x-on:click="sidebarOpen = false"
+            @class([
+                'group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition mb-1',
+                'bg-gradient-to-r from-royal-600 to-royal-500 text-white shadow-lg shadow-royal-600/25' => request()->routeIs('blog.*'),
+                'text-slate-300 hover:text-white hover:bg-white/10' => ! request()->routeIs('blog.*'),
+            ])
+        >
+            <span @class([
+                'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition',
+                'bg-white/15' => request()->routeIs('blog.*'),
+                'bg-white/5 group-hover:bg-white/10' => ! request()->routeIs('blog.*'),
+            ])>
+                <i data-lucide="newspaper" class="w-4 h-4"></i>
+            </span>
+            <span>Blog Posts</span>
+        </a>
+
         <p class="px-3 mt-5 mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Account</p>
 
         <a
