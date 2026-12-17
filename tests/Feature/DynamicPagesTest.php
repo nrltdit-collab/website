@@ -124,13 +124,30 @@ it('creates and publishes a funding option from the dashboard form', function ()
                 'hero_title' => 'Invoice hero title',
             ],
         ])
-        ->assertRedirect(route('funding-options.index'))
+        ->assertRedirect(route('funding-options.edit', \App\Models\FundingOption::query()->where('slug', 'invoice-financing')->firstOrFail()))
         ->assertSessionMissing('errors');
 
     $this->get('/funding-options/invoice-financing')
         ->assertOk()
         ->assertSee('Invoice hero title')
         ->assertSee('Invoice Financing | Trust Bridge Funding');
+});
+
+it('renders the sectioned create forms with correctly named fields', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->get(route('funding-options.create'))
+        ->assertOk()
+        ->assertSee('name="data[name]"', false)
+        ->assertSee('name="data[slug]"', false)
+        ->assertSee('name="data[s008]"', false)
+        ->assertSee('name="data[faq_q1]"', false);
+
+    $this->actingAs($user)->get(route('industries.create'))
+        ->assertOk()
+        ->assertSee('name="data[name]"', false)
+        ->assertSee('name="data[card_title]"', false)
+        ->assertSee('name="data[rel_key1]"', false);
 });
 
 it('creates and publishes an industry from the dashboard form', function () {
@@ -148,7 +165,7 @@ it('creates and publishes an industry from the dashboard form', function () {
                 'hero_title' => 'Fitness hero title',
             ],
         ])
-        ->assertRedirect(route('industries.index'))
+        ->assertRedirect(route('industries.edit', \App\Models\Industry::query()->where('slug', 'fitness-studios')->firstOrFail()))
         ->assertSessionMissing('errors');
 
     $this->get('/industries/fitness-studios')

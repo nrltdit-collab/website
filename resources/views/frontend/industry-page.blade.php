@@ -22,7 +22,7 @@
               {{ ($c['s008'] ?? '') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-700 to-royal-500">{{ ($c['s009'] ?? '') }}</span>
             </h1>
             <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              {{!! \App\Models\Setting::richHtml(($c['s010'] ?? '')) !!}}
+              {!! \App\Models\Setting::richHtml(($c['s010'] ?? '')) !!}
             </p>
             <div class="mt-7 grid grid-cols-3 gap-3 max-w-xl">
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
@@ -501,7 +501,7 @@
             {{ ($c['s090'] ?? '') }}
           </h2>
           <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-            {{!! \App\Models\Setting::richHtml(($c['s091'] ?? '')) !!}}
+            {!! \App\Models\Setting::richHtml(($c['s091'] ?? '')) !!}
           </p>
         </div>
         <div class="grid md:grid-cols-3 gap-5">
@@ -583,7 +583,7 @@
             </h2>
           </div>
           <p class="text-sm text-slate-600 max-w-md">
-            {{!! \App\Models\Setting::richHtml(($c['s117'] ?? '')) !!}}
+            {!! \App\Models\Setting::richHtml(($c['s117'] ?? '')) !!}
           </p>
         </div>
 
@@ -592,21 +592,21 @@
             <span class="w-10 h-10 rounded-xl bg-navy-950 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">01</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ ($c['s118'] ?? '') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(($c['s119'] ?? '')) !!}}
+              {!! \App\Models\Setting::richHtml(($c['s119'] ?? '')) !!}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-600 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">02</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ ($c['s120'] ?? '') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(($c['s121'] ?? '')) !!}}
+              {!! \App\Models\Setting::richHtml(($c['s121'] ?? '')) !!}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-500 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">03</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ ($c['s122'] ?? '') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(($c['s123'] ?? '')) !!}}
+              {!! \App\Models\Setting::richHtml(($c['s123'] ?? '')) !!}
             </p>
           </div>
         </div>
@@ -693,7 +693,7 @@
               {{ ($c['s144'] ?? '') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(($c['s145'] ?? '')) !!}}
+              {!! \App\Models\Setting::richHtml(($c['s145'] ?? '')) !!}
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">

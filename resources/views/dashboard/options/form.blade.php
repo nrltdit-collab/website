@@ -44,6 +44,13 @@
                 @method('PUT')
             @endunless
 
+            @if (session('status') === 'option-saved')
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-4">
+                    <p class="text-sm font-bold text-emerald-800">Saved</p>
+                    <p class="text-xs text-emerald-600 mt-0.5">Your changes are live on the website now.</p>
+                </div>
+            @endif
+
             @if ($errors->any())
                 <div class="rounded-2xl bg-red-50 border border-red-200 px-5 py-4">
                     <p class="text-sm font-bold text-red-700">Please fix the highlighted fields.</p>
@@ -59,7 +66,7 @@
                 <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
                     <h3 class="font-display font-extrabold text-sm text-navy-950 uppercase tracking-wider">{{ $section }}</h3>
                     <div class="mt-4 grid sm:grid-cols-2 gap-4">
-                        @foreach ($fields as [$key, $label, $type])
+                        @foreach ($fields as $key => [$label, $type])
                             <div class="{{ $type === 'textarea' ? 'sm:col-span-2' : '' }}">
                                 <label for="field-{{ $key }}" class="block text-xs font-bold text-slate-700 mb-1.5">{{ $label }}</label>
                                 @if ($type === 'textarea')

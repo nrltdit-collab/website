@@ -21,7 +21,7 @@
               {{ \App\Models\Setting::value('page_about_s006') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-700 to-royal-500">{{ \App\Models\Setting::value('page_about_s007') }}</span>
             </h1>
             <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s008')) !!}}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s008')) !!}
             </p>
             <div class="mt-7 grid grid-cols-3 gap-3 max-w-xl">
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
@@ -502,13 +502,13 @@
             </h2>
             <div class="mt-5 space-y-4">
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s089')) !!}}
+                {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s089')) !!}
               </p>
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s090')) !!}}
+                {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s090')) !!}
               </p>
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s091')) !!}}
+                {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s091')) !!}
               </p>
             </div>
           </div>
@@ -558,21 +558,21 @@
               <i data-lucide="{{ \App\Models\Setting::value('page_about_s105') }}" class="w-5 h-5"></i>
             </div>
             <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_about_s106') }}</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s107')) !!}}</p>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s107')) !!}</p>
           </div>
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/50 hover:shadow-lg transition">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
               <i data-lucide="{{ \App\Models\Setting::value('page_about_s108') }}" class="w-5 h-5"></i>
             </div>
             <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_about_s109') }}</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s110')) !!}}</p>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s110')) !!}</p>
           </div>
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/50 hover:shadow-lg transition">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
               <i data-lucide="{{ \App\Models\Setting::value('page_about_s111') }}" class="w-5 h-5"></i>
             </div>
             <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_about_s112') }}</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s113')) !!}}</p>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s113')) !!}</p>
           </div>
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/50 hover:shadow-lg transition">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
@@ -596,7 +596,7 @@
             </h2>
           </div>
           <p class="text-sm text-slate-600 max-w-md">
-            {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s119')) !!}}
+            {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s119')) !!}
           </p>
         </div>
 
@@ -605,21 +605,21 @@
             <span class="w-10 h-10 rounded-xl bg-navy-950 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">01</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('page_about_s120') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s121')) !!}}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s121')) !!}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-600 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">02</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('page_about_s122') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s123')) !!}}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s123')) !!}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-500 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">03</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('page_about_s124') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s125')) !!}}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s125')) !!}
             </p>
           </div>
         </div>
@@ -659,7 +659,7 @@
               {{ \App\Models\Setting::value('page_about_s133') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s134')) !!}}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s134')) !!}
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">
