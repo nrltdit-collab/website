@@ -10,6 +10,14 @@
                 </p>
             </div>
             <div class="flex items-center gap-2">
+                <a href="{{ route('funding-options.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-navy-950 text-xs font-bold hover:bg-slate-50 transition">
+                    <i data-lucide="banknote" class="w-4 h-4"></i>
+                    <span>Funding Options</span>
+                </a>
+                <a href="{{ route('industries.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-navy-950 text-xs font-bold hover:bg-slate-50 transition">
+                    <i data-lucide="store" class="w-4 h-4"></i>
+                    <span>Industries</span>
+                </a>
                 <a href="{{ route('blog.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-navy-950 text-xs font-bold hover:bg-slate-50 transition">
                     <i data-lucide="newspaper" class="w-4 h-4"></i>
                     <span>Blog Posts</span>

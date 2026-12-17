@@ -558,229 +558,40 @@
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          @foreach (\App\Models\FundingOption::query()->where('published', true)->orderBy('id')->get() as $option)
           <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
-                  <i data-lucide="briefcase" class="w-6 h-6"></i>
+                  <i data-lucide="{{ $option->card['icon'] ?? 'briefcase' }}" class="w-6 h-6"></i>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_1_badge') }}</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ $option->card['badge'] ?? '' }}</span>
               </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_1_title') }}</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_1_desc') }}</p>
+              <h3 class="font-display font-bold text-xl text-navy-950">{{ $option->card['title'] ?? $option->name }}</h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ $option->card['desc'] ?? '' }}</p>
               <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
+                    @foreach (array_filter([$option->card['b1'] ?? '', $option->card['b2'] ?? '', $option->card['b3'] ?? '']) as $bullet)
                     <li class="flex items-center gap-2">
                       <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_1_b1') }}</span>
+                      <span>{{ $bullet }}</span>
                     </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_1_b2') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_1_b3') }}</span>
-                    </li>
+                    @endforeach
               </ul>
             </div>
             <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
               <button
                 type="button"
-                x-on:click="selectProgramAndScroll('Working Capital Loan')"
+                x-on:click="selectProgramAndScroll(@json($option->name))"
                 class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
               >
                 <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ route('frontend.funding_options.working_capital_loan') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
+              <a href="{{ $option->url() }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
             </div>
           </div>
-          <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
-                  <i data-lucide="trending-up" class="w-6 h-6"></i>
-                </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_2_badge') }}</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_2_title') }}</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_2_desc') }}</p>
-              <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_2_b1') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_2_b2') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_2_b3') }}</span>
-                    </li>
-              </ul>
-            </div>
-            <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
-              <button
-                type="button"
-                x-on:click="selectProgramAndScroll('Merchant Cash Advance')"
-                class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
-              >
-                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
-              </button>
-              <a href="{{ route('frontend.funding_options.merchant_cash_advance') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
-            </div>
-          </div>
-          <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
-                  <i data-lucide="layers" class="w-6 h-6"></i>
-                </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_3_badge') }}</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_3_title') }}</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_3_desc') }}</p>
-              <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_3_b1') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_3_b2') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_3_b3') }}</span>
-                    </li>
-              </ul>
-            </div>
-            <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
-              <button
-                type="button"
-                x-on:click="selectProgramAndScroll('Business Line of Credit')"
-                class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
-              >
-                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
-              </button>
-              <a href="{{ route('frontend.funding_options.business_line_of_credit') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
-            </div>
-          </div>
-          <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
-                  <i data-lucide="truck" class="w-6 h-6"></i>
-                </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_4_badge') }}</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_4_title') }}</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_4_desc') }}</p>
-              <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_4_b1') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_4_b2') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_4_b3') }}</span>
-                    </li>
-              </ul>
-            </div>
-            <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
-              <button
-                type="button"
-                x-on:click="selectProgramAndScroll('Equipment Financing')"
-                class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
-              >
-                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
-              </button>
-              <a href="{{ route('frontend.funding_options.equipment_financing') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
-            </div>
-          </div>
-          <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
-                  <i data-lucide="landmark" class="w-6 h-6"></i>
-                </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_5_badge') }}</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_5_title') }}</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_5_desc') }}</p>
-              <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_5_b1') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_5_b2') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_5_b3') }}</span>
-                    </li>
-              </ul>
-            </div>
-            <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
-              <button
-                type="button"
-                x-on:click="selectProgramAndScroll('Long-Term Business Loans')"
-                class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
-              >
-                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
-              </button>
-              <a href="{{ route('frontend.funding_options.long_term_business_loans') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
-            </div>
-          </div>
-          <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <div class="w-12 h-12 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center group-hover:bg-royal-600 group-hover:text-white transition">
-                  <i data-lucide="shield-check" class="w-6 h-6"></i>
-                </div>
-                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">{{ \App\Models\Setting::value('fund_card_6_badge') }}</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('fund_card_6_title') }}</h3>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('fund_card_6_desc') }}</p>
-              <ul class="mt-5 space-y-2 text-xs font-medium text-slate-700 border-t border-slate-100 pt-4">
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_6_b1') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_6_b2') }}</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
-                      <span>{{ \App\Models\Setting::value('fund_card_6_b3') }}</span>
-                    </li>
-              </ul>
-            </div>
-            <div class="mt-7 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
-              <button
-                type="button"
-                x-on:click="selectProgramAndScroll('SBA Loan Programs')"
-                class="inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700 cursor-pointer"
-              >
-                <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
-              </button>
-              <a href="{{ route('frontend.funding_options.sba_loans') }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
-            </div>
-          </div>
-        </div>
+          @endforeach
+
       </div>
     </section>
 
@@ -889,54 +700,21 @@
               {{ \App\Models\Setting::value('ind_title') }}
             </h2>
           </div>
-          <a href="{{ route('frontend.industries.restaurants') }}" class="inline-flex items-center gap-2 text-sm font-bold text-blue-300 hover:text-white transition">
+          <a href="{{ \App\Models\Industry::query()->where('published', true)->orderBy('id')->first()?->url() ?? '#' }}" class="inline-flex items-center gap-2 text-sm font-bold text-blue-300 hover:text-white transition">
             {{ \App\Models\Setting::value('ind_view_all') }}
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            <a href="{{ route('frontend.industries.restaurants') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
-              <i data-lucide="utensils" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_1_title') }}</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_1_desc') }}</p>
+            @foreach (\App\Models\Industry::query()->where('published', true)->orderBy('id')->get() as $industry)
+            <a href="{{ $industry->url() }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
+              <i data-lucide="{{ $industry->card['icon'] ?? 'store' }}" class="w-7 h-7 text-blue-400 mb-4"></i>
+              <h3 class="font-display font-bold text-lg">{{ $industry->card['title'] ?? $industry->name }}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ $industry->card['desc'] ?? '' }}</p>
             </a>
-            <a href="{{ route('frontend.industries.construction') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
-              <i data-lucide="hard-hat" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_2_title') }}</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_2_desc') }}</p>
-            </a>
-            <a href="{{ route('frontend.industries.healthcare') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
-              <i data-lucide="heart-pulse" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_3_title') }}</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_3_desc') }}</p>
-            </a>
-            <a href="{{ route('frontend.industries.retail') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
-              <i data-lucide="shopping-bag" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_4_title') }}</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_4_desc') }}</p>
-            </a>
-            <a href="{{ route('frontend.industries.transportation') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
-              <i data-lucide="truck" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_5_title') }}</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_5_desc') }}</p>
-            </a>
-            <a href="{{ route('frontend.industries.consulting') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
-              <i data-lucide="briefcase" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_6_title') }}</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_6_desc') }}</p>
-            </a>
-            <a href="{{ route('frontend.industries.landscaping') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
-              <i data-lucide="trees" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_7_title') }}</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_7_desc') }}</p>
-            </a>
-            <a href="{{ route('frontend.industries.auto_gas') }}" class="reveal-up group p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/50 transition">
-              <i data-lucide="fuel" class="w-7 h-7 text-blue-400 mb-4"></i>
-              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('ind_card_8_title') }}</h3>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{{ \App\Models\Setting::value('ind_card_8_desc') }}</p>
-            </a>
-        </div>
+            @endforeach
+
       </div>
     </section>
 

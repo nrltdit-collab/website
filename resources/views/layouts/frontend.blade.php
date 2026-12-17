@@ -467,12 +467,9 @@
         <div class="lg:col-span-3">
           <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Funding Options</h4>
           <ul class="space-y-2.5 text-xs">
-            <li><a href="{{ route('frontend.funding_options.working_capital_loan') }}" class="hover:text-white transition">Working Capital Loan</a></li>
-            <li><a href="{{ route('frontend.funding_options.merchant_cash_advance') }}" class="hover:text-white transition">Merchant Cash Advance</a></li>
-            <li><a href="{{ route('frontend.funding_options.business_line_of_credit') }}" class="hover:text-white transition">Business Line of Credit</a></li>
-            <li><a href="{{ route('frontend.funding_options.equipment_financing') }}" class="hover:text-white transition">Equipment Financing</a></li>
-            <li><a href="{{ route('frontend.funding_options.long_term_business_loans') }}" class="hover:text-white transition">Long-Term Business Loans</a></li>
-            <li><a href="{{ route('frontend.funding_options.sba_loans') }}" class="hover:text-white transition">SBA Loan Programs</a></li>
+            @foreach (\App\Models\FundingOption::query()->where('published', true)->orderBy('id')->get() as $footerOption)
+            <li><a href="{{ $footerOption->url() }}" class="hover:text-white transition">{{ $footerOption->name }}</a></li>
+            @endforeach
           </ul>
         </div>
 
@@ -509,7 +506,7 @@
     </div>
   <div class="text-xs text-center pb-5"><a href="{{ route('frontend.blog.index') }}" class="hover:text-white">Blog &amp; Insights</a></div></footer>
 @endif
-<script>window.TBF_ROUTE_MAP = {"about": @json(route('frontend.about')), "contact": @json(route('frontend.contact')), "estimator": @json(route('frontend.estimator')), "faq": @json(route('frontend.faq')), "offers": @json(route('frontend.offers')), "privacy": @json(route('frontend.privacy')), "terms": @json(route('frontend.terms')), "funding-options/business-line-of-credit": @json(route('frontend.funding_options.business_line_of_credit')), "funding-options/equipment-financing": @json(route('frontend.funding_options.equipment_financing')), "funding-options/long-term-business-loans": @json(route('frontend.funding_options.long_term_business_loans')), "funding-options/merchant-cash-advance": @json(route('frontend.funding_options.merchant_cash_advance')), "funding-options/sba-loans": @json(route('frontend.funding_options.sba_loans')), "funding-options/working-capital-loan": @json(route('frontend.funding_options.working_capital_loan')), "industries/auto-gas": @json(route('frontend.industries.auto_gas')), "industries/construction": @json(route('frontend.industries.construction')), "industries/consulting": @json(route('frontend.industries.consulting')), "industries/healthcare": @json(route('frontend.industries.healthcare')), "industries/landscaping": @json(route('frontend.industries.landscaping')), "industries/restaurants": @json(route('frontend.industries.restaurants')), "industries/retail": @json(route('frontend.industries.retail')), "industries/transportation": @json(route('frontend.industries.transportation')), "blog": @json(route('frontend.blog.index'))};</script>
+<script>window.TBF_ROUTE_MAP = {"about": @json(route('frontend.about')), "contact": @json(route('frontend.contact')), "estimator": @json(route('frontend.estimator')), "faq": @json(route('frontend.faq')), "offers": @json(route('frontend.offers')), "privacy": @json(route('frontend.privacy')), "terms": @json(route('frontend.terms')), "funding-options/business-line-of-credit": @json(url('funding-options/business-line-of-credit')), "funding-options/equipment-financing": @json(url('funding-options/equipment-financing')), "funding-options/long-term-business-loans": @json(url('funding-options/long-term-business-loans')), "funding-options/merchant-cash-advance": @json(url('funding-options/merchant-cash-advance')), "funding-options/sba-loans": @json(url('funding-options/sba-loans')), "funding-options/working-capital-loan": @json(url('funding-options/working-capital-loan')), "industries/auto-gas": @json(url('industries/auto-gas')), "industries/construction": @json(url('industries/construction')), "industries/consulting": @json(url('industries/consulting')), "industries/healthcare": @json(url('industries/healthcare')), "industries/landscaping": @json(url('industries/landscaping')), "industries/restaurants": @json(url('industries/restaurants')), "industries/retail": @json(url('industries/retail')), "industries/transportation": @json(url('industries/transportation')), "blog": @json(route('frontend.blog.index'))};</script>
 <script>window.TBF_BASE = '/';</script>
 @stack('scripts')
 </body></html>
