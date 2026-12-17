@@ -3,7 +3,7 @@
 @section('description', \App\Models\Setting::value('page_about_meta_desc'))
 @section('canonical', url('about'))
 @section('content')
-@php(collect([['q' => (string) \App\Models\Setting::value('page_about_faq_q1'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a1')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q2'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a2')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q3'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a3')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q4'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a4')]])->filter(fn ($f) => trim($f['q']) !== '')->values()->all())
+@php($pageFaqs = collect([['q' => (string) \App\Models\Setting::value('page_about_faq_q1'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a1')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q2'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a2')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q3'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a3')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q4'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a4')]])->filter(fn ($f) => trim($f['q']) !== '')->values()->all())
 <script>window.TBF_FAQS = @json($pageFaqs);</script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$item['a']]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
 
