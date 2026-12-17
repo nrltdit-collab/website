@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use App\Support\Concerns\FlushesResponseCache;
 
 #[Fillable([
     'key',
@@ -14,6 +15,8 @@ use Illuminate\Support\Facades\Storage;
 ])]
 class Setting extends Model
 {
+    use FlushesResponseCache;
+
     /**
      * Per-request key/value cache so pages only query the table once.
      *
