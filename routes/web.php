@@ -8,6 +8,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 use Spatie\Honeypot\ProtectAgainstSpam;
+use Spatie\Responsecache\Middlewares\CacheResponse;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,20 +16,20 @@ use Spatie\Honeypot\ProtectAgainstSpam;
 |--------------------------------------------------------------------------
 | All frontend endpoints use clean, extension-free URLs.
 */
-Route::view('/', 'frontend.index')->name('frontend.home');
+Route::view('/', 'frontend.index')->name('frontend.home')->middleware(CacheResponse::class);
 
-Route::view('/about', 'frontend.about', ['seoTitle' => 'About Us | Trust Bridge Funding', 'seoDescription' => 'Learn how Trust Bridge Funding underwrites commercial capital on cash flow — $3B+ facilitated for 55,000+ U.S. businesses with decisions in as little as 2 hours.'])->name('frontend.about');
+Route::view('/about', 'frontend.about', ['seoTitle' => 'About Us | Trust Bridge Funding', 'seoDescription' => 'Learn how Trust Bridge Funding underwrites commercial capital on cash flow — $3B+ facilitated for 55,000+ U.S. businesses with decisions in as little as 2 hours.'])->name('frontend.about')->middleware(CacheResponse::class);
 
-Route::view('/contact', 'frontend.contact', ['seoTitle' => 'Contact Us | Trust Bridge Funding', 'seoDescription' => "Contact Trust Bridge Funding's underwriting desk at (844) 501-8662 or funding@trustbridgefunding.com. Advisors available Mon–Fri, 8:30 AM – 7:00 PM EST."])->name('frontend.contact');
-Route::view('/estimator', 'frontend.estimator', ['seoTitle' => 'Funding Capacity Estimator | Trust Bridge Funding', 'seoDescription' => 'Estimate your business borrowing capacity from monthly revenue and time in business. Cash-flow based ranges with no generic rates — get a tailored offer in ~2 hours.'])->name('frontend.estimator');
-Route::view('/faq', 'frontend.faq', ['seoTitle' => 'Frequently Asked Questions | Trust Bridge Funding', 'seoDescription' => 'Answers about eligibility, soft credit pulls, required documents, funding timelines, and how Trust Bridge cash-flow underwriting works.'])->name('frontend.faq');
-Route::view('/offers', 'frontend.offers', ['seoTitle' => 'Priority Funding Review | Trust Bridge Funding', 'seoDescription' => 'Request a priority business funding review and compare tailored funding options. Free eligibility check, soft inquiry, no obligation to accept.', 'minimalChrome' => true])->name('frontend.offers');
-Route::view('/privacy', 'frontend.privacy', ['seoTitle' => 'Privacy Policy | Trust Bridge Funding', 'seoDescription' => 'How Trust Bridge Funding collects, uses, safeguards, and shares information submitted through this website.'])->name('frontend.privacy');
-Route::view('/terms', 'frontend.terms', ['seoTitle' => 'Website Terms of Use | Trust Bridge Funding', 'seoDescription' => 'Terms that apply when you visit or use the Trust Bridge Funding website.'])->name('frontend.terms');
-Route::get('/funding-options/{slug}', [\App\Http\Controllers\FundingOptionPageController::class, 'show'])->name('frontend.funding_options.show');
-Route::get('/industries/{slug}', [\App\Http\Controllers\IndustryPageController::class, 'show'])->name('frontend.industries.show');
-Route::get('/blog', [BlogController::class, 'index'])->name('frontend.blog.index');
-Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('frontend.blog.show');
+Route::view('/contact', 'frontend.contact', ['seoTitle' => 'Contact Us | Trust Bridge Funding', 'seoDescription' => "Contact Trust Bridge Funding's underwriting desk at (844) 501-8662 or funding@trustbridgefunding.com. Advisors available Mon–Fri, 8:30 AM – 7:00 PM EST."])->name('frontend.contact')->middleware(CacheResponse::class);
+Route::view('/estimator', 'frontend.estimator', ['seoTitle' => 'Funding Capacity Estimator | Trust Bridge Funding', 'seoDescription' => 'Estimate your business borrowing capacity from monthly revenue and time in business. Cash-flow based ranges with no generic rates — get a tailored offer in ~2 hours.'])->name('frontend.estimator')->middleware(CacheResponse::class);
+Route::view('/faq', 'frontend.faq', ['seoTitle' => 'Frequently Asked Questions | Trust Bridge Funding', 'seoDescription' => 'Answers about eligibility, soft credit pulls, required documents, funding timelines, and how Trust Bridge cash-flow underwriting works.'])->name('frontend.faq')->middleware(CacheResponse::class);
+Route::view('/offers', 'frontend.offers', ['seoTitle' => 'Priority Funding Review | Trust Bridge Funding', 'seoDescription' => 'Request a priority business funding review and compare tailored funding options. Free eligibility check, soft inquiry, no obligation to accept.', 'minimalChrome' => true])->name('frontend.offers')->middleware(CacheResponse::class);
+Route::view('/privacy', 'frontend.privacy', ['seoTitle' => 'Privacy Policy | Trust Bridge Funding', 'seoDescription' => 'How Trust Bridge Funding collects, uses, safeguards, and shares information submitted through this website.'])->name('frontend.privacy')->middleware(CacheResponse::class);
+Route::view('/terms', 'frontend.terms', ['seoTitle' => 'Website Terms of Use | Trust Bridge Funding', 'seoDescription' => 'Terms that apply when you visit or use the Trust Bridge Funding website.'])->name('frontend.terms')->middleware(CacheResponse::class);
+Route::get('/funding-options/{slug}', [\App\Http\Controllers\FundingOptionPageController::class, 'show'])->name('frontend.funding_options.show')->middleware(CacheResponse::class);
+Route::get('/industries/{slug}', [\App\Http\Controllers\IndustryPageController::class, 'show'])->name('frontend.industries.show')->middleware(CacheResponse::class);
+Route::get('/blog', [BlogController::class, 'index'])->name('frontend.blog.index')->middleware(CacheResponse::class);
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('frontend.blog.show')->middleware(CacheResponse::class);
 
 
 Route::post('/prequal-submit', [FormSubmissionController::class, 'storePreQualification'])

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use App\Support\Concerns\FlushesResponseCache;
 
 #[Fillable([
     'slug',
@@ -20,6 +21,8 @@ use Illuminate\Database\Eloquent\Model;
 ])]
 class BlogPost extends Model
 {
+    use FlushesResponseCache;
+
     /**
      * Public URL for this post.
      */

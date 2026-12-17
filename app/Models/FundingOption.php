@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use App\Support\Concerns\FlushesResponseCache;
 
 #[Fillable([
     'slug',
@@ -17,6 +18,8 @@ use Illuminate\Database\Eloquent\Model;
 ])]
 class FundingOption extends Model
 {
+    use FlushesResponseCache;
+
     /**
      * Attribute casts.
      *

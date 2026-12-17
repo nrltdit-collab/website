@@ -350,6 +350,18 @@ function trustBridgeApp() {
           }
         },
 
+        csrfHeaders() {
+          const raw = document.cookie.split('; ').find(c => c.startsWith('XSRF-TOKEN='))?.slice('XSRF-TOKEN='.length) || '';
+          if (raw) {
+            try {
+              return { 'X-XSRF-TOKEN': decodeURIComponent(raw) };
+            } catch (e) {
+              return { 'X-XSRF-TOKEN': raw };
+            }
+          }
+          return { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' };
+        },
+
         extractSecurityFields(formEl) {
           const extra = {};
           if (!formEl) return extra;
@@ -365,7 +377,6 @@ function trustBridgeApp() {
           if (this.formState.isProcessing) return;
           this.formState.isProcessing = true;
 
-          const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
           const summary = this.prequalSummary;
           const securityFields = this.extractSecurityFields(formEl);
 
@@ -375,7 +386,7 @@ function trustBridgeApp() {
               headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json',
-                'X-CSRF-TOKEN': csrfToken
+                ...this.csrfHeaders()
               },
               body: JSON.stringify({
                 ...securityFields,
@@ -440,7 +451,6 @@ function trustBridgeApp() {
           if (this.contactSubmitting) return;
           this.contactSubmitting = true;
 
-          const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
           const securityFields = this.extractSecurityFields(formEl);
 
           try {
@@ -449,7 +459,7 @@ function trustBridgeApp() {
               headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json',
-                'X-CSRF-TOKEN': csrfToken
+                ...this.csrfHeaders()
               },
               body: JSON.stringify({
                 ...securityFields,
