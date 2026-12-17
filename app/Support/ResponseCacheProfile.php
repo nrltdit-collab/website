@@ -71,6 +71,18 @@ class ResponseCacheProfile implements CacheProfile
      */
     public function useCacheNameSuffix(Request $request): string
     {
-        return '';
+        // Bust the cache automatically whenever the built assets change (new
+        // vite build = new manifest hash) or the dev-server marker flips, so
+        // pages cached with stale asset URLs are never served again.
+        $suffix = is_file(public_path('hot')) ? 'dev' : 'built';
+
+        $manifest = public_path('build/manifest.json');
+        if (is_file($manifest)) {
+            $suffix .= '-' . substr((string) md5_file($manifest), 0, 12);
+        } else {
+            $suffix .= '-nomanifest';
+        }
+
+        return $suffix;
     }
 }
