@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FormSubmissionController;
 use App\Http\Controllers\ProfileController;
@@ -37,11 +39,8 @@ Route::view('/industries/landscaping', 'frontend.industries.landscaping', ['seoT
 Route::view('/industries/restaurants', 'frontend.industries.restaurants', ['seoTitle' => 'Business Funding for Restaurants | Trust Bridge Funding', 'seoDescription' => "Restaurants operate on thin margins and unpredictable daily revenue. Our cash-flow underwriting understands that — approving based on your actual deposits so you can fund equipment, build-outs, and seasonal staffing without a bank's rigid checklist. Get pre-qualified in 60 seconds with a soft credit pull only. Decisions in as little as 2 hours."])->name('frontend.industries.restaurants');
 Route::view('/industries/retail', 'frontend.industries.retail', ['seoTitle' => 'Business Funding for Retail & E-Com | Trust Bridge Funding', 'seoDescription' => 'Retail lives and dies by inventory timing. Trust Bridge helps you stock up ahead of peak seasons, fund the marketing that drives traffic, and keep cash flowing through the quiet months in between. Get pre-qualified in 60 seconds with a soft credit pull only. Decisions in as little as 2 hours.'])->name('frontend.industries.retail');
 Route::view('/industries/transportation', 'frontend.industries.transportation', ['seoTitle' => 'Business Funding for Transportation | Trust Bridge Funding', 'seoDescription' => 'From owner-operators to regional carriers, transportation businesses need capital that moves fast — for trucks, repairs, and the fuel reserves that keep loads moving. Our underwriting is built for freight cash flow. Get pre-qualified in 60 seconds with a soft credit pull only. Decisions in as little as 2 hours.'])->name('frontend.industries.transportation');
-Route::view('/blog/business-funding-documents', 'frontend.blog.business-funding-documents', ['seoTitle' => 'Documents to Prepare for a Business Funding Review | Trust Bridge Funding Blog', 'seoDescription' => 'Get organized with a straightforward checklist before you speak with a funding specialist.'])->name('frontend.blog.business_funding_documents');
-Route::view('/blog/cash-flow-planning', 'frontend.blog.cash-flow-planning', ['seoTitle' => 'Cash Flow Planning for Small Businesses | Trust Bridge Funding Blog', 'seoDescription' => 'A practical way to plan for uneven revenue, upcoming expenses, and the next stage of growth.'])->name('frontend.blog.cash_flow_planning');
-Route::view('/blog/equipment-financing-guide', 'frontend.blog.equipment-financing-guide', ['seoTitle' => 'A Guide to Financing Business Equipment | Trust Bridge Funding Blog', 'seoDescription' => 'A practical checklist for assessing equipment purchases, financing structure, and operating impact.'])->name('frontend.blog.equipment_financing_guide');
-Route::view('/blog', 'frontend.blog.index', ['seoTitle' => 'Business Funding Blog | Trust Bridge Funding', 'seoDescription' => 'Business owner guides on cash flow planning, working capital, equipment financing, and funding preparation.'])->name('frontend.blog.index');
-Route::view('/blog/working-capital', 'frontend.blog.working-capital', ['seoTitle' => 'Working Capital: What Business Owners Should Know | Trust Bridge Funding Blog', 'seoDescription' => 'Learn what working capital can cover and how to prepare for a responsible funding review.'])->name('frontend.blog.working_capital');
+Route::get('/blog', [BlogController::class, 'index'])->name('frontend.blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('frontend.blog.show');
 
 
 Route::post('/prequal-submit', [FormSubmissionController::class, 'storePreQualification'])
@@ -63,6 +62,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/settings', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::get('/dashboard/settings/{group}', [SettingsController::class, 'show'])->name('settings.group');
     Route::post('/dashboard/settings', [SettingsController::class, 'update'])->name('settings.update');
+
+    Route::get('/dashboard/blog', [BlogPostController::class, 'index'])->name('blog.index');
+    Route::get('/dashboard/blog/create', [BlogPostController::class, 'create'])->name('blog.create');
+    Route::post('/dashboard/blog', [BlogPostController::class, 'store'])->name('blog.store');
+    Route::get('/dashboard/blog/{blogPost}/edit', [BlogPostController::class, 'edit'])->name('blog.edit');
+    Route::put('/dashboard/blog/{blogPost}', [BlogPostController::class, 'update'])->name('blog.update');
+    Route::delete('/dashboard/blog/{blogPost}', [BlogPostController::class, 'destroy'])->name('blog.destroy');
 });
 
 require __DIR__.'/auth.php';

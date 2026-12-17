@@ -10,6 +10,10 @@
                 </p>
             </div>
             <div class="flex items-center gap-2">
+                <a href="{{ route('blog.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-navy-950 text-xs font-bold hover:bg-slate-50 transition">
+                    <i data-lucide="newspaper" class="w-4 h-4"></i>
+                    <span>Blog Posts</span>
+                </a>
                 <a href="{{ route('settings.edit') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-800 transition">
                     <i data-lucide="settings" class="w-4 h-4"></i>
                     <span>Site Settings</span>
