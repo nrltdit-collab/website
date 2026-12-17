@@ -5,15 +5,15 @@ namespace App\Support;
 /**
  * Section maps for the Funding Option / Industry admin forms.
  *
- * Each section is a fieldset on the form; each field entry is
- * [key, label, type] where type is text or textarea.
+ * Each section is a fieldset on the form; each field entry is a
+ * key => [label, type] pair where type is text or textarea.
  */
 class OptionForms
 {
     /**
      * Funding option form sections, in template order.
      *
-     * @return array<string, array<int, array{0: string, 1: string, 2: string}>>
+     * @return array<string, array<string, array{0: string, 1: string}>>
      */
     public static function funding(): array
     {
@@ -274,7 +274,7 @@ class OptionForms
     /**
      * Industry form sections, in template order.
      *
-     * @return array<string, array<int, array{0: string, 1: string, 2: string}>>
+     * @return array<string, array<string, array{0: string, 1: string}>>
      */
     public static function industry(): array
     {
@@ -473,7 +473,7 @@ class OptionForms
     {
         $out = [];
         foreach ($sections as $fields) {
-            foreach ($fields as [$key, $label, $type]) {
+            foreach ($fields as $key => [$label, $type]) {
                 $out[$key] = [$label, $type];
             }
         }
