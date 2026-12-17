@@ -10,7 +10,7 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-slate-100 text-navy-950" x-data="{ sidebarOpen: false }">
+    <body class="font-display antialiased bg-slate-100 text-navy-950" x-data="{ sidebarOpen: false }">
         <div class="min-h-screen">
             @include('layouts.navigation')
 
