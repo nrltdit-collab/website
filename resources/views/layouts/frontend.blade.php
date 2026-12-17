@@ -421,7 +421,7 @@
 @endif
 @yield('content')
 @if(!empty($minimalChrome))
-<footer class="bg-navy-950 text-slate-400 py-7 border-t border-white/10"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs"><span>{{ $footerCopyright }}</span><div class="flex flex-wrap justify-center gap-4"><a href="{{ route('frontend.privacy') }}" class="hover:text-white">Privacy</a><a href="{{ route('frontend.terms') }}" class="hover:text-white">Terms</a><a href="{{ route('frontend.commercial_financing_disclosure') }}" class="hover:text-white">Financing Disclosure</a><a href="{{ route('frontend.state_disclosures') }}" class="hover:text-white">State Disclosures</a></div></div><p class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-4 text-[10px] leading-relaxed text-slate-500">{{ $footerMinimalDisclaimer }}</p></footer>
+<footer class="bg-navy-950 text-slate-400 py-7 border-t border-white/10"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs"><span>{{ $footerCopyright }}</span><div class="flex flex-wrap justify-center gap-4"><a href="{{ route('frontend.privacy') }}" class="hover:text-white">Privacy</a><a href="{{ route('frontend.terms') }}" class="hover:text-white">Terms</a></div></div><p class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-4 text-[10px] leading-relaxed text-slate-500">{!! \App\Models\Setting::richHtml($footerMinimalDisclaimer, '') !!}</p></footer>
 @else
 <footer class="bg-navy-950 text-slate-400 pt-16 pb-12 border-t border-white/10 mt-auto">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -445,7 +445,7 @@
             @endif
           </a>
           <p class="mt-4 text-xs leading-relaxed text-slate-400 max-w-sm">
-            {{ $footerAbout }}
+            {!! \App\Models\Setting::richHtml($footerAbout, '') !!}
           </p>
           @if (count($socials))
             <div class="mt-4 flex items-center gap-2.5">
@@ -489,28 +489,27 @@
         </div>
 
         <div class="lg:col-span-3">
-          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Corporate Offices</h4>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Corporate Office</h4>
           <ul class="space-y-3 text-xs"><li><strong class="text-slate-200 block">Corporate Office</strong>{{ $address }}</li></ul>
         </div>
       </div>
 
       <div class="pt-8 text-[11px] leading-relaxed text-slate-500 space-y-3">
         <p>
-          <strong>Commercial Financing Disclosure:</strong> {{ $footerDisclosure }}
+          {!! \App\Models\Setting::richHtml($footerDisclosure, '') !!}
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 text-slate-400">
           <span>{{ $footerCopyright }}</span>
           <div class="flex gap-5">
             <a href="{{ route('frontend.privacy') }}" class="hover:text-white transition">Privacy Policy</a>
             <a href="{{ route('frontend.terms') }}" class="hover:text-white transition">Terms of Use</a>
-            <a href="{{ route('frontend.state_disclosures') }}" class="hover:text-white transition">State Disclosures</a>
           </div>
         </div>
       </div>
     </div>
-  <div class="text-xs text-center pb-5"><a href="{{ route('frontend.blog.index') }}" class="hover:text-white">Blog &amp; Insights</a></div><div class="text-center text-[11px] pb-4"><a href="{{ route('frontend.commercial_financing_disclosure') }}" class="hover:text-white transition">Commercial Financing Disclosure</a> · <a href="{{ route('frontend.compliance') }}" class="hover:text-white transition">Compliance Center</a></div></footer>
+  <div class="text-xs text-center pb-5"><a href="{{ route('frontend.blog.index') }}" class="hover:text-white">Blog &amp; Insights</a></div></footer>
 @endif
-<script>window.TBF_ROUTE_MAP = {"about": @json(route('frontend.about')), "commercial-financing-disclosure": @json(route('frontend.commercial_financing_disclosure')), "compliance": @json(route('frontend.compliance')), "contact": @json(route('frontend.contact')), "estimator": @json(route('frontend.estimator')), "faq": @json(route('frontend.faq')), "offers": @json(route('frontend.offers')), "privacy": @json(route('frontend.privacy')), "state-disclosures": @json(route('frontend.state_disclosures')), "terms": @json(route('frontend.terms')), "funding-options/business-line-of-credit": @json(route('frontend.funding_options.business_line_of_credit')), "funding-options/equipment-financing": @json(route('frontend.funding_options.equipment_financing')), "funding-options/long-term-business-loans": @json(route('frontend.funding_options.long_term_business_loans')), "funding-options/merchant-cash-advance": @json(route('frontend.funding_options.merchant_cash_advance')), "funding-options/sba-loans": @json(route('frontend.funding_options.sba_loans')), "funding-options/working-capital-loan": @json(route('frontend.funding_options.working_capital_loan')), "industries/auto-gas": @json(route('frontend.industries.auto_gas')), "industries/construction": @json(route('frontend.industries.construction')), "industries/consulting": @json(route('frontend.industries.consulting')), "industries/healthcare": @json(route('frontend.industries.healthcare')), "industries/landscaping": @json(route('frontend.industries.landscaping')), "industries/restaurants": @json(route('frontend.industries.restaurants')), "industries/retail": @json(route('frontend.industries.retail')), "industries/transportation": @json(route('frontend.industries.transportation')), "blog/business-funding-documents": @json(route('frontend.blog.business_funding_documents')), "blog/cash-flow-planning": @json(route('frontend.blog.cash_flow_planning')), "blog/equipment-financing-guide": @json(route('frontend.blog.equipment_financing_guide')), "blog": @json(route('frontend.blog.index')), "blog/working-capital": @json(route('frontend.blog.working_capital'))};</script>
+<script>window.TBF_ROUTE_MAP = {"about": @json(route('frontend.about')), "contact": @json(route('frontend.contact')), "estimator": @json(route('frontend.estimator')), "faq": @json(route('frontend.faq')), "offers": @json(route('frontend.offers')), "privacy": @json(route('frontend.privacy')), "terms": @json(route('frontend.terms')), "funding-options/business-line-of-credit": @json(route('frontend.funding_options.business_line_of_credit')), "funding-options/equipment-financing": @json(route('frontend.funding_options.equipment_financing')), "funding-options/long-term-business-loans": @json(route('frontend.funding_options.long_term_business_loans')), "funding-options/merchant-cash-advance": @json(route('frontend.funding_options.merchant_cash_advance')), "funding-options/sba-loans": @json(route('frontend.funding_options.sba_loans')), "funding-options/working-capital-loan": @json(route('frontend.funding_options.working_capital_loan')), "industries/auto-gas": @json(route('frontend.industries.auto_gas')), "industries/construction": @json(route('frontend.industries.construction')), "industries/consulting": @json(route('frontend.industries.consulting')), "industries/healthcare": @json(route('frontend.industries.healthcare')), "industries/landscaping": @json(route('frontend.industries.landscaping')), "industries/restaurants": @json(route('frontend.industries.restaurants')), "industries/retail": @json(route('frontend.industries.retail')), "industries/transportation": @json(route('frontend.industries.transportation')), "blog/business-funding-documents": @json(route('frontend.blog.business_funding_documents')), "blog/cash-flow-planning": @json(route('frontend.blog.cash_flow_planning')), "blog/equipment-financing-guide": @json(route('frontend.blog.equipment_financing_guide')), "blog": @json(route('frontend.blog.index')), "blog/working-capital": @json(route('frontend.blog.working_capital'))};</script>
 <script>window.TBF_BASE = '/';</script>
 @stack('scripts')
 </body></html>

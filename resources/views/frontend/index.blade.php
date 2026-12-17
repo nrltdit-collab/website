@@ -10,7 +10,7 @@
     ['q' => \App\Models\Setting::value('faq_4_q'), 'a' => \App\Models\Setting::value('faq_4_a')],
 ])
 <script>window.TBF_FAQS = @json($pageFaqs);</script>
-<script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$item['a']]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>\App\Models\Setting::plainText($item['a'])]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
 
     <!-- 1. HERO SECTION WITH INTERACTIVE 60-SECOND AUTO-ADVANCING MULTI-STEP FORM -->
     <section id="prequal-form" class="hero-mesh grid-subtle relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-slate-200/80">
@@ -29,7 +29,7 @@
             </h1>
 
             <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              {!! \App\Models\Setting::boldText(\App\Models\Setting::value('hero_subtitle') ?? '') !!}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('hero_subtitle') ?? '') !!}
             </p>
 
             <!-- Trust & Qualification Highlights -->
@@ -498,7 +498,7 @@
         </div>
       </div>
     </section>
-<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-shop.jpg') }}" alt="A small-business owner reviewing the day’s operations" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{{ \App\Models\Setting::value('band_desc') }}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('band_cta') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
+<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-shop.jpg') }}" alt="A small-business owner reviewing the day’s operations" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('band_desc')) !!}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('band_cta') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
 
 
     <x-trust-strip />
@@ -514,7 +514,7 @@
             </h2>
           </div>
           <p class="text-sm text-slate-600 max-w-md">
-            {{ \App\Models\Setting::value('how_intro') }}
+            {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('how_intro')) !!}
           </p>
         </div>
 
@@ -523,21 +523,21 @@
             <span class="w-10 h-10 rounded-xl bg-navy-950 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">01</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('how_step_1_title') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{ \App\Models\Setting::value('how_step_1_desc') }}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('how_step_1_desc')) !!}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-600 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">02</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('how_step_2_title') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{ \App\Models\Setting::value('how_step_2_desc') }}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('how_step_2_desc')) !!}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-500 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">03</span>
             <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('how_step_3_title') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              {{ \App\Models\Setting::value('how_step_3_desc') }}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('how_step_3_desc')) !!}
             </p>
           </div>
         </div>
@@ -553,7 +553,7 @@
             {{ \App\Models\Setting::value('fund_title') }}
           </h2>
           <p class="mt-4 text-slate-600 text-sm sm:text-lg leading-relaxed">
-            {{ \App\Models\Setting::value('fund_intro') }}
+            {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('fund_intro')) !!}
           </p>
         </div>
 
@@ -794,12 +794,12 @@
               {{ \App\Models\Setting::value('calc_title') }}
             </h2>
             <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-              {{ \App\Models\Setting::value('calc_desc') }}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('calc_desc')) !!}
             </p>
             <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-3.5">
               <i data-lucide="info" class="w-5 h-5 text-royal-600 shrink-0 mt-0.5"></i>
               <p class="text-xs text-slate-600 leading-relaxed">
-                <strong>{{ \App\Models\Setting::value('calc_note_title') }}</strong> {{ \App\Models\Setting::value('calc_note_desc') }}
+                <strong>{{ \App\Models\Setting::value('calc_note_title') }}</strong> {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('calc_note_desc')) !!}
               </p>
             </div>
           </div>
@@ -958,7 +958,7 @@
                 <span class="text-xs font-semibold text-slate-500">{{ \App\Models\Setting::value('test_1_sector') }}</span>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed">
-                {{ \App\Models\Setting::value('test_1_quote') }}
+                {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('test_1_quote')) !!}
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80">
@@ -974,7 +974,7 @@
                 <span class="text-xs font-semibold text-slate-500">{{ \App\Models\Setting::value('test_2_sector') }}</span>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed">
-                {{ \App\Models\Setting::value('test_2_quote') }}
+                {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('test_2_quote')) !!}
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80">
@@ -990,7 +990,7 @@
                 <span class="text-xs font-semibold text-slate-500">{{ \App\Models\Setting::value('test_3_sector') }}</span>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed">
-                {{ \App\Models\Setting::value('test_3_quote') }}
+                {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('test_3_quote')) !!}
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200/80">
@@ -1050,7 +1050,7 @@
                 <span class="font-display font-bold text-sm sm:text-base text-navy-950" x-text="faq.q"></span>
                 <i data-lucide="chevron-down" class="w-5 h-5 text-royal-600 shrink-0 transition-transform duration-200" :class="activeFaq === idx ? 'rotate-180' : ''"></i>
               </button>
-              <div x-show="activeFaq === idx" x-collapse class="px-5 sm:px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4" x-text="faq.a"></div>
+              <div x-show="activeFaq === idx" x-collapse class="px-5 sm:px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4" x-html="faq.a"></div>
             </div>
           </template>
         </div>
@@ -1067,7 +1067,7 @@
               {{ \App\Models\Setting::value('contact_title') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              {{ \App\Models\Setting::value('contact_desc') }}
+              {!! \App\Models\Setting::richHtml(\App\Models\Setting::value('contact_desc')) !!}
             </p>
             <div class="mt-6 flex flex-wrap gap-6 text-sm">
               <a href="{{ \App\Models\Setting::phoneHref() }}" class="inline-flex items-center gap-2.5 font-bold text-navy-950 hover:text-royal-600 transition">

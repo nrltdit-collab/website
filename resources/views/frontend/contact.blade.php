@@ -12,7 +12,7 @@ $pageFaqs = [
 ];
 @endphp
 <script>window.TBF_FAQS = @json($pageFaqs);</script>
-<script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$item['a']]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>\App\Models\Setting::plainText($item['a'])]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
 
     <!-- Contact Hero -->
     <section class="hero-mesh grid-subtle relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-16 border-b border-slate-200/80">
@@ -128,41 +128,6 @@ $pageFaqs = [
                 </p>
               </form>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Offices -->
-    <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12 reveal-up">
-          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('page_contact_offices_eyebrow') }}</span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-            {{ \App\Models\Setting::value('page_contact_offices_title') }}
-          </h2>
-        </div>
-        <div class="grid md:grid-cols-3 gap-5">
-          <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6">
-            <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="building-2" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_contact_office_1_name') }}</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{!! nl2br(e(\App\Models\Setting::value('page_contact_office_1_addr'))) !!}</p>
-          </div>
-          <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6">
-            <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="building-2" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_contact_office_2_name') }}</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{!! nl2br(e(\App\Models\Setting::value('page_contact_office_2_addr'))) !!}</p>
-          </div>
-          <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6">
-            <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="building-2" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_contact_office_3_name') }}</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{!! nl2br(e(\App\Models\Setting::value('page_contact_office_3_addr'))) !!}</p>
           </div>
         </div>
       </div>

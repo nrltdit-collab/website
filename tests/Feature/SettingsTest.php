@@ -145,7 +145,7 @@ it('persists page settings and reflects them on the contact page', function () {
         ->post(route('settings.update'), [
             'settings' => settingsPayload([
                 'page_contact_hero_title' => 'Talk to a [[Capital Advisor]]',
-                'page_contact_office_1_name' => 'Brooklyn Hub',
+                'page_contact_form_title' => 'Send a Secure Message',
                 'trust_line' => 'Trusted by 42,000+ operators',
             ]),
         ])
@@ -155,7 +155,7 @@ it('persists page settings and reflects them on the contact page', function () {
     $this->get('/contact')
         ->assertOk()
         ->assertSee('Talk to a')
-        ->assertSee('Brooklyn Hub')
+        ->assertSee('Send a Secure Message')
         ->assertSee('Trusted by 42,000+ operators');
 });
 

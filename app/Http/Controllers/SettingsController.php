@@ -68,8 +68,20 @@ class SettingsController extends Controller
             $fieldRules = [
                 ($field['required'] ?? false) ? 'required' : 'nullable',
                 'string',
-                'max:'.($field['max'] ?? 500),
             ];
+
+            if ($field['type'] === 'editor') {
+                // Rich HTML is capped on its plain-text length, not its markup.
+                $max = $field['max'] ?? 500;
+
+                $fieldRules[] = function (string $attribute, mixed $value, \Closure $fail) use ($max): void {
+                    if (is_string($value) && mb_strlen(Setting::plainText($value)) > $max) {
+                        $fail("The {$attribute} field may not be greater than {$max} characters.");
+                    }
+                };
+            } else {
+                $fieldRules[] = 'max:'.($field['max'] ?? 500);
+            }
 
             if ($field['type'] === 'url') {
                 $fieldRules[] = 'url';
@@ -95,8 +107,13 @@ class SettingsController extends Controller
             }
 
             $value = $validated['settings'][$key] ?? null;
+            $value = is_string($value) ? trim($value) : null;
 
-            Setting::setValue($key, is_string($value) ? trim($value) : null);
+            if ($value !== null && $field['type'] === 'editor') {
+                $value = Setting::sanitizeHtml($value);
+            }
+
+            Setting::setValue($key, $value);
         }
 
         foreach ($imageKeys as $key) {
