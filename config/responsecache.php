@@ -1,50 +1,91 @@
 <?php
 
 use App\Support\ResponseCacheProfile;
+use Spatie\ResponseCache\Hasher\DefaultHasher;
+use Spatie\ResponseCache\Replacers\CsrfTokenReplacer;
+use Spatie\ResponseCache\Serializers\JsonSerializer;
 
 return [
     /*
      * Determine if the response cache should be enabled.
      */
-    'enabled' => env('RESPONSECACHE_ENABLED', true),
+    'enabled' => env('RESPONSE_CACHE_ENABLED', true),
 
     /*
-     * The cache store where the response cache will be saved. Set to null to
-     * use the application's default cache store.
-     */
-    'cache_store' => env('RESPONSECACHE_CACHE_STORE'),
-
-    /*
-     * The number of seconds until a cached response expires. Content edits
-     * flush the cache automatically (see App\Support\Concerns\FlushesResponseCache),
+     * The cache store used for responses + cache lifetime. Content edits
+     * flush the cache automatically (App\Support\Concerns\FlushesResponseCache),
      * so a long lifetime is safe.
      */
-    'cache_lifetime_seconds' => env('RESPONSECACHE_CACHE_LIFETIME', 60 * 60 * 24),
+    'cache' => [
+        'store' => env('RESPONSE_CACHE_DRIVER', 'file'),
+        'lifetime_in_seconds' => (int) env('RESPONSE_CACHE_LIFETIME', 60 * 60 * 24),
+        'tag' => env('RESPONSE_CACHE_TAG', ''),
+    ],
 
     /*
-     * This cache profile determines which requests should be cached. The app
-     * profile only caches anonymous GET requests and skips unit tests.
+     * A page is cached after this many requests (per cache key).
+     */
+    'minimum_requests' => [
+        'count' => (int) env('RESPONSE_CACHE_MINIMUM_REQUESTS', 1),
+        'lifetime_in_seconds' => (int) env('RESPONSE_CACHE_MINIMUM_REQUESTS_LIFETIME', 60 * 60 * 24),
+        'store' => env('RESPONSE_CACHE_MINIMUM_REQUESTS_STORE'),
+    ],
+
+    /*
+     * Requests containing these headers/values bypass the cache entirely.
+     */
+    'bypass' => [
+        'header_name' => env('CACHE_BYPASS_HEADER_NAME'),
+        'header_value' => env('CACHE_BYPASS_HEADER_VALUE'),
+    ],
+
+    /*
+     * Debug headers showing cache status.
+     */
+    'debug' => [
+        'enabled' => env('APP_DEBUG', false),
+        'cache_time_header_name' => 'X-Cache-Time',
+        'cache_status_header_name' => 'X-Cache-Status',
+        'cache_age_header_name' => 'X-Cache-Age',
+        'cache_key_header_name' => 'X-Cache-Key',
+    ],
+
+    /*
+     * Tracking query parameters that do not create separate cache entries.
+     */
+    'ignored_query_parameters' => [
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content',
+        'gclid',
+        'fbclid',
+    ],
+
+    /*
+     * Requests containing any of these headers bypass cache reads and writes.
+     */
+    'excluded_request_headers' => [
+        'X-Livewire',
+        'X-Livewire-Navigate',
+        'X-Inertia',
+    ],
+
+    /*
+     * The custom app profile caches anonymous page views only: no logged-in
+     * users, no tests, only clean GET/HEAD responses.
      */
     'cache_profile' => ResponseCacheProfile::class,
 
-    /*
-     * This cache profile can be used to skip caching for specific routes.
-     */
-    'cache_profile_overrides' => [],
+    'hasher' => DefaultHasher::class,
+
+    'serializer' => JsonSerializer::class,
 
     /*
-     * Set to false so browsers always revalidate: edits become visible on
-     * reload as soon as the server-side cache is flushed.
+     * Cached pages get per-visitor CSRF tokens replaced on the way out.
      */
-    'use_cache_headers' => false,
-
-    /*
-     * Add a `X-ResponseCache` header with the cache status (HIT/MISS).
-     */
-    'add_cache_time_header' => env('RESPONSECACHE_DEBUG_HEADER', false),
-
-    /*
-     * Flush the entire response cache when a user logs in or out.
-     */
-    'clear_on_login' => true,
+    'replacers' => [
+        CsrfTokenReplacer::class,
+    ],
 ];

@@ -2,7 +2,7 @@
 
 namespace App\Support\Concerns;
 
-use Spatie\Responsecache\Facades\ResponseCache;
+use Spatie\ResponseCache\Facades\ResponseCache;
 
 trait FlushesResponseCache
 {
