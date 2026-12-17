@@ -119,7 +119,7 @@
                             @endif
 
                             @php($value = old('settings.'.$key, \App\Models\Setting::value($key)))
-                            <div class="{{ ($field['type'] ?? 'text') === 'textarea' ? 'sm:col-span-2' : '' }}">
+                            <div class="{{ in_array($field['type'] ?? 'text', ['textarea', 'editor'], true) ? 'sm:col-span-2' : '' }}">
                                 <label for="setting-{{ $key }}" class="block text-xs font-bold text-slate-700 mb-1.5">
                                     {{ $field['label'] }}
                                     @if (! empty($field['required']))
@@ -127,7 +127,14 @@
                                     @endif
                                 </label>
 
-                                @if (($field['type'] ?? 'text') === 'textarea')
+                                @if (($field['type'] ?? 'text') === 'editor')
+                                    <textarea
+                                        id="setting-{{ $key }}"
+                                        name="settings[{{ $key }}]"
+                                        rows="6"
+                                        class="hugerte-field w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-navy-950 focus:border-royal-600 focus:outline-none transition"
+                                    >{{ $value }}</textarea>
+                                @elseif (($field['type'] ?? 'text') === 'textarea')
                                     <textarea
                                         id="setting-{{ $key }}"
                                         name="settings[{{ $key }}]"
@@ -178,4 +185,5 @@
 
         </div>
     </div>
+    @vite(['resources/js/editor.js'])
 </x-app-layout>

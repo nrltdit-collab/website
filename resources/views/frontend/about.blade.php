@@ -508,7 +508,7 @@
                 Trust Bridge Funding was founded to fix that. We pair real-time cash-flow underwriting with a curated network of direct capital and institutional lending partners, so a business owner can go from application to funded account in a single day. Every file is reviewed by a senior advisor who understands your industry — not a faceless algorithm.
               </p>
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Today, we have facilitated more than $3 billion in commercial capital for over 55,000 small and mid-sized businesses across 1,000+ industries, with offices in New York, Michigan, and Arizona.
+                Today, we have facilitated more than $3 billion in commercial capital for over 55,000 small and mid-sized businesses across 1,000+ industries, with our corporate office in New York.
               </p>
             </div>
           </div>
@@ -632,30 +632,16 @@
         <div class="max-w-3xl mb-12 reveal-up">
           <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Where We Work</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-            Corporate Offices
+            Corporate Office
           </h2>
         </div>
-        <div class="grid md:grid-cols-3 gap-5">
+        <div class="max-w-md">
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
               <i data-lucide="building-2" class="w-5 h-5"></i>
             </div>
             <h3 class="font-display font-bold text-base text-navy-950">New York</h3>
             <p class="mt-2 text-sm text-slate-600 leading-relaxed">270 Madison Ave, Suite 1406<br />New York, NY 10016</p>
-          </div>
-          <div class="reveal-up rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6">
-            <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="building-2" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-display font-bold text-base text-navy-950">Michigan</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">25200 Telegraph Rd, Suite 350<br />Southfield, MI 48033</p>
-          </div>
-          <div class="reveal-up rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6">
-            <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="building-2" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-display font-bold text-base text-navy-950">Arizona</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">1501 W Fountainhead Pkwy, Suite 630<br />Tempe, AZ 85282</p>
           </div>
         </div>
       </div>

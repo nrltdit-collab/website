@@ -24,7 +24,7 @@ class Setting extends Model
     /**
      * Schema of every managed setting: group label plus field metadata.
      *
-     * Each field supports: label, type (text|textarea|url|email|image),
+     * Each field supports: label, type (text|textarea|editor|url|email|image),
      * default, help, required, and max.
      *
      * @return array<string, array{label: string, fields: array<string, array<string, mixed>>}>
@@ -137,17 +137,17 @@ class Setting extends Model
             ],
             'footer' => [
                 'label' => 'Footer',
-                'desc' => 'Footer copy, legal disclosure, and copyright line.',
+                'desc' => 'Footer copy, disclaimer, and copyright line.',
                 'fields' => [
                     'about' => [
                         'label' => 'Footer About Text',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Streamlined commercial financing solutions designed for small and mid-sized U.S. businesses. Fast underwriting, transparent terms, and dedicated capital specialists.',
                         'max' => 2000,
                     ],
                     'disclosure' => [
-                        'label' => 'Commercial Financing Disclosure',
-                        'type' => 'textarea',
+                        'label' => 'Footer Disclaimer',
+                        'type' => 'editor',
                         'default' => 'Trust Bridge Funding provides direct commercial financing solutions and access to a curated network of institutional funding partners. Submitting a pre-qualification request involves a soft credit inquiry only and will not impact your personal credit score. Final approval amounts, repayment structures, and commercial terms are subject to formal underwriting verification of business bank statements and entity standing.',
                         'max' => 5000,
                     ],
@@ -159,7 +159,7 @@ class Setting extends Model
                     ],
                     'minimal_disclaimer' => [
                         'label' => 'Minimal Footer Disclaimer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Eligibility and estimated timing are not guarantees. Any financing is subject to verification, underwriting, partner requirements, and final written agreements.',
                         'max' => 2000,
                         'help' => 'Shown under the slim footer used on the Offers page.',
@@ -217,10 +217,10 @@ class Setting extends Model
                     ],
                     'hero_subtitle' => [
                         'label' => 'Hero Subheadline',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Answer 7 quick questions about your business cash flow. Receive custom-underwritten commercial funding offers in as little as 2 hours—with **zero obligation** and **no hard credit pull**.',
                         'max' => 1000,
-                        'help' => 'Wrap text in **double asterisks** to bold it.',
+                        'help' => 'Use the toolbar to bold key phrases.',
                     ],
                     'trust_heading' => [
                         'label' => 'Trust Box Heading',
@@ -302,7 +302,7 @@ class Setting extends Model
                     ],
                     'band_desc' => [
                         'label' => 'Image Band — Text',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'The best funding conversations start with understanding the people and plans behind the business.',
                         'max' => 500,
                     ],
@@ -356,7 +356,7 @@ class Setting extends Model
                     ],
                     'how_intro' => [
                         'label' => 'How It Works — Intro',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'When traditional banks slow you down with months of paperwork, Trust Bridge Funding blends real-time cash-flow data with dedicated advisors.',
                         'max' => 500,
                     ],
@@ -368,7 +368,7 @@ class Setting extends Model
                     ],
                     'how_step_1_desc' => [
                         'label' => 'Step 1 — Description',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Answer 7 quick questions about your revenue and capital goals. Checking your eligibility utilizes a soft credit inquiry only—zero impact on your FICO score.',
                         'max' => 600,
                     ],
@@ -380,7 +380,7 @@ class Setting extends Model
                     ],
                     'how_step_2_desc' => [
                         'label' => 'Step 2 — Description',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'A senior funding specialist reviews your last 3 months of business bank statements and walks you through tailored term sheets with full transparency.',
                         'max' => 600,
                     ],
@@ -392,7 +392,7 @@ class Setting extends Model
                     ],
                     'how_step_3_desc' => [
                         'label' => 'Step 3 — Description',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Sign your digital closing agreement and receive capital via direct ACH or FedWire into your business checking account—often the very same business day.',
                         'max' => 600,
                     ],
@@ -410,7 +410,7 @@ class Setting extends Model
                     ],
                     'fund_intro' => [
                         'label' => 'Funding Options — Intro',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Select any financing program below to pre-load your 60-second eligibility check with custom terms built around your business deposits.',
                         'max' => 500,
                     ],
@@ -428,7 +428,7 @@ class Setting extends Model
                     ],
                     'calc_desc' => [
                         'label' => 'Estimator — Description',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Unlike traditional banks that rely solely on rigid credit formulas, we evaluate your gross monthly deposits and operational momentum. Adjust your figures to preview your estimated funding range—with zero generic rates guessed upfront.',
                         'max' => 700,
                     ],
@@ -476,7 +476,7 @@ class Setting extends Model
                     ],
                     'faq_1_a' => [
                         'label' => 'FAQ 1 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'No. Submitting your initial pre-qualification request uses a soft credit inquiry only, which has zero impact on your personal or business FICO® score.',
                         'max' => 1000,
                     ],
@@ -488,7 +488,7 @@ class Setting extends Model
                     ],
                     'faq_2_a' => [
                         'label' => 'FAQ 2 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Rather than quoting generic placeholder numbers upfront, our underwriting team evaluates your actual monthly deposit consistency, time in business, industry profile, and requested capital amount. You receive customized, transparent written offers to review with no obligation to accept.',
                         'max' => 1500,
                     ],
@@ -500,7 +500,7 @@ class Setting extends Model
                     ],
                     'faq_3_a' => [
                         'label' => 'FAQ 3 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Most programs require at least 6 months of active U.S. business operations, $15,000 or more in average monthly gross deposits into a business bank account, and a personal credit score starting around 500+.',
                         'max' => 1000,
                     ],
@@ -512,7 +512,7 @@ class Setting extends Model
                     ],
                     'faq_4_a' => [
                         'label' => 'FAQ 4 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Pre-qualification decisions are commonly issued within 2 business hours. Once you select an offer and complete digital closing verification, funds can be wired to your business checking account the same day or within 24 hours.',
                         'max' => 1500,
                     ],
@@ -524,7 +524,7 @@ class Setting extends Model
                     ],
                     'faq_5_a' => [
                         'label' => 'FAQ 5 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'The 60-second form is all you need to start. For final underwriting we typically review your last 3 months of business bank statements and a valid ID. Larger allocations may require 4 months of statements and a YTD profit & loss.',
                         'max' => 1500,
                     ],
@@ -536,7 +536,7 @@ class Setting extends Model
                     ],
                     'faq_6_a' => [
                         'label' => 'FAQ 6 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Approvals range from $5,000 to $600,000 depending on your monthly deposits, time in business, and the program selected. Use our estimator for a preliminary range, then complete the 60-second check for a tailored offer.',
                         'max' => 1500,
                     ],
@@ -548,7 +548,7 @@ class Setting extends Model
                     ],
                     'faq_7_a' => [
                         'label' => 'FAQ 7 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Many of our programs underwrite primarily on cash flow rather than credit score, with personal scores starting around 500+. Your deposit history often matters more than your FICO®.',
                         'max' => 1500,
                     ],
@@ -560,7 +560,7 @@ class Setting extends Model
                     ],
                     'faq_8_a' => [
                         'label' => 'FAQ 8 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'No. Checking eligibility and receiving offers is completely free. You only pay if you accept and close on a funding offer.',
                         'max' => 1000,
                     ],
@@ -572,7 +572,7 @@ class Setting extends Model
                     ],
                     'faq_9_a' => [
                         'label' => 'FAQ 9 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Most direct programs require at least 6 months of operations. If you\'re earlier-stage, complete the form anyway — our partner network may have options for you.',
                         'max' => 1000,
                     ],
@@ -584,7 +584,7 @@ class Setting extends Model
                     ],
                     'faq_10_a' => [
                         'label' => 'FAQ 10 — Answer',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Repayment structures vary by program: daily or weekly remittances for working capital and MCA products, monthly schedules for term loans, and draw-based repayment for lines of credit. Your advisor will detail the exact structure on your written offer.',
                         'max' => 1500,
                     ],
@@ -602,7 +602,7 @@ class Setting extends Model
                     ],
                     'contact_desc' => [
                         'label' => 'Contact Section — Text',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Our commercial capital advisors are available Monday–Friday, 8:30 AM – 7:00 PM EST to help structure the right financing solution for your business.',
                         'max' => 600,
                     ],
@@ -957,7 +957,7 @@ class Setting extends Model
                     ],
                     'test_1_quote' => [
                         'label' => 'Testimonial 1 — Quote',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => '"Our traditional bank wanted 6 weeks of tax audits just to bridge a commercial project draw. Trust Bridge reviewed our bank statements in under two hours and wired capital the same afternoon."',
                         'max' => 1000,
                     ],
@@ -987,7 +987,7 @@ class Setting extends Model
                     ],
                     'test_2_quote' => [
                         'label' => 'Testimonial 2 — Quote',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => '"The 60-second form was effortless, and our advisor laid out two clear options tailored to our insurance reimbursement cycle without impacting our personal credit."',
                         'max' => 1000,
                     ],
@@ -1017,7 +1017,7 @@ class Setting extends Model
                     ],
                     'test_3_quote' => [
                         'label' => 'Testimonial 3 — Quote',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => '"We needed two additional freight units ahead of Q4 peak contracts. Having direct access to equipment and working capital options under one roof saved us weeks."',
                         'max' => 1000,
                     ],
@@ -1041,7 +1041,7 @@ class Setting extends Model
                     ],
                     'calc_note_desc' => [
                         'label' => 'Estimator Note — Text',
-                        'type' => 'textarea',
+                        'type' => 'editor',
                         'default' => 'Every business has unique deposit frequency, seasonality, and industry margins. Our underwriters review your actual cash flow so you receive a tailored offer rather than an inflated advertised estimate.',
                         'max' => 600,
                     ],
@@ -1128,7 +1128,7 @@ class Setting extends Model
             'page_contact' => [
                 'page' => true,
                 'label' => 'Contact Page',
-                'desc' => 'Everything shown on /contact — hero, contact cards, form, and offices. Phone and email come from the Contact & Social tab, the four FAQs from the Homepage tab, and the bottom CTA band from the CTA Band tab.',
+                'desc' => 'Everything shown on /contact — hero, contact cards, and form. Phone and email come from the Contact & Social tab, the four FAQs from the Homepage tab, and the bottom CTA band from the CTA Band tab.',
                 'fields' => [
                     'page_contact_meta_title' => [
                         'label' => 'Meta Title',
@@ -1322,55 +1322,6 @@ class Setting extends Model
                         'type' => 'text',
                         'default' => 'Send another message',
                         'max' => 60,
-                    ],
-                    'page_contact_offices_eyebrow' => [
-                        'label' => 'Offices — Eyebrow',
-                        'type' => 'text',
-                        'default' => 'Corporate Offices',
-                        'max' => 80,
-                    ],
-                    'page_contact_offices_title' => [
-                        'label' => 'Offices — Title',
-                        'type' => 'text',
-                        'default' => 'Visit or Call Our Teams',
-                        'max' => 160,
-                    ],
-                    'page_contact_office_1_name' => [
-                        'label' => 'Office 1 — City',
-                        'type' => 'text',
-                        'default' => 'New York',
-                        'max' => 80,
-                    ],
-                    'page_contact_office_1_addr' => [
-                        'label' => 'Office 1 — Address',
-                        'help' => 'One line per street/city line.',
-                        'type' => 'textarea',
-                        'default' => "270 Madison Ave, Suite 1406\nNew York, NY 10016",
-                        'max' => 300,
-                    ],
-                    'page_contact_office_2_name' => [
-                        'label' => 'Office 2 — City',
-                        'type' => 'text',
-                        'default' => 'Michigan',
-                        'max' => 80,
-                    ],
-                    'page_contact_office_2_addr' => [
-                        'label' => 'Office 2 — Address',
-                        'type' => 'textarea',
-                        'default' => "25200 Telegraph Rd, Suite 350\nSouthfield, MI 48033",
-                        'max' => 300,
-                    ],
-                    'page_contact_office_3_name' => [
-                        'label' => 'Office 3 — City',
-                        'type' => 'text',
-                        'default' => 'Arizona',
-                        'max' => 80,
-                    ],
-                    'page_contact_office_3_addr' => [
-                        'label' => 'Office 3 — Address',
-                        'type' => 'textarea',
-                        'default' => "1501 W Fountainhead Pkwy, Suite 630\nTempe, AZ 85282",
-                        'max' => 300,
                     ],
                 ],
             ],
@@ -1666,6 +1617,96 @@ class Setting extends Model
             '/\*\*(.+?)\*\*/u',
             '<strong class="'.$strongClass.'">$1</strong>',
             $escaped,
+        );
+    }
+
+    /**
+     * Render an editor (rich HTML) setting value safely.
+     *
+     * Values saved through the HugeRTE editor are sanitized inline HTML;
+     * legacy plain-text values fall back to the **bold** markup renderer.
+     */
+    public static function richHtml(?string $value, string $strongClass = 'text-navy-950 font-semibold'): string
+    {
+        if ($value === null || trim($value) === '') {
+            return '';
+        }
+
+        if (! preg_match('/<[a-z][a-z0-9]*\b/i', $value)) {
+            return static::boldText($value, $strongClass);
+        }
+
+        return static::sanitizeHtml($value, $strongClass);
+    }
+
+    /**
+     * Reduce an editor value to plain text (meta, JSON-LD, notifications).
+     */
+    public static function plainText(?string $value): string
+    {
+        return html_entity_decode(strip_tags((string) $value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
+    /**
+     * Allowlist sanitizer for editor HTML output.
+     *
+     * Keeps inline formatting only (bold, italic, underline, strikethrough,
+     * line breaks and links); every other tag or attribute is dropped.
+     */
+    public static function sanitizeHtml(string $html, string $strongClass = 'text-navy-950 font-semibold'): string
+    {
+        $html = (string) preg_replace(
+            '#<(script|style|iframe|object|embed|form|input|textarea|select|button|link|meta|base|svg|math)\b[^>]*>.*?</\1>#is',
+            '',
+            $html,
+        );
+
+        $html = strip_tags($html, '<b><strong><i><em><u><s><br><a>');
+
+        $strongOpen = $strongClass !== '' ? '<strong class="'.$strongClass.'">' : '<strong>';
+
+        return (string) preg_replace_callback(
+            '#<(/?)(a|b|strong|i|em|u|s|br)\b([^>]*)>#i',
+            function (array $matches) use ($strongOpen): string {
+                $closing = $matches[1];
+                $tag = strtolower($matches[2]);
+                $attrs = $matches[3];
+
+                if ($closing === '/') {
+                    return $tag === 'b' ? '</strong>' : '</'.$tag.'>';
+                }
+
+                if ($tag === 'br') {
+                    return '<br>';
+                }
+
+                if ($tag === 'b' || $tag === 'strong') {
+                    return $strongOpen;
+                }
+
+                if ($tag === 'a') {
+                    $href = '';
+
+                    if (preg_match('/href\s*=\s*("([^"]*)"|\'([^\']*)\'|([^\s>]+))/i', $attrs, $match)) {
+                        $href = trim($match[2] !== '' ? $match[2] : ($match[3] !== '' ? $match[3] : ($match[4] ?? '')));
+                    }
+
+                    if (! preg_match('#^(https?:|mailto:|tel:|/)#i', $href)) {
+                        return '<a>';
+                    }
+
+                    $target = '';
+
+                    if (preg_match('/target\s*=\s*("|\')?_blank/i', $attrs)) {
+                        $target = ' target="_blank"';
+                    }
+
+                    return '<a href="'.e($href).'" class="text-royal-600 underline underline-offset-2" rel="noopener noreferrer"'.$target.'>';
+                }
+
+                return '<'.$tag.'>';
+            },
+            $html,
         );
     }
 
