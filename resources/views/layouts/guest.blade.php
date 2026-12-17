@@ -12,7 +12,7 @@
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-slate-50 text-navy-950 selection:bg-royal-600 selection:text-white">
+    <body class="font-display antialiased bg-slate-50 text-navy-950 selection:bg-royal-600 selection:text-white">
         <div class="min-h-screen hero-mesh grid-subtle flex flex-col justify-center items-center px-4 py-10 sm:px-6">
             <a href="{{ route('frontend.home') }}" class="flex items-center gap-3 group mb-7">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-900 via-royal-700 to-royal-500 flex items-center justify-center text-white shadow-md shadow-royal-600/20 group-hover:scale-105 transition">
