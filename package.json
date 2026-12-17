@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build && node scripts/remove-hot.cjs",
+        "build": "vite build && node scripts/post-build.cjs",
         "dev": "vite"
     },
     "devDependencies": {
