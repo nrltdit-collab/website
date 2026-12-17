@@ -1,4 +1,19 @@
-@php(collect([['q' => (string) \App\Models\Setting::value($p . '_faq_q1'), 'a' => (string) \App\Models\Setting::value($p . '_faq_a1')], ['q' => (string) \App\Models\Setting::value($p . '_faq_q2'), 'a' => (string) \App\Models\Setting::value($p . '_faq_a2')], ['q' => (string) \App\Models\Setting::value($p . '_faq_q3'), 'a' => (string) \App\Models\Setting::value($p . '_faq_a3')], ['q' => (string) \App\Models\Setting::value($p . '_faq_q4'), 'a' => (string) \App\Models\Setting::value($p . '_faq_a4')]])->filter(fn ($f) => trim($f['q']) !== '')->values()->all())
+@extends('layouts.frontend')
+@php
+    $rel1 = $rels[0]['key'] ?? '';
+    $relName1 = $rels[0]['name'] ?? '';
+    $rel2 = $rels[1]['key'] ?? '';
+    $relName2 = $rels[1]['name'] ?? '';
+    $rel3 = $rels[2]['key'] ?? '';
+    $relName3 = $rels[2]['name'] ?? '';
+    $rel4 = $rels[3]['key'] ?? '';
+    $relName4 = $rels[3]['name'] ?? '';
+@endphp
+@section('title', \App\Models\Setting::value($p . '_meta_title'))
+@section('description', \App\Models\Setting::value($p . '_meta_desc'))
+@section('canonical', url()->current())
+@section('content')
+@php($pageFaqs = collect([['q' => (string) \App\Models\Setting::value($p . '_faq_q1'), 'a' => (string) \App\Models\Setting::value($p . '_faq_a1')], ['q' => (string) \App\Models\Setting::value($p . '_faq_q2'), 'a' => (string) \App\Models\Setting::value($p . '_faq_a2')], ['q' => (string) \App\Models\Setting::value($p . '_faq_q3'), 'a' => (string) \App\Models\Setting::value($p . '_faq_a3')], ['q' => (string) \App\Models\Setting::value($p . '_faq_q4'), 'a' => (string) \App\Models\Setting::value($p . '_faq_a4')]])->filter(fn ($f) => trim($f['q']) !== '')->values()->all())
 <script>window.TBF_FAQS = @json($pageFaqs);</script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$item['a']]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
 
@@ -895,5 +910,4 @@
         </div>
       </div>
     </section>
-
-
+@endsection
