@@ -38,19 +38,19 @@ $pageFaqs = [
             </p>
             <div class="mt-7 grid grid-cols-3 gap-3 max-w-xl">
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
-                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_faq_chip1_label') }}
                 </div>
                 <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ count($pageFaqs) }}</div>
               </div>
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
-                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   <i data-lucide="clock" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_faq_chip2_label') }}
                 </div>
                 <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ \App\Models\Setting::value('page_faq_chip2_value') }}</div>
               </div>
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
-                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   <i data-lucide="shield-check" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_faq_chip3_label') }}
                 </div>
                 <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ \App\Models\Setting::value('page_faq_chip3_value') }}</div>
@@ -366,48 +366,44 @@ $pageFaqs = [
                   @csrf
                   <x-honeypot />
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Business Legal Name *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-businessname">Business Legal Name *</label>
                     <input
                       type="text"
                       required
                       x-model.trim="formData.businessName"
                       placeholder="e.g. Apex Logistics LLC"
-                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                    />
+                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-businessname" />
                   </div>
 
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-fullname">Your Full Name *</label>
                     <input
                       type="text"
                       required
                       x-model.trim="formData.fullName"
                       placeholder="Jordan Vance"
-                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                    />
+                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-fullname" />
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label class="block text-xs font-bold text-slate-700 mb-1">Work Email *</label>
+                      <label class="block text-xs font-bold text-slate-700 mb-1" for="f-email">Work Email *</label>
                       <input
                         type="email"
                         required
                         x-model.trim="formData.email"
                         placeholder="jordan@company.com"
-                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                      />
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-email" />
                     </div>
                     <div>
-                      <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                      <label class="block text-xs font-bold text-slate-700 mb-1" for="f-phone">Mobile Number *</label>
                       <input
                         type="tel"
                         required
                         x-model="formData.phone"
                         x-on:input="formatPhone()"
                         placeholder="(555) 234-5678"
-                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                      />
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-phone" />
                     </div>
                   </div>
 
@@ -467,19 +463,19 @@ $pageFaqs = [
                 <!-- Submitted Profile Summary Grid -->
                 <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span class="text-slate-400 block">Business Entity</span>
+                    <span class="text-slate-500 block">Business Entity</span>
                     <span class="font-bold text-navy-950" x-text="formData.businessName + ' (' + formData.entityType + ')'"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Industry &amp; Tenure</span>
+                    <span class="text-slate-500 block">Industry &amp; Tenure</span>
                     <span class="font-bold text-navy-950" x-text="formData.industry + ' • ' + formData.timeInBusiness"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Monthly Revenue</span>
+                    <span class="text-slate-500 block">Monthly Revenue</span>
                     <span class="font-bold text-navy-950" x-text="formData.monthlyRevenue"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Selected Use</span>
+                    <span class="text-slate-500 block">Selected Use</span>
                     <span class="font-bold text-navy-950" x-text="formData.purpose"></span>
                   </div>
                 </div>
@@ -490,7 +486,7 @@ $pageFaqs = [
               </div>
 
               <!-- Footer Security Lock Note -->
-              <p class="text-[11px] text-slate-400 text-center mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5">
+              <p class="text-[11px] text-slate-500 text-center mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-royal-600"></i>
                 <span>Soft pull only &bull; Won't affect your credit score &bull; 256-bit SSL encrypted</span>
               </p>
@@ -499,7 +495,7 @@ $pageFaqs = [
         </div>
       </div>
     </section>
-<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-cashflow-planning.jpg') }}" alt="{{ \App\Models\Setting::value('page_faq_band_title') }}" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('page_faq_band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('page_faq_band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{{ \App\Models\Setting::value('page_faq_band_desc') }}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('page_faq_band_link') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
+<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-cashflow-planning.webp') }}" alt="{{ \App\Models\Setting::value('page_faq_band_title') }}" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('page_faq_band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('page_faq_band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{{ \App\Models\Setting::value('page_faq_band_desc') }}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('page_faq_band_link') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
 
 
     <x-trust-strip />

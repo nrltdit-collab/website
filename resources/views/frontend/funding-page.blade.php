@@ -26,19 +26,19 @@
             </p>
             <div class="mt-7 grid grid-cols-3 gap-3 max-w-xl">
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
-                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   <i data-lucide="{{ ($c['s011'] ?? '') }}" class="w-3.5 h-3.5 text-royal-600"></i> {{ ($c['s012'] ?? '') }}
                 </div>
                 <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ ($c['s013'] ?? '') }}</div>
               </div>
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
-                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   <i data-lucide="{{ ($c['s014'] ?? '') }}" class="w-3.5 h-3.5 text-royal-600"></i> {{ ($c['s015'] ?? '') }}
                 </div>
                 <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ ($c['s016'] ?? '') }}</div>
               </div>
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
-                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   <i data-lucide="{{ ($c['s017'] ?? '') }}" class="w-3.5 h-3.5 text-royal-600"></i> {{ ($c['s018'] ?? '') }}
                 </div>
                 <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ ($c['s019'] ?? '') }}</div>
@@ -354,48 +354,44 @@
                   @csrf
                   <x-honeypot />
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Business Legal Name *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-businessname">Business Legal Name *</label>
                     <input
                       type="text"
                       required
                       x-model.trim="formData.businessName"
                       placeholder="e.g. Apex Logistics LLC"
-                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                    />
+                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-businessname" />
                   </div>
 
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-fullname">Your Full Name *</label>
                     <input
                       type="text"
                       required
                       x-model.trim="formData.fullName"
                       placeholder="Jordan Vance"
-                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                    />
+                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-fullname" />
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label class="block text-xs font-bold text-slate-700 mb-1">Work Email *</label>
+                      <label class="block text-xs font-bold text-slate-700 mb-1" for="f-email">Work Email *</label>
                       <input
                         type="email"
                         required
                         x-model.trim="formData.email"
                         placeholder="jordan@company.com"
-                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                      />
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-email" />
                     </div>
                     <div>
-                      <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                      <label class="block text-xs font-bold text-slate-700 mb-1" for="f-phone">Mobile Number *</label>
                       <input
                         type="tel"
                         required
                         x-model="formData.phone"
                         x-on:input="formatPhone()"
                         placeholder="(555) 234-5678"
-                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                      />
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-phone" />
                     </div>
                   </div>
 
@@ -455,19 +451,19 @@
                 <!-- Submitted Profile Summary Grid -->
                 <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span class="text-slate-400 block">{{ ($c['s074'] ?? '') }}</span>
+                    <span class="text-slate-500 block">{{ ($c['s074'] ?? '') }}</span>
                     <span class="font-bold text-navy-950" x-text="formData.businessName + ' (' + formData.entityType + ')'"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">{{ ($c['s075'] ?? '') }}</span>
+                    <span class="text-slate-500 block">{{ ($c['s075'] ?? '') }}</span>
                     <span class="font-bold text-navy-950" x-text="formData.industry + ' • ' + formData.timeInBusiness"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">{{ ($c['s076'] ?? '') }}</span>
+                    <span class="text-slate-500 block">{{ ($c['s076'] ?? '') }}</span>
                     <span class="font-bold text-navy-950" x-text="formData.monthlyRevenue"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">{{ ($c['s077'] ?? '') }}</span>
+                    <span class="text-slate-500 block">{{ ($c['s077'] ?? '') }}</span>
                     <span class="font-bold text-navy-950" x-text="formData.purpose"></span>
                   </div>
                 </div>
@@ -478,7 +474,7 @@
               </div>
 
               <!-- Footer Security Lock Note -->
-              <p class="text-[11px] text-slate-400 text-center mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5">
+              <p class="text-[11px] text-slate-500 text-center mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5">
                 <i data-lucide="{{ ($c['s081'] ?? '') }}" class="w-3.5 h-3.5 text-royal-600"></i>
                 <span>{{ ($c['s082'] ?? '') }}</span>
               </p>
@@ -795,7 +791,7 @@
                 <span>{{ ($c['s170'] ?? '') }}</span>
                 <i data-lucide="{{ ($c['s171'] ?? '') }}" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ url('funding-options/' . ($c['rel_key1'] ?? '')) }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ ($c['s172'] ?? '') }}</a>
+              <a href="{{ url('funding-options/' . ($c['rel_key1'] ?? '')) }}" class="text-xs font-semibold text-slate-500 hover:text-navy-950 transition">{{ ($c['s172'] ?? '') }}</a>
             </div>
           </div>
           <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
@@ -833,7 +829,7 @@
                 <span>{{ ($c['s183'] ?? '') }}</span>
                 <i data-lucide="{{ ($c['s184'] ?? '') }}" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ url('funding-options/' . ($c['rel_key2'] ?? '')) }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ ($c['s185'] ?? '') }}</a>
+              <a href="{{ url('funding-options/' . ($c['rel_key2'] ?? '')) }}" class="text-xs font-semibold text-slate-500 hover:text-navy-950 transition">{{ ($c['s185'] ?? '') }}</a>
             </div>
           </div>
           <div class="reveal-up group rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/60 hover:shadow-xl hover:shadow-royal-600/5 transition-all flex flex-col justify-between">
@@ -871,7 +867,7 @@
                 <span>{{ ($c['s196'] ?? '') }}</span>
                 <i data-lucide="{{ ($c['s197'] ?? '') }}" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ url('funding-options/' . ($c['rel_key3'] ?? '')) }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ ($c['s198'] ?? '') }}</a>
+              <a href="{{ url('funding-options/' . ($c['rel_key3'] ?? '')) }}" class="text-xs font-semibold text-slate-500 hover:text-navy-950 transition">{{ ($c['s198'] ?? '') }}</a>
             </div>
           </div>
         </div>

@@ -34,7 +34,7 @@
 
             <!-- Trust & Qualification Highlights -->
             <div class="mt-7 bg-white/95 border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs max-w-xl">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">{{ \App\Models\Setting::value('trust_heading') }}</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">{{ \App\Models\Setting::value('trust_heading') }}</p>
               <div class="grid sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-slate-700">
                 <div class="flex items-center gap-2.5">
                   <span class="w-5 h-5 rounded-full bg-blue-100 text-royal-600 flex items-center justify-center shrink-0">
@@ -365,48 +365,44 @@
                   @csrf
                   <x-honeypot />
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Business Legal Name *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-businessname">Business Legal Name *</label>
                     <input
                       type="text"
                       required
                       x-model.trim="formData.businessName"
                       placeholder="e.g. Apex Logistics LLC"
-                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                    />
+                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-businessname" />
                   </div>
 
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-fullname">Your Full Name *</label>
                     <input
                       type="text"
                       required
                       x-model.trim="formData.fullName"
                       placeholder="Jordan Vance"
-                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                    />
+                      class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-fullname" />
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label class="block text-xs font-bold text-slate-700 mb-1">Work Email *</label>
+                      <label class="block text-xs font-bold text-slate-700 mb-1" for="f-email">Work Email *</label>
                       <input
                         type="email"
                         required
                         x-model.trim="formData.email"
                         placeholder="jordan@company.com"
-                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                      />
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-email" />
                     </div>
                     <div>
-                      <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                      <label class="block text-xs font-bold text-slate-700 mb-1" for="f-phone">Mobile Number *</label>
                       <input
                         type="tel"
                         required
                         x-model="formData.phone"
                         x-on:input="formatPhone()"
                         placeholder="(555) 234-5678"
-                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none"
-                      />
+                        class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-phone" />
                     </div>
                   </div>
 
@@ -466,19 +462,19 @@
                 <!-- Submitted Profile Summary Grid -->
                 <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span class="text-slate-400 block">Business Entity</span>
+                    <span class="text-slate-500 block">Business Entity</span>
                     <span class="font-bold text-navy-950" x-text="formData.businessName + ' (' + formData.entityType + ')'"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Industry &amp; Tenure</span>
+                    <span class="text-slate-500 block">Industry &amp; Tenure</span>
                     <span class="font-bold text-navy-950" x-text="formData.industry + ' • ' + formData.timeInBusiness"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Monthly Revenue</span>
+                    <span class="text-slate-500 block">Monthly Revenue</span>
                     <span class="font-bold text-navy-950" x-text="formData.monthlyRevenue"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Selected Use</span>
+                    <span class="text-slate-500 block">Selected Use</span>
                     <span class="font-bold text-navy-950" x-text="formData.purpose"></span>
                   </div>
                 </div>
@@ -489,7 +485,7 @@
               </div>
 
               <!-- Footer Security Lock Note -->
-              <p class="text-[11px] text-slate-400 text-center mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5">
+              <p class="text-[11px] text-slate-500 text-center mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-royal-600"></i>
                 <span>Soft pull only &bull; Won't affect your credit score &bull; 256-bit SSL encrypted</span>
               </p>
@@ -498,7 +494,7 @@
         </div>
       </div>
     </section>
-<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-shop.jpg') }}" alt="A small-business owner reviewing the day’s operations" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('band_desc')) !!}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('band_cta') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
+<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-shop.webp') }}" alt="A small-business owner reviewing the day’s operations" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('band_desc')) !!}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('band_cta') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
 
 
     <x-trust-strip />
@@ -588,7 +584,7 @@
                 <span>{{ \App\Models\Setting::value('fund_card_cta') }}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
               </button>
-              <a href="{{ $option->url() }}" class="text-xs font-semibold text-slate-400 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
+              <a href="{{ $option->url() }}" class="text-xs font-semibold text-slate-500 hover:text-navy-950 transition">{{ \App\Models\Setting::value('fund_card_details') }}</a>
             </div>
           </div>
           @endforeach
@@ -622,11 +618,11 @@
                 <!-- Monthly Revenue Slider -->
                 <div>
                   <div class="flex justify-between items-baseline mb-2">
-                    <label class="text-xs sm:text-sm font-bold text-navy-950">Average Monthly Gross Revenue</label>
+                    <label for="f-monthly-rev" class="text-xs sm:text-sm font-bold text-navy-950">Average Monthly Gross Revenue</label>
                     <span class="font-display font-extrabold text-lg sm:text-xl text-royal-600" x-text="'$' + Number(estimator.monthlyRev).toLocaleString()"></span>
                   </div>
-                  <input type="range" min="15000" max="400000" step="5000" x-model.number="estimator.monthlyRev" class="w-full tbf-slider my-2" />
-                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <input id="f-monthly-rev" type="range" min="15000" max="400000" step="5000" x-model.number="estimator.monthlyRev" class="w-full tbf-slider my-2" />
+                  <div class="flex justify-between text-[11px] text-slate-500 mt-1">
                     <span>$15,000/mo</span>
                     <span>$200,000/mo</span>
                     <span>$400,000+/mo</span>
@@ -636,11 +632,11 @@
                 <!-- Time in Business Slider -->
                 <div>
                   <div class="flex justify-between items-baseline mb-2">
-                    <label class="text-xs sm:text-sm font-bold text-navy-950">Time in Business</label>
+                    <label for="f-time-in-biz" class="text-xs sm:text-sm font-bold text-navy-950">Time in Business</label>
                     <span class="font-display font-extrabold text-lg sm:text-xl text-navy-950" x-text="estimator.timeInBiz >= 60 ? '5+ Years' : estimator.timeInBiz + ' Months'"></span>
                   </div>
-                  <input type="range" min="6" max="60" step="3" x-model.number="estimator.timeInBiz" class="w-full tbf-slider my-2" />
-                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <input id="f-time-in-biz" type="range" min="6" max="60" step="3" x-model.number="estimator.timeInBiz" class="w-full tbf-slider my-2" />
+                  <div class="flex justify-between text-[11px] text-slate-500 mt-1">
                     <span>6 Months</span>
                     <span>2.5 Years</span>
                     <span>5+ Years</span>

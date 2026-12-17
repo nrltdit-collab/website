@@ -54,11 +54,11 @@
                 <!-- Monthly Revenue Slider -->
                 <div>
                   <div class="flex justify-between items-baseline mb-2">
-                    <label class="text-xs sm:text-sm font-bold text-navy-950">{{ \App\Models\Setting::value('page_estimator_s021') }}</label>
+                    <label for="f-monthly-rev" class="text-xs sm:text-sm font-bold text-navy-950">{{ \App\Models\Setting::value('page_estimator_s021') }}</label>
                     <span class="font-display font-extrabold text-lg sm:text-xl text-royal-600" x-text="'$' + Number(estimator.monthlyRev).toLocaleString()"></span>
                   </div>
-                  <input type="range" min="15000" max="400000" step="5000" x-model.number="estimator.monthlyRev" class="w-full tbf-slider my-2" />
-                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <input id="f-monthly-rev" type="range" min="15000" max="400000" step="5000" x-model.number="estimator.monthlyRev" class="w-full tbf-slider my-2" />
+                  <div class="flex justify-between text-[11px] text-slate-500 mt-1">
                     <span>{{ \App\Models\Setting::value('page_estimator_s022') }}</span>
                     <span>{{ \App\Models\Setting::value('page_estimator_s023') }}</span>
                     <span>{{ \App\Models\Setting::value('page_estimator_s024') }}</span>
@@ -68,11 +68,11 @@
                 <!-- Time in Business Slider -->
                 <div>
                   <div class="flex justify-between items-baseline mb-2">
-                    <label class="text-xs sm:text-sm font-bold text-navy-950">{{ \App\Models\Setting::value('page_estimator_s025') }}</label>
+                    <label for="f-time-in-biz" class="text-xs sm:text-sm font-bold text-navy-950">{{ \App\Models\Setting::value('page_estimator_s025') }}</label>
                     <span class="font-display font-extrabold text-lg sm:text-xl text-navy-950" x-text="estimator.timeInBiz >= 60 ? '5+ Years' : estimator.timeInBiz + ' Months'"></span>
                   </div>
-                  <input type="range" min="6" max="60" step="3" x-model.number="estimator.timeInBiz" class="w-full tbf-slider my-2" />
-                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <input id="f-time-in-biz" type="range" min="6" max="60" step="3" x-model.number="estimator.timeInBiz" class="w-full tbf-slider my-2" />
+                  <div class="flex justify-between text-[11px] text-slate-500 mt-1">
                     <span>{{ \App\Models\Setting::value('page_estimator_s026') }}</span>
                     <span>{{ \App\Models\Setting::value('page_estimator_s027') }}</span>
                     <span>{{ \App\Models\Setting::value('page_estimator_s028') }}</span>
