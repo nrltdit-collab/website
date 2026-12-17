@@ -1,9 +1,9 @@
 @extends('layouts.frontend')
-@section('title', 'About Us | Trust Bridge Funding')
-@section('description', 'Learn how Trust Bridge Funding underwrites commercial capital on cash flow — $3B+ facilitated for 55,000+ U.S. businesses with decisions in as little as 2 hours.')
+@section('title', \App\Models\Setting::value('page_about_meta_title'))
+@section('description', \App\Models\Setting::value('page_about_meta_desc'))
 @section('canonical', url('about'))
 @section('content')
-@php($pageFaqs = json_decode('[{"q":"Will checking my eligibility in the 60-second form affect my credit score?","a":"No. Submitting your initial pre-qualification request uses a soft credit inquiry only, which has zero impact on your personal or business FICO® score."},{"q":"How are my financing terms and pricing determined?","a":"Rather than quoting generic placeholder numbers upfront, our underwriting team evaluates your actual monthly deposit consistency, time in business, industry profile, and requested capital amount. You receive customized, transparent written offers to review with no obligation to accept."},{"q":"What are the minimum requirements to qualify?","a":"Most programs require at least 6 months of active U.S. business operations, $15,000 or more in average monthly gross deposits into a business bank account, and a personal credit score starting around 500+."},{"q":"How quickly can funds be deposited once approved?","a":"Pre-qualification decisions are commonly issued within 2 business hours. Once you select an offer and complete digital closing verification, funds can be wired to your business checking account the same day or within 24 hours."}]', true))
+@php(collect([['q' => (string) \App\Models\Setting::value('page_about_faq_q1'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a1')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q2'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a2')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q3'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a3')], ['q' => (string) \App\Models\Setting::value('page_about_faq_q4'), 'a' => (string) \App\Models\Setting::value('page_about_faq_a4')]])->filter(fn ($f) => trim($f['q']) !== '')->values()->all())
 <script>window.TBF_FAQS = @json($pageFaqs);</script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn ($item) => ['@type'=>'Question','name'=>$item['q'],'acceptedAnswer'=>['@type'=>'Answer','text'=>$item['a']]], $pageFaqs)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
 
@@ -12,59 +12,59 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-6 hero-animate">
-            <nav class="flex items-center gap-1.5 text-xs font-medium text-slate-500 mb-5 flex-wrap"><a href="{{ route('frontend.home') }}" class="hover:text-royal-600 transition">Home</a><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i><span class="text-navy-950 font-semibold">About Us</span></nav>
+            <nav class="flex items-center gap-1.5 text-xs font-medium text-slate-500 mb-5 flex-wrap"><a href="{{ route('frontend.home') }}" class="hover:text-royal-600 transition">{{ \App\Models\Setting::value('page_about_s002') }}</a><i data-lucide="{{ \App\Models\Setting::value('page_about_s003') }}" class="w-3.5 h-3.5 text-slate-300"></i><span class="text-navy-950 font-semibold">{{ \App\Models\Setting::value('page_about_s004') }}</span></nav>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200/80 shadow-xs mb-6">
               <span class="w-2 h-2 rounded-full bg-royal-600"></span>
-              <span class="text-[11px] sm:text-xs font-bold tracking-wide text-navy-900 uppercase">About Trust Bridge Funding</span>
+              <span class="text-[11px] sm:text-xs font-bold tracking-wide text-navy-900 uppercase">{{ \App\Models\Setting::value('page_about_s005') }}</span>
             </div>
             <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-navy-950 tracking-tight leading-[1.12]">
-              Capital Built on <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-700 to-royal-500">Trust, Speed &amp; Cash Flow</span>
+              {{ \App\Models\Setting::value('page_about_s006') }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-700 to-royal-500">{{ \App\Models\Setting::value('page_about_s007') }}</span>
             </h1>
             <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              We built Trust Bridge Funding to close the gap between small businesses and institutional capital — replacing months of bank paperwork with a 60-second check, a 2-hour decision, and same-day funding.
+              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s008')) !!}}
             </p>
             <div class="mt-7 grid grid-cols-3 gap-3 max-w-xl">
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
                 <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <i data-lucide="building-2" class="w-3.5 h-3.5 text-royal-600"></i> Capital Facilitated
+                  <i data-lucide="{{ \App\Models\Setting::value('page_about_s009') }}" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_about_s010') }}
                 </div>
-                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">$3B+</div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ \App\Models\Setting::value('page_about_s011') }}</div>
               </div>
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
                 <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <i data-lucide="users" class="w-3.5 h-3.5 text-royal-600"></i> Businesses Served
+                  <i data-lucide="{{ \App\Models\Setting::value('page_about_s012') }}" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_about_s013') }}
                 </div>
-                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">55,000+</div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ \App\Models\Setting::value('page_about_s014') }}</div>
               </div>
               <div class="rounded-xl bg-white border border-slate-200/90 px-4 py-3">
                 <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <i data-lucide="star" class="w-3.5 h-3.5 text-royal-600"></i> Client Rating
+                  <i data-lucide="{{ \App\Models\Setting::value('page_about_s015') }}" class="w-3.5 h-3.5 text-royal-600"></i> {{ \App\Models\Setting::value('page_about_s016') }}
                 </div>
-                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">4.9 / 5</div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-navy-950 mt-1">{{ \App\Models\Setting::value('page_about_s017') }}</div>
               </div>
             </div>
             <div class="mt-7 flex flex-wrap gap-3">
               <button type="button" x-on:click="scrollToForm()" class="px-6 py-3.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-display font-bold text-sm shadow-md shadow-royal-600/20 transition inline-flex items-center gap-2 cursor-pointer">
-                <span>Check Eligibility Now</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>{{ \App\Models\Setting::value('page_about_s018') }}</span>
+                <i data-lucide="{{ \App\Models\Setting::value('page_about_s019') }}" class="w-4 h-4"></i>
               </button>
               <a href="tel:8445018662" class="px-6 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-royal-400 text-navy-950 font-display font-bold text-sm transition inline-flex items-center gap-2">
-                <i data-lucide="phone" class="w-4 h-4 text-royal-600"></i>
-                (844) 501-8662
+                <i data-lucide="{{ \App\Models\Setting::value('page_about_s020') }}" class="w-4 h-4 text-royal-600"></i>
+                {{ \App\Models\Setting::value('page_about_s021') }}
               </a>
             </div>
             <div class="mt-8 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg pt-6 border-t border-slate-200/80">
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">4.9 / 5</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Verified Client Rating</div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">{{ \App\Models\Setting::value('page_about_s022') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_about_s023') }}</div>
               </div>
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-2xl text-royal-600">$3B+</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Capital Facilitated</div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-royal-600">{{ \App\Models\Setting::value('page_about_s024') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_about_s025') }}</div>
               </div>
               <div>
-                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">2 Hrs</div>
-                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Approval Decisions</div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">{{ \App\Models\Setting::value('page_about_s026') }}</div>
+                <div class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_about_s027') }}</div>
               </div>
             </div>
           </div>
@@ -85,17 +85,17 @@
                       x-on:click="prevStep()"
                       class="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-royal-600 transition cursor-pointer"
                     >
-                      <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                      <span>Back</span>
+                      <i data-lucide="{{ \App\Models\Setting::value('page_about_s028') }}" class="w-3.5 h-3.5"></i>
+                      <span>{{ \App\Models\Setting::value('page_about_s029') }}</span>
                     </button>
                     <span x-show="formState.step === 1" class="inline-flex items-center gap-1.5 text-xs font-bold text-royal-600">
-                      <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                      <span>60-Second Eligibility Check</span>
+                      <i data-lucide="{{ \App\Models\Setting::value('page_about_s030') }}" class="w-3.5 h-3.5"></i>
+                      <span>{{ \App\Models\Setting::value('page_about_s031') }}</span>
                     </span>
                   </div>
 
                   <span class="text-xs font-bold text-slate-500">
-                    Step <span class="text-navy-950" x-text="formState.step"></span> of 8 &bull;
+                    {{ \App\Models\Setting::value('page_about_s032') }} <span class="text-navy-950" x-text="formState.step"></span> {{ \App\Models\Setting::value('page_about_s033') }}
                     <span class="text-royal-600" x-text="'~' + secondsRemaining + ' sec left'"></span>
                   </span>
                 </div>
@@ -111,9 +111,9 @@
 
               <!-- STEP 1: Funding Amount Needed -->
               <div x-show="formState.step === 1 && !formState.isProcessing && !formState.isCompleted" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 1 of 7</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ \App\Models\Setting::value('page_about_s034') }}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
-                  How much business funding do you need?
+                  {{ \App\Models\Setting::value('page_about_s035') }}
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <template x-for="opt in stepOptions.amounts" :key="opt.value">
@@ -133,7 +133,7 @@
                         :class="formData.amount === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent group-hover:border-royal-400'"
                         class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
                       >
-                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="{{ \App\Models\Setting::value('page_about_s036') }}" class="w-3.5 h-3.5"></i>
                       </span>
                     </button>
                   </template>
@@ -142,9 +142,9 @@
 
               <!-- STEP 2: Purpose of Funding -->
               <div x-show="formState.step === 2 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 2 of 7</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ \App\Models\Setting::value('page_about_s037') }}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
-                  What is the primary purpose of this capital?
+                  {{ \App\Models\Setting::value('page_about_s038') }}
                 </h2>
                 <div class="space-y-2.5">
                   <template x-for="opt in stepOptions.purposes" :key="opt.value">
@@ -161,7 +161,7 @@
                           :class="formData.purpose === opt.value ? 'bg-royal-600 text-white' : 'bg-blue-50 text-royal-600 group-hover:bg-royal-600 group-hover:text-white'"
                           class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition"
                         >
-                          <i :data-lucide="opt.icon" class="w-4 h-4"></i>
+                          <i :data-lucide="{{ \App\Models\Setting::value('page_about_s039') }}" class="w-4 h-4"></i>
                         </div>
                         <span class="font-display font-bold text-sm sm:text-base text-navy-950" x-text="opt.label"></span>
                       </div>
@@ -169,7 +169,7 @@
                         :class="formData.purpose === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
                         class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
                       >
-                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="{{ \App\Models\Setting::value('page_about_s040') }}" class="w-3.5 h-3.5"></i>
                       </span>
                     </button>
                   </template>
@@ -178,9 +178,9 @@
 
               <!-- STEP 3: Time in Business -->
               <div x-show="formState.step === 3 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 3 of 7</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ \App\Models\Setting::value('page_about_s041') }}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
-                  How long has your business been operating?
+                  {{ \App\Models\Setting::value('page_about_s042') }}
                 </h2>
                 <div class="space-y-2.5">
                   <template x-for="opt in stepOptions.timeInBusiness" :key="opt.value">
@@ -200,7 +200,7 @@
                         :class="formData.timeInBusiness === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
                         class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
                       >
-                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="{{ \App\Models\Setting::value('page_about_s043') }}" class="w-3.5 h-3.5"></i>
                       </span>
                     </button>
                   </template>
@@ -209,9 +209,9 @@
 
               <!-- STEP 4: Average Monthly Revenue -->
               <div x-show="formState.step === 4 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 4 of 7</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ \App\Models\Setting::value('page_about_s044') }}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
-                  What is your average monthly gross revenue?
+                  {{ \App\Models\Setting::value('page_about_s045') }}
                 </h2>
                 <div class="space-y-2.5">
                   <template x-for="opt in stepOptions.monthlyRevenue" :key="opt.value">
@@ -231,7 +231,7 @@
                         :class="formData.monthlyRevenue === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
                         class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
                       >
-                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="{{ \App\Models\Setting::value('page_about_s046') }}" class="w-3.5 h-3.5"></i>
                       </span>
                     </button>
                   </template>
@@ -240,9 +240,9 @@
 
               <!-- STEP 5: Estimated Credit Score -->
               <div x-show="formState.step === 5 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 5 of 7</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ \App\Models\Setting::value('page_about_s047') }}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
-                  What is your estimated personal credit score?
+                  {{ \App\Models\Setting::value('page_about_s048') }}
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <template x-for="opt in stepOptions.creditScore" :key="opt.value">
@@ -262,7 +262,7 @@
                         :class="formData.creditScore === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
                         class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
                       >
-                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="{{ \App\Models\Setting::value('page_about_s049') }}" class="w-3.5 h-3.5"></i>
                       </span>
                     </button>
                   </template>
@@ -271,9 +271,9 @@
 
               <!-- STEP 6: Business Entity Type -->
               <div x-show="formState.step === 6 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 6 of 7</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ \App\Models\Setting::value('page_about_s050') }}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
-                  What is your business entity structure?
+                  {{ \App\Models\Setting::value('page_about_s051') }}
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <template x-for="opt in stepOptions.entityType" :key="opt.value">
@@ -293,7 +293,7 @@
                         :class="formData.entityType === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
                         class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition"
                       >
-                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="{{ \App\Models\Setting::value('page_about_s052') }}" class="w-3.5 h-3.5"></i>
                       </span>
                     </button>
                   </template>
@@ -302,9 +302,9 @@
 
               <!-- STEP 7: Industry / Business Sector -->
               <div x-show="formState.step === 7 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Question 7 of 7</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">{{ \App\Models\Setting::value('page_about_s053') }}</span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-1 mb-5">
-                  Which industry best describes your business?
+                  {{ \App\Models\Setting::value('page_about_s054') }}
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <template x-for="opt in stepOptions.industry" :key="opt.value">
@@ -321,7 +321,7 @@
                           :class="formData.industry === opt.value ? 'bg-royal-600 text-white' : 'bg-blue-50 text-royal-600'"
                           class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition"
                         >
-                          <i :data-lucide="opt.icon" class="w-4 h-4"></i>
+                          <i :data-lucide="{{ \App\Models\Setting::value('page_about_s055') }}" class="w-4 h-4"></i>
                         </div>
                         <span class="font-display font-bold text-xs sm:text-sm text-navy-950" x-text="opt.label"></span>
                       </div>
@@ -329,7 +329,7 @@
                         :class="formData.industry === opt.value ? 'bg-royal-600 text-white border-royal-600' : 'border-slate-300 text-transparent'"
                         class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition"
                       >
-                        <i data-lucide="check" class="w-3 h-3"></i>
+                        <i data-lucide="{{ \App\Models\Setting::value('page_about_s056') }}" class="w-3 h-3"></i>
                       </span>
                     </button>
                   </template>
@@ -339,14 +339,14 @@
               <!-- STEP 8: FINAL CONTACT CAPTURE (Business, Name, Email, Mobile)-->
               <div x-show="formState.step === 8 && !formState.isProcessing && !formState.isCompleted" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold mb-2">
-                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                  <span>Profile Complete — Final Step</span>
+                  <i data-lucide="{{ \App\Models\Setting::value('page_about_s057') }}" class="w-3.5 h-3.5"></i>
+                  <span>{{ \App\Models\Setting::value('page_about_s058') }}</span>
                 </div>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950">
-                  Where should we send your custom funding offers?
+                  {{ \App\Models\Setting::value('page_about_s059') }}
                 </h2>
                 <p class="text-xs text-slate-500 mt-1 mb-5">
-                  Reviewing <strong class="text-navy-950" x-text="formData.amount"></strong> for <strong class="text-navy-950" x-text="formData.purpose"></strong>.
+                  {{ \App\Models\Setting::value('page_about_s060') }} <strong class="text-navy-950" x-text="formData.amount"></strong> {{ \App\Models\Setting::value('page_about_s061') }} <strong class="text-navy-950" x-text="formData.purpose"></strong>.
                 </p>
 
                 <form x-on:submit.prevent="submitFinalForm($el)" class="space-y-3.5">
@@ -416,9 +416,9 @@
               <!-- ANIMATED UNDERWRITING SPINNER (1.2 SECONDS) -->
               <div x-show="formState.isProcessing" x-cloak class="py-14 text-center space-y-4">
                 <div class="w-14 h-14 rounded-full border-4 border-blue-100 border-t-royal-600 animate-spin mx-auto"></div>
-                <h3 class="font-display font-extrabold text-xl text-navy-950">Matching you with direct capital &amp; lending partners...</h3>
+                <h3 class="font-display font-extrabold text-xl text-navy-950">{{ \App\Models\Setting::value('page_about_s062') }}</h3>
                 <p class="text-xs text-slate-500 max-w-xs mx-auto">
-                  Calibrating programs for <span class="font-bold text-navy-950" x-text="formData.businessName || 'your business'"></span> based on cash-flow profile.
+                  {{ \App\Models\Setting::value('page_about_s063') }} <span class="font-bold text-navy-950" x-text="formData.businessName || 'your business'"></span> {{ \App\Models\Setting::value('page_about_s064') }}
                 </p>
               </div>
 
@@ -427,66 +427,66 @@
                 <div class="flex items-start justify-between gap-3">
                   <div>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
-                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                      Pre-Qualification Profile Verified
+                      <i data-lucide="{{ \App\Models\Setting::value('page_about_s065') }}" class="w-3.5 h-3.5"></i>
+                      {{ \App\Models\Setting::value('page_about_s066') }}
                     </span>
                     <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 mt-2">
-                      You're Pre-Qualified, <span x-text="formData.fullName.split(' ')[0]"></span>!
+                      {{ \App\Models\Setting::value('page_about_s067') }} <span x-text="formData.fullName.split(' ')[0]"></span>!
                     </h3>
                   </div>
                   <button type="button" x-on:click="resetForm()" class="text-xs font-bold text-royal-600 hover:underline shrink-0 cursor-pointer">
-                    Edit Answers
+                    {{ \App\Models\Setting::value('page_about_s068') }}
                   </button>
                 </div>
 
                 <!-- Highlighted Approval Capacity Box (NO Rates / NO APRs) -->
                 <div class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 p-5 text-white">
                   <div class="flex items-center justify-between text-xs text-blue-200">
-                    <span>Estimated Approval Range</span>
-                    <span class="px-2 py-0.5 rounded bg-white/15 text-white font-semibold">As fast as 2 hours</span>
+                    <span>{{ \App\Models\Setting::value('page_about_s069') }}</span>
+                    <span class="px-2 py-0.5 rounded bg-white/15 text-white font-semibold">{{ \App\Models\Setting::value('page_about_s070') }}</span>
                   </div>
                   <div class="font-display font-extrabold text-2xl sm:text-3xl mt-1" x-text="prequalSummary.estimatedRange"></div>
                   <p class="text-xs text-blue-100 mt-2">
-                    Best Program Match: <strong class="text-white" x-text="prequalSummary.recommendedProgram"></strong>
+                    {{ \App\Models\Setting::value('page_about_s071') }} <strong class="text-white" x-text="prequalSummary.recommendedProgram"></strong>
                   </p>
                 </div>
 
                 <!-- Submitted Profile Summary Grid -->
                 <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span class="text-slate-400 block">Business Entity</span>
+                    <span class="text-slate-400 block">{{ \App\Models\Setting::value('page_about_s072') }}</span>
                     <span class="font-bold text-navy-950" x-text="formData.businessName + ' (' + formData.entityType + ')'"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Industry &amp; Tenure</span>
+                    <span class="text-slate-400 block">{{ \App\Models\Setting::value('page_about_s073') }}</span>
                     <span class="font-bold text-navy-950" x-text="formData.industry + ' • ' + formData.timeInBusiness"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Monthly Revenue</span>
+                    <span class="text-slate-400 block">{{ \App\Models\Setting::value('page_about_s074') }}</span>
                     <span class="font-bold text-navy-950" x-text="formData.monthlyRevenue"></span>
                   </div>
                   <div>
-                    <span class="text-slate-400 block">Selected Use</span>
+                    <span class="text-slate-400 block">{{ \App\Models\Setting::value('page_about_s075') }}</span>
                     <span class="font-bold text-navy-950" x-text="formData.purpose"></span>
                   </div>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-sky-50 border border-blue-200/70 text-xs text-navy-900 leading-relaxed">
-                  A senior funding specialist has received your profile and will reach out to <strong x-text="formData.phone"></strong> and <strong x-text="formData.email"></strong> with tailored written term sheets.
+                  {{ \App\Models\Setting::value('page_about_s076') }} <strong x-text="formData.phone"></strong> {{ \App\Models\Setting::value('page_about_s077') }} <strong x-text="formData.email"></strong> {{ \App\Models\Setting::value('page_about_s078') }}
                 </div>
               </div>
 
               <!-- Footer Security Lock Note -->
               <p class="text-[11px] text-slate-400 text-center mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5">
-                <i data-lucide="lock" class="w-3.5 h-3.5 text-royal-600"></i>
-                <span>Soft pull only &bull; Won't affect your credit score &bull; 256-bit SSL encrypted</span>
+                <i data-lucide="{{ \App\Models\Setting::value('page_about_s079') }}" class="w-3.5 h-3.5 text-royal-600"></i>
+                <span>{{ \App\Models\Setting::value('page_about_s080') }}</span>
               </p>
             </div>
           </div>
         </div>
       </div>
     </section>
-<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-construction.jpg') }}" alt="A business owner checking plans with her team" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">Business owners, at work</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">A business owner checking plans with her team</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">We take time to understand your goals, cash flow, and the realities of running a growing company.</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">How we work <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
+<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset(\App\Models\Setting::value('page_about_s001')) }}" alt="{{ \App\Models\Setting::value('page_about_s081') }}" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('page_about_s082') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('page_about_s083') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{{ \App\Models\Setting::value('page_about_s084') }}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('page_about_s085') }} <i data-lucide="{{ \App\Models\Setting::value('page_about_s086') }}" class="w-4 h-4"></i></a></div></div></div></section>
 
 
     <x-trust-strip />
@@ -496,45 +496,45 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10">
           <div class="lg:col-span-7 reveal-up">
-            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Our Story</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('page_about_s087') }}</span>
             <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-              Why We Exist
+              {{ \App\Models\Setting::value('page_about_s088') }}
             </h2>
             <div class="mt-5 space-y-4">
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Traditional banks were built for a different economy. Their underwriting committees move slowly, their checklists ignore the realities of modern small business cash flow, and their decisions arrive weeks after the opportunity has passed. Meanwhile, the businesses that power the U.S. economy — restaurants, builders, clinics, carriers, retailers — are told to wait.
+                {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s089')) !!}}
               </p>
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Trust Bridge Funding was founded to fix that. We pair real-time cash-flow underwriting with a curated network of direct capital and institutional lending partners, so a business owner can go from application to funded account in a single day. Every file is reviewed by a senior advisor who understands your industry — not a faceless algorithm.
+                {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s090')) !!}}
               </p>
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Today, we have facilitated more than $3 billion in commercial capital for over 55,000 small and mid-sized businesses across 1,000+ industries, with our corporate office in New York.
+                {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s091')) !!}}
               </p>
             </div>
           </div>
           <div class="lg:col-span-5 reveal-up">
             <div class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 p-6 sm:p-8 text-white">
-              <h3 class="font-display font-bold text-lg">By the Numbers</h3>
+              <h3 class="font-display font-bold text-lg">{{ \App\Models\Setting::value('page_about_s092') }}</h3>
               <div class="mt-6 space-y-5">
                 <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span class="text-sm text-blue-200">Capital Facilitated</span>
-                  <span class="font-display font-extrabold text-xl">$3B+</span>
+                  <span class="text-sm text-blue-200">{{ \App\Models\Setting::value('page_about_s093') }}</span>
+                  <span class="font-display font-extrabold text-xl">{{ \App\Models\Setting::value('page_about_s094') }}</span>
                 </div>
                 <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span class="text-sm text-blue-200">Businesses Served</span>
-                  <span class="font-display font-extrabold text-xl">55,000+</span>
+                  <span class="text-sm text-blue-200">{{ \App\Models\Setting::value('page_about_s095') }}</span>
+                  <span class="font-display font-extrabold text-xl">{{ \App\Models\Setting::value('page_about_s096') }}</span>
                 </div>
                 <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span class="text-sm text-blue-200">Industries Covered</span>
-                  <span class="font-display font-extrabold text-xl">1,000+</span>
+                  <span class="text-sm text-blue-200">{{ \App\Models\Setting::value('page_about_s097') }}</span>
+                  <span class="font-display font-extrabold text-xl">{{ \App\Models\Setting::value('page_about_s098') }}</span>
                 </div>
                 <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span class="text-sm text-blue-200">Average Decision Time</span>
-                  <span class="font-display font-extrabold text-xl">~2 Hours</span>
+                  <span class="text-sm text-blue-200">{{ \App\Models\Setting::value('page_about_s099') }}</span>
+                  <span class="font-display font-extrabold text-xl">{{ \App\Models\Setting::value('page_about_s100') }}</span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span class="text-sm text-blue-200">Verified Client Rating</span>
-                  <span class="font-display font-extrabold text-xl">4.9 / 5</span>
+                  <span class="text-sm text-blue-200">{{ \App\Models\Setting::value('page_about_s101') }}</span>
+                  <span class="font-display font-extrabold text-xl">{{ \App\Models\Setting::value('page_about_s102') }}</span>
                 </div>
               </div>
             </div>
@@ -547,39 +547,39 @@
     <section class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-12 reveal-up">
-          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">What We Stand For</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('page_about_s103') }}</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-            Our Core Values
+            {{ \App\Models\Setting::value('page_about_s104') }}
           </h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/50 hover:shadow-lg transition">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="trending-up" class="w-5 h-5"></i>
+              <i data-lucide="{{ \App\Models\Setting::value('page_about_s105') }}" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-display font-bold text-base text-navy-950">Cash-Flow First Underwriting</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">We underwrite on your actual deposit history — the truest measure of a business's health — not on rigid credit formulas designed for a different era.</p>
+            <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_about_s106') }}</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s107')) !!}}</p>
           </div>
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/50 hover:shadow-lg transition">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="eye" class="w-5 h-5"></i>
+              <i data-lucide="{{ \App\Models\Setting::value('page_about_s108') }}" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-display font-bold text-base text-navy-950">Radical Transparency</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">No generic rate tables, no hidden fees, no bait-and-switch. You receive tailored written offers you can review with zero obligation.</p>
+            <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_about_s109') }}</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s110')) !!}}</p>
           </div>
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/50 hover:shadow-lg transition">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="zap" class="w-5 h-5"></i>
+              <i data-lucide="{{ \App\Models\Setting::value('page_about_s111') }}" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-display font-bold text-base text-navy-950">Speed With Accountability</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Decisions in as little as 2 hours, funded the same day — but never at the expense of a structure your business can sustain.</p>
+            <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_about_s112') }}</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s113')) !!}}</p>
           </div>
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 hover:border-royal-500/50 hover:shadow-lg transition">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="user-check" class="w-5 h-5"></i>
+              <i data-lucide="{{ \App\Models\Setting::value('page_about_s114') }}" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-display font-bold text-base text-navy-950">Advisor-Led, Not Algorithm-Only</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Every file is reviewed by a senior funding specialist who knows your industry and walks you through every option.</p>
+            <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_about_s115') }}</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('page_about_s116') }}</p>
           </div>
         </div>
       </div>
@@ -590,36 +590,36 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal-up">
           <div class="max-w-2xl">
-            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Streamlined Underwriting</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('page_about_s117') }}</span>
             <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-              From 60-Second Form to Funded Account in 3 Steps
+              {{ \App\Models\Setting::value('page_about_s118') }}
             </h2>
           </div>
           <p class="text-sm text-slate-600 max-w-md">
-            When traditional banks slow you down with months of paperwork, Trust Bridge Funding blends real-time cash-flow data with dedicated advisors.
+            {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s119')) !!}}
           </p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-navy-950 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">01</span>
-            <h3 class="font-display font-bold text-xl text-navy-950">Complete the 60-Second Form</h3>
+            <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('page_about_s120') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              Answer 7 quick questions about your revenue and capital goals. Checking your eligibility utilizes a soft credit inquiry only—zero impact on your FICO score.
+              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s121')) !!}}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-600 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">02</span>
-            <h3 class="font-display font-bold text-xl text-navy-950">Compare Custom Offers in ~2 Hours</h3>
+            <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('page_about_s122') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              A senior funding specialist reviews your last 3 months of business bank statements and walks you through tailored term sheets with full transparency.
+              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s123')) !!}}
             </p>
           </div>
           <div class="reveal-up relative rounded-2xl bg-slate-50 border border-slate-200/80 p-7 sm:p-8">
             <span class="w-10 h-10 rounded-xl bg-royal-500 text-white font-display font-extrabold text-sm flex items-center justify-center mb-6">03</span>
-            <h3 class="font-display font-bold text-xl text-navy-950">Receive Funds Same Day</h3>
+            <h3 class="font-display font-bold text-xl text-navy-950">{{ \App\Models\Setting::value('page_about_s124') }}</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              Sign your digital closing agreement and receive capital via direct ACH or FedWire into your business checking account—often the very same business day.
+              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s125')) !!}}
             </p>
           </div>
         </div>
@@ -630,18 +630,18 @@
     <section class="py-16 sm:py-20 bg-white">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mb-12 reveal-up">
-          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">Where We Work</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-royal-600">{{ \App\Models\Setting::value('page_about_s126') }}</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-950 mt-2 tracking-tight">
-            Corporate Office
+            {{ \App\Models\Setting::value('page_about_s127') }}
           </h2>
         </div>
         <div class="max-w-md">
           <div class="reveal-up rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6">
             <div class="w-11 h-11 rounded-xl bg-sky-50 text-royal-600 flex items-center justify-center mb-4">
-              <i data-lucide="building-2" class="w-5 h-5"></i>
+              <i data-lucide="{{ \App\Models\Setting::value('page_about_s128') }}" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-display font-bold text-base text-navy-950">New York</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">270 Madison Ave, Suite 1406<br />New York, NY 10016</p>
+            <h3 class="font-display font-bold text-base text-navy-950">{{ \App\Models\Setting::value('page_about_s129') }}</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{ \App\Models\Setting::value('page_about_s130') }}<br />{{ \App\Models\Setting::value('page_about_s131') }}</p>
           </div>
         </div>
       </div>
@@ -653,21 +653,21 @@
         <div class="rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-royal-700 p-7 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-xl">
           <div class="max-w-2xl">
             <span class="inline-block px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/30 text-blue-200 text-xs font-bold uppercase tracking-wider mb-4">
-              Capital Acceleration Offer
+              {{ \App\Models\Setting::value('page_about_s132') }}
             </span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
-              Priority Same-Day Underwriting + Dedicated Advisor Review
+              {{ \App\Models\Setting::value('page_about_s133') }}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Complete the 60-second form today to unlock expedited 2-hour underwriting and a side-by-side comparison of tailored commercial funding options.
+              {{!! \App\Models\Setting::richHtml(\App\Models\Setting::value('page_about_s134')) !!}}
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">
             <button type="button" x-on:click="scrollToForm()" class="px-6 py-3.5 rounded-xl bg-white text-navy-950 hover:bg-blue-50 font-display font-bold text-sm text-center transition cursor-pointer">
-              Start 60-Second Check
+              {{ \App\Models\Setting::value('page_about_s135') }}
             </button>
             <a href="tel:8445018662" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm text-center transition">
-              Call (844) 501-8662
+              {{ \App\Models\Setting::value('page_about_s136') }}
             </a>
           </div>
         </div>
