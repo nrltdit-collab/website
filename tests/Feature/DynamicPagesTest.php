@@ -11,21 +11,40 @@ beforeEach(function () {
     Setting::query()->delete();
 });
 
-it('renders every dynamic page from its settings-driven view', function () {
+it('renders every dynamic page from its data-driven view', function () {
     foreach (['/about', '/privacy', '/terms', '/estimator', '/offers'] as $path) {
         $this->get($path)->assertOk();
     }
 
     foreach (['business-line-of-credit', 'equipment-financing', 'long-term-business-loans', 'merchant-cash-advance', 'sba-loans', 'working-capital-loan'] as $slug) {
+        \App\Models\FundingOption::create([
+            'slug' => $slug,
+            'name' => ucwords(str_replace('-', ' ', $slug)),
+            'content' => [],
+            'published' => true,
+        ]);
         $this->get("/funding-options/{$slug}")->assertOk();
     }
 
     foreach (['auto-gas', 'construction', 'consulting', 'healthcare', 'landscaping', 'restaurants', 'retail', 'transportation'] as $slug) {
+        \App\Models\Industry::create([
+            'slug' => $slug,
+            'name' => ucwords(str_replace('-', ' ', $slug)),
+            'content' => [],
+            'published' => true,
+        ]);
         $this->get("/industries/{$slug}")->assertOk();
     }
 });
 
-it('renders shared-template copy from the per-page settings groups', function () {
+it('renders shared-template copy from the per-page models', function () {
+    \App\Models\FundingOption::create([
+        'slug' => 'sba-loans',
+        'name' => 'SBA Loan Programs',
+        'content' => ['badge' => 'Partner Network'],
+        'published' => true,
+    ]);
+
     $this->get('/funding-options/sba-loans')
         ->assertOk()
         ->assertSee('SBA Loan Programs')
@@ -36,56 +55,106 @@ it('renders shared-template copy from the per-page settings groups', function ()
         ->assertSee('Our Story');
 });
 
-it('reflects edited funding-page settings on the shared template', function () {
-    $user = User::factory()->create();
+it('renders funding pages from the model and its related links', function () {
+    \App\Models\FundingOption::create([
+        'slug' => 'working-capital-loan',
+        'name' => 'Working Capital Loan',
+        'meta_title' => 'Working Capital Loan | Fresh Meta Title',
+        'meta_description' => 'Fresh description.',
+        'content' => [
+            'hero_title' => 'Custom hero title',
+            'badge' => 'Fresh Partner Badge',
+            'rel_key1' => 'merchant-cash-advance',
+            'rel_name1' => 'Merchant Cash Advance',
+        ],
+        'published' => true,
+    ]);
 
-    $key = collect(Setting::fields())
-        ->search(fn (array $f, string $k): bool => str_starts_with($k, 'fo_sba_loans_')
-            && ($f['type'] ?? 'text') === 'text'
-            && str_contains((string) ($f['default'] ?? ''), 'Partner Network'));
-
-    expect($key)->not->toBeFalse();
-
-    $this->actingAs($user)
-        ->post(route('settings.update'), [
-            'group' => 'fo_sba_loans',
-            'settings' => settingsPayload([
-                $key => 'Fresh Partner Badge',
-                'fo_sba_loans_meta_title' => 'SBA Loans | Fresh Meta Title',
-            ]),
-        ])
-        ->assertRedirect(route('settings.group', 'fo_sba_loans'))
-        ->assertSessionMissing('errors');
-
-    $this->get('/funding-options/sba-loans')
+    $this->get('/funding-options/working-capital-loan')
         ->assertOk()
+        ->assertSee('Custom hero title')
         ->assertSee('Fresh Partner Badge')
-        ->assertSee('Fresh Meta Title');
+        ->assertSee('Fresh Meta Title')
+        ->assertSee('/funding-options/merchant-cash-advance', false);
 });
 
-it('reflects edited industry-page settings on the shared template', function () {
-    $user = User::factory()->create();
+it('hides unpublished funding pages', function () {
+    \App\Models\FundingOption::create([
+        'slug' => 'working-capital-loan',
+        'name' => 'Working Capital Loan',
+        'content' => [],
+        'published' => false,
+    ]);
 
-    $key = collect(Setting::fields())
-        ->search(fn (array $f, string $k): bool => str_starts_with($k, 'ind_restaurants_')
-            && ($f['type'] ?? 'text') === 'text'
-            && str_contains((string) ($f['default'] ?? ''), 'Restaurants'));
+    $this->get('/funding-options/working-capital-loan')->assertNotFound();
+});
 
-    expect($key)->not->toBeFalse();
-
-    $this->actingAs($user)
-        ->post(route('settings.update'), [
-            'group' => 'ind_restaurants',
-            'settings' => settingsPayload([
-                $key => 'Fresh Restaurants Copy',
-            ]),
-        ])
-        ->assertRedirect(route('settings.group', 'ind_restaurants'))
-        ->assertSessionMissing('errors');
+it('renders industry pages from the model and its related links', function () {
+    \App\Models\Industry::create([
+        'slug' => 'restaurants',
+        'name' => 'Restaurants',
+        'meta_title' => 'Restaurants | Fresh Meta Title',
+        'meta_description' => 'Fresh description.',
+        'content' => [
+            'hero_title' => 'Fresh Restaurants Copy',
+            'rel_key1' => 'construction',
+        ],
+        'published' => true,
+    ]);
 
     $this->get('/industries/restaurants')
         ->assertOk()
-        ->assertSee('Fresh Restaurants Copy');
+        ->assertSee('Fresh Restaurants Copy')
+        ->assertSee('Fresh Meta Title')
+        ->assertSee('/industries/construction', false);
+});
+
+it('creates and publishes a funding option from the dashboard form', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('funding-options.store'), [
+            'published' => 1,
+            'data' => [
+                'name' => 'Invoice Financing',
+                'slug' => 'invoice-financing',
+                'meta_title' => 'Invoice Financing | Trust Bridge Funding',
+                'meta_desc' => 'Turn invoices into working capital.',
+                'card_title' => 'Invoice Financing',
+                'hero_title' => 'Invoice hero title',
+            ],
+        ])
+        ->assertRedirect(route('funding-options.index'))
+        ->assertSessionMissing('errors');
+
+    $this->get('/funding-options/invoice-financing')
+        ->assertOk()
+        ->assertSee('Invoice hero title')
+        ->assertSee('Invoice Financing | Trust Bridge Funding');
+});
+
+it('creates and publishes an industry from the dashboard form', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('industries.store'), [
+            'published' => 1,
+            'data' => [
+                'name' => 'Fitness Studios',
+                'slug' => 'fitness-studios',
+                'meta_title' => 'Fitness Studios | Trust Bridge Funding',
+                'meta_desc' => 'Growth capital for gyms.',
+                'card_title' => 'Fitness',
+                'hero_title' => 'Fitness hero title',
+            ],
+        ])
+        ->assertRedirect(route('industries.index'))
+        ->assertSessionMissing('errors');
+
+    $this->get('/industries/fitness-studios')
+        ->assertOk()
+        ->assertSee('Fitness hero title')
+        ->assertSee('Fitness Studios | Trust Bridge Funding');
 });
 
 it('reflects edited unique-page settings on the page', function () {

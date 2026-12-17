@@ -121,11 +121,18 @@ it('persists updated settings and reflects them on the homepage', function () {
                 'site_name' => 'Summit Capital Partners',
                 'hero_title' => 'Fresh Hero Headline',
                 'phone' => '(555) 100-2000',
-                'fund_card_1_title' => 'Dynamic Working Capital',
             ]),
         ])
         ->assertRedirect(route('settings.edit'))
         ->assertSessionHas('status', 'settings-updated');
+
+    \App\Models\FundingOption::create([
+        'slug' => 'working-capital-loan',
+        'name' => 'Working Capital Loan',
+        'card' => ['icon' => 'briefcase', 'badge' => 'Fast', 'title' => 'Dynamic Working Capital', 'desc' => 'Card copy.', 'b1' => 'a', 'b2' => 'b', 'b3' => 'c'],
+        'content' => [],
+        'published' => true,
+    ]);
 
     expect(Setting::value('site_name'))->toBe('Summit Capital Partners')
         ->and(Setting::value('hero_title'))->toBe('Fresh Hero Headline')
