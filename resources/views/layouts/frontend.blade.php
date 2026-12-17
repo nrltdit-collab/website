@@ -250,7 +250,7 @@
         <div class="max-w-[1440px] mx-auto px-8 py-7 grid grid-cols-12 gap-8">
           <div class="col-span-8">
             <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-100">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Commercial Capital Programs</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Commercial Capital Programs</span>
               <a href="{{ route('frontend.home') }}#funding-options" x-on:click="activeMega = null" class="text-xs font-bold text-royal-600 hover:text-royal-700">All Funding Options &rarr;</a>
             </div>
             <div class="grid grid-cols-2 gap-2.5">
@@ -302,7 +302,7 @@
       <div class="bg-white border-t border-b border-slate-200/90 shadow-2xl shadow-navy-950/10">
         <div class="max-w-[1440px] mx-auto px-8 py-7">
           <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-100">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sector-Specific Financing</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sector-Specific Financing</span>
             <a href="{{ route('frontend.home') }}#industries" x-on:click="activeMega = null" class="text-xs font-bold text-royal-600 hover:text-royal-700">Explore All Industries &rarr;</a>
           </div>
           <div class="grid grid-cols-4 gap-3">
@@ -419,7 +419,7 @@
     </div>
   </header>
 @endif
-@yield('content')
+<main>@yield('content')</main>
 @if(!empty($minimalChrome))
 <footer class="bg-navy-950 text-slate-400 py-7 border-t border-white/10"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs"><span>{{ $footerCopyright }}</span><div class="flex flex-wrap justify-center gap-4"><a href="{{ route('frontend.privacy') }}" class="hover:text-white">Privacy</a><a href="{{ route('frontend.terms') }}" class="hover:text-white">Terms</a></div></div><p class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-4 text-[10px] leading-relaxed text-slate-500">{!! \App\Models\Setting::richHtml($footerMinimalDisclaimer, '') !!}</p></footer>
 @else

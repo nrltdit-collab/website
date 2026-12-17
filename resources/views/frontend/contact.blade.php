@@ -32,7 +32,7 @@ $pageFaqs = [
         </div>
       </div>
     </section>
-<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-healthcare.jpg') }}" alt="{{ \App\Models\Setting::value('page_contact_band_title') }}" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('page_contact_band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('page_contact_band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{{ \App\Models\Setting::value('page_contact_band_desc') }}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('page_contact_band_link') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
+<section class="py-9 sm:py-12 bg-white border-b border-slate-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-12 gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm items-stretch"><div class="md:col-span-5 min-h-[220px] sm:min-h-[280px]"><img src="{{ asset('images/blog-owner-healthcare.webp') }}" alt="{{ \App\Models\Setting::value('page_contact_band_title') }}" loading="lazy" class="w-full h-full min-h-[220px] sm:min-h-[280px] object-cover"></div><div class="md:col-span-7 p-6 sm:p-9 lg:p-12 flex flex-col justify-center"><span class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-600">{{ \App\Models\Setting::value('page_contact_band_eyebrow') }}</span><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950 mt-3">{{ \App\Models\Setting::value('page_contact_band_title') }}</h2><p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">{{ \App\Models\Setting::value('page_contact_band_desc') }}</p><a href="{{ route('frontend.about') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-royal-600 hover:text-royal-700">{{ \App\Models\Setting::value('page_contact_band_link') }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></div></section>
 
 
     <x-trust-strip />
@@ -47,7 +47,7 @@ $pageFaqs = [
               <span class="min-w-0">
                 <span class="block font-display font-bold text-sm text-navy-950">{{ \App\Models\Setting::value('page_contact_call_title') }}</span>
                 <span class="block text-sm text-slate-600 mt-0.5">{{ \App\Models\Setting::value('phone') }}</span>
-                <span class="block text-xs text-slate-400 mt-0.5">{{ \App\Models\Setting::value('page_contact_call_hours') }}</span>
+                <span class="block text-xs text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_contact_call_hours') }}</span>
               </span>
             </a>
             <a href="mailto:{{ \App\Models\Setting::value('email') }}" class="flex items-start gap-4 rounded-2xl border border-slate-200/90 p-5 hover:border-royal-400/60 transition">
@@ -55,7 +55,7 @@ $pageFaqs = [
               <span class="min-w-0 break-words">
                 <span class="block font-display font-bold text-sm text-navy-950">{{ \App\Models\Setting::value('page_contact_email_title') }}</span>
                 <span class="block text-sm text-slate-600 mt-0.5">{{ \App\Models\Setting::value('email') }}</span>
-                <span class="block text-xs text-slate-400 mt-0.5">{{ \App\Models\Setting::value('page_contact_email_note') }}</span>
+                <span class="block text-xs text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_contact_email_note') }}</span>
               </span>
             </a>
             <div class="flex items-start gap-4 rounded-2xl border border-slate-200/90 p-5">
@@ -63,7 +63,7 @@ $pageFaqs = [
               <span>
                 <span class="block font-display font-bold text-sm text-navy-950">{{ \App\Models\Setting::value('page_contact_hours_title') }}</span>
                 <span class="block text-sm text-slate-600 mt-0.5">{{ \App\Models\Setting::value('page_contact_hours_days') }}</span>
-                <span class="block text-xs text-slate-400 mt-0.5">{{ \App\Models\Setting::value('page_contact_hours_time') }}</span>
+                <span class="block text-xs text-slate-500 mt-0.5">{{ \App\Models\Setting::value('page_contact_hours_time') }}</span>
               </span>
             </div>
             <div class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 p-6 text-white">
@@ -97,21 +97,21 @@ $pageFaqs = [
                 <x-honeypot />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">{{ \App\Models\Setting::value('page_contact_form_label_name') }}</label>
-                    <input type="text" required x-model.trim="contact.name" placeholder="{{ \App\Models\Setting::value('page_contact_form_ph_name') }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" />
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-name">{{ \App\Models\Setting::value('page_contact_form_label_name') }}</label>
+                    <input type="text" required x-model.trim="contact.name" placeholder="{{ \App\Models\Setting::value('page_contact_form_ph_name') }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-name" />
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">{{ \App\Models\Setting::value('page_contact_form_label_phone') }}</label>
-                    <input type="tel" x-model="contact.phone" placeholder="{{ \App\Models\Setting::value('page_contact_form_ph_phone') }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" />
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-phone">{{ \App\Models\Setting::value('page_contact_form_label_phone') }}</label>
+                    <input type="tel" x-model="contact.phone" placeholder="{{ \App\Models\Setting::value('page_contact_form_ph_phone') }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-phone" />
                   </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">{{ \App\Models\Setting::value('page_contact_form_label_email') }}</label>
-                    <input type="email" required x-model.trim="contact.email" placeholder="{{ \App\Models\Setting::value('page_contact_form_ph_email') }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" />
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-email">{{ \App\Models\Setting::value('page_contact_form_label_email') }}</label>
+                    <input type="email" required x-model.trim="contact.email" placeholder="{{ \App\Models\Setting::value('page_contact_form_ph_email') }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none" id="f-email" />
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">{{ \App\Models\Setting::value('page_contact_form_label_message') }}</label>
-                    <textarea required x-model.trim="contact.message" rows="4" placeholder="{{ \App\Models\Setting::value('page_contact_form_ph_message') }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none resize-none"></textarea>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" for="f-message">{{ \App\Models\Setting::value('page_contact_form_label_message') }}</label>
+                    <textarea required x-model.trim="contact.message" rows="4" placeholder="{{ \App\Models\Setting::value('page_contact_form_ph_message') }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-navy-950 focus:border-royal-600 focus:outline-none resize-none" id="f-message"></textarea>
                 </div>
                 @if (config('services.turnstile.site_key'))
                   <div>
@@ -122,7 +122,7 @@ $pageFaqs = [
                   <span>{{ \App\Models\Setting::value('page_contact_form_btn') }}</span>
                   <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
-                <p class="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1.5">
+                <p class="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1.5">
                   <i data-lucide="lock" class="w-3.5 h-3.5 text-royal-600"></i>
                   <span>{{ \App\Models\Setting::value('page_contact_form_ssl') }}</span>
                 </p>

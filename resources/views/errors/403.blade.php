@@ -10,7 +10,7 @@
       <div class="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-[2rem] border border-blue-100 bg-white shadow-xl shadow-navy-950/10 sm:h-28 sm:w-28">
         <svg class="h-12 w-12 text-royal-600 sm:h-14 sm:w-14" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M7 36h34M11 36V23a13 13 0 0 1 26 0v13M18 36V25a6 6 0 0 1 12 0v11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="12" r="2" fill="currentColor"/></svg>
       </div>
-      <p class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/90 px-4 py-2 text-xs font-extrabold uppercase tracking-[.18em] text-royal-700 shadow-sm"><i data-lucide="Lock keyhole" class="h-4 w-4"></i> Trust Bridge Funding · 403</p>
+      <p class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/90 px-4 py-2 text-xs font-extrabold uppercase tracking-[.18em] text-royal-700 shadow-sm"><i data-lucide="lock" class="h-4 w-4"></i> Trust Bridge Funding · 403</p>
       <h1 class="mt-6 font-display text-4xl font-extrabold tracking-tight text-navy-950 sm:text-6xl">Access restricted</h1>
       <p class="seo-summary mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">This area is not available to your account. If you think you should have access, our team can help.</p>
       <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
