@@ -165,8 +165,19 @@ class InstallController extends Controller
         ]);
 
         try {
-            Artisan::call('migrate', ['--force' => true]);
-            Artisan::call('db:seed', ['--force' => true]);
+            $exit = Artisan::call('migrate', ['--force' => true]);
+            if ($exit !== 0) {
+                return $this->renderForm($request, $form, new MessageBag([
+                    'db_database' => ['Database migration failed: '.trim(Artisan::output())],
+                ]));
+            }
+
+            $exit = Artisan::call('db:seed', ['--force' => true]);
+            if ($exit !== 0) {
+                return $this->renderForm($request, $form, new MessageBag([
+                    'db_database' => ['Seeding failed: '.trim(Artisan::output())],
+                ]));
+            }
         } catch (Throwable $e) {
             return $this->renderForm($request, $form, new MessageBag([
                 'db_database' => ['Database setup failed: '.$e->getMessage().' (the database itself was reachable — server version '.$version.')'],
