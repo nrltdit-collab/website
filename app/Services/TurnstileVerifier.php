@@ -20,6 +20,21 @@ class TurnstileVerifier
     }
 
     /**
+     * Human-readable message for the last failed verification.
+     */
+    public function failureMessage(): string
+    {
+        $reason = (string) $this->lastFailure;
+
+        return match (true) {
+            $reason === 'no-token' => 'Please complete the Cloudflare Turnstile check and try again.',
+            $reason === 'unreachable' => 'The security check could not reach Cloudflare. Please try again in a moment.',
+            str_starts_with($reason, 'rejected:') => 'Cloudflare rejected the security check (code: '.substr($reason, 9).'). Site owner: make sure this exact domain is listed in the Turnstile widget and the secret key matches the site key.',
+            default => 'Security verification failed. Please try again.',
+        };
+    }
+
+    /**
      * Determine whether Cloudflare Turnstile verification is enabled.
      */
     public function isEnabled(): bool
