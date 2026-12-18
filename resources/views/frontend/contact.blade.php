@@ -115,7 +115,7 @@ $pageFaqs = [
                 </div>
                 @if (config('services.turnstile.site_key'))
                   <div>
-                    <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}" data-theme="light"></div>
+                    <div class="cf-turnstile w-full" data-sitekey="{{ config('services.turnstile.site_key') }}" data-theme="light" data-size="flexible"></div>
                   </div>
                 @endif
                 <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-display font-bold text-sm shadow-md shadow-royal-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
