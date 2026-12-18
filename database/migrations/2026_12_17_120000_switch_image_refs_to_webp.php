@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -13,6 +14,12 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Data-only migration: skip quietly when the content tables are not
+        // there yet (fresh installs create them in the same batch).
+        if (! Schema::hasTable('blog_posts')) {
+            return;
+        }
+
         DB::table('blog_posts')->orderBy('id')->chunkById(100, function ($posts) {
             foreach ($posts as $post) {
                 $image = (string) $post->image;
@@ -24,6 +31,10 @@ return new class extends Migration
         });
 
         foreach (['funding_options', 'industries'] as $table) {
+            if (! Schema::hasTable($table)) {
+                continue;
+            }
+
             DB::table($table)->orderBy('id')->chunkById(100, function ($rows) use ($table) {
                 foreach ($rows as $row) {
                     $content = json_decode((string) $row->content, true) ?? [];
@@ -39,6 +50,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (! Schema::hasTable('blog_posts')) {
+            return;
+        }
+
         DB::table('blog_posts')->orderBy('id')->chunkById(100, function ($posts) {
             foreach ($posts as $post) {
                 $image = (string) $post->image;
