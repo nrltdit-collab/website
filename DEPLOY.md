@@ -97,3 +97,19 @@ Re-extract the archive there (or move the extracted files up one level).
 actually logged — on a healthy site it may not exist at all. The *Forgot
 password* flow emails through the `log` mailer, so its reset link (if you use
 that flow) lands in that file once it exists.
+
+## Cloudflare Turnstile (optional form captcha)
+
+Set `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in `laravel-app/.env` to
+enable the captcha on the public forms. When both are empty the forms work
+without it.
+
+- Create the widget at dash.cloudflare.com → Turnstile for the **exact
+  domain** the site serves (e.g. `mrfundtest.com`, plus `www.` if used) — a
+  widget made for another domain will never issue a token.
+- Copy the **site key and secret from the same widget**.
+- The error shown on the form names the failure (missing token vs Cloudflare
+  rejection code), and `laravel-app/storage/logs/laravel.log` records the
+  full reason after each attempt.
+- Changing the keys invalidates cached pages automatically (the cache key
+  includes the captcha state).

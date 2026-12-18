@@ -73,7 +73,9 @@ class ResponseCacheProfile implements CacheProfile
     {
         // Bust the cache automatically whenever the built assets change (new
         // vite build = new manifest hash) or the dev-server marker flips, so
-        // pages cached with stale asset URLs are never served again.
+        // pages cached with stale asset URLs are never served again. The
+        // Turnstile state is part of the key too: cached pages must never
+        // carry a contact form from before the captcha was enabled/disabled.
         $suffix = is_file(public_path('hot')) ? 'dev' : 'built';
 
         $manifest = public_path('build/manifest.json');
@@ -82,6 +84,8 @@ class ResponseCacheProfile implements CacheProfile
         } else {
             $suffix .= '-nomanifest';
         }
+
+        $suffix .= '-ts' . substr((string) md5((string) config('services.turnstile.site_key')), 0, 6);
 
         return $suffix;
     }
