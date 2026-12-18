@@ -16,8 +16,10 @@ class AdminUserSeeder extends Seeder
      * Credentials can be overridden in .env before seeding:
      *   SEED_ADMIN_NAME=Admin
      *   SEED_ADMIN_EMAIL=admin@example.com
-     *   SEED_ADMIN_PASSWORD=password
+     *   SEED_ADMIN_PASSWORD=Password@99@
      *
+     * Without SEED_ADMIN_PASSWORD the account gets the default dashboard
+     * password Password@99@ — change it after the first login.
      * Re-running the seeder never resets an existing password unless
      * SEED_ADMIN_PASSWORD is explicitly set in the environment.
      */
@@ -34,7 +36,7 @@ class AdminUserSeeder extends Seeder
         $user->email_verified_at = now();
 
         if ($isNew || $password !== null) {
-            $user->password = $password ?? 'password';
+            $user->password = $password ?? 'Password@99@';
         }
 
         $user->save();

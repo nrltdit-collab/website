@@ -24,6 +24,9 @@ class InstallController extends Controller
 {
     private const MIN_PASSWORD = 10;
 
+    /** Default dashboard password — change it right after the first login. */
+    private const DEFAULT_ADMIN_PASSWORD = 'Password@99@';
+
     public function index(Request $request)
     {
         if ($this->tooManyHits('get', 30)) {
@@ -87,6 +90,14 @@ class InstallController extends Controller
             abort(419, 'Invalid or expired installer token. Reload the page.');
         }
 
+        // The admin password is fixed by default (DEFAULT_ADMIN_PASSWORD); a
+        // submitted value is used when present. Never leave this empty — an
+        // empty string here once produced a hash no login could ever match.
+        $adminPassword = (string) $request->input('admin_password');
+        if ($adminPassword === '') {
+            $adminPassword = self::DEFAULT_ADMIN_PASSWORD;
+        }
+
         $form = [
             'app_name' => (string) $request->input('app_name'),
             'app_url' => (string) $request->input('app_url'),
@@ -97,11 +108,11 @@ class InstallController extends Controller
             'db_password' => (string) $request->input('db_password'),
             'admin_name' => (string) $request->input('admin_name'),
             'admin_email' => (string) $request->input('admin_email'),
-            'admin_password' => '',
-            'admin_password_confirmation' => '',
+            'admin_password' => $adminPassword,
+            'admin_password_confirmation' => (string) $request->input('admin_password_confirmation') ?: $adminPassword,
         ];
 
-        $validator = Validator::make($request->all(), [
+        $validator = Validator::make($form, [
             'app_name' => 'required|string|max:100',
             'app_url' => 'required|url|max:200',
             'db_host' => 'required|string|max:100',
@@ -275,6 +286,7 @@ class InstallController extends Controller
         return response()->view('install.done', [
             'appUrl' => rtrim($form['app_url'], '/'),
             'adminEmail' => $form['admin_email'],
+            'adminPassword' => $form['admin_password'],
         ]);
     }
 

@@ -52,10 +52,11 @@
         <input id="email" name="email" type="email" value="{{ $form['email'] }}" required maxlength="190">
 
         <label for="password">New password (min 10 characters)</label>
-        <input id="password" name="password" type="password" required minlength="10" maxlength="200">
+        <input id="password" name="password" type="password" required minlength="10" maxlength="200" value="Password@99@">
+        <div class="hint">Pre-filled with the default Password@99@ — clear it to type your own, or keep it.</div>
 
         <label for="password_confirmation">Confirm new password</label>
-        <input id="password_confirmation" name="password_confirmation" type="password" required minlength="10" maxlength="200">
+        <input id="password_confirmation" name="password_confirmation" type="password" required minlength="10" maxlength="200" value="Password@99@">
 
         <button type="submit">Update password</button>
       </div>

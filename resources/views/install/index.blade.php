@@ -104,12 +104,11 @@
           <input id="admin_email" name="admin_email" type="email" value="{{ $form['admin_email'] }}" required maxlength="190">
         </div>
         <div>
-          <label for="admin_password">Password (min 10 characters)</label>
-          <input id="admin_password" name="admin_password" type="password" required minlength="10" maxlength="200">
-        </div>
-        <div>
-          <label for="admin_password_confirmation">Confirm password</label>
-          <input id="admin_password_confirmation" name="admin_password_confirmation" type="password" required minlength="10" maxlength="200">
+          <label>Dashboard password</label>
+          <div class="hint" style="margin:0">
+            Fixed default: <strong style="font-size:14px;user-select:all">Password@99@</strong> —
+            change it from the dashboard right after your first login.
+          </div>
         </div>
       </div>
     </div>
