@@ -2,249 +2,265 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\View\View;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\MessageBag;
 use PDO;
 use Throwable;
 
+/**
+ * Public, one-time installer for shared hosting.
+ *
+ * Runs with NO .env / APP_KEY present and stays completely off Laravel's
+ * session, cache and database machinery until the user submits real DB
+ * credentials — on a fresh upload none of those can work yet.
+ */
 class InstallController extends Controller
 {
-    private const LOCK_FILE = 'installed.lock';
+    private const MIN_PASSWORD = 10;
 
-    private const TOKEN_FILE = 'install-token';
-
-    /**
-     * Show the installation wizard (requirements + setup form).
-     */
-    public function show(): View
+    public function index(Request $request)
     {
-        abort_if($this->alreadyInstalled(), 404);
+        if ($this->tooManyHits('get', 30)) {
+            return response('Too Many Attempts', 429);
+        }
 
-        return view('install.index', [
-            'checks' => $this->requirements(),
-            'allPassed' => collect($this->requirements())->every(fn (array $check) => $check['ok']),
-            'token' => $this->issueToken(),
-            'suggestedName' => config('app.name') ?: 'Trust Bridge Funding',
-            'suggestedUrl' => request()->getSchemeAndHttpHost(),
+        if ($this->alreadyInstalled()) {
+            abort(404);
+        }
+
+        $checks = $this->requirementReport();
+
+        return response()->view('install.index', [
+            'token' => $this->token(),
+            'checks' => $checks,
+            'ok' => ! in_array(false, array_column($checks, 'ok'), true),
+            'errors' => new MessageBag(),
+            'form' => [
+                'app_name' => 'FundCMS',
+                'app_url' => $request->root(),
+                'db_host' => 'localhost',
+                'db_port' => '3306',
+                'db_database' => '',
+                'db_username' => '',
+                'db_password' => '',
+                'admin_name' => 'Admin',
+                'admin_email' => '',
+                'admin_password' => '',
+                'admin_password_confirmation' => '',
+            ],
+            'phpVersion' => PHP_VERSION,
         ]);
     }
 
-    /**
-     * Configure the application, run migrations + seeders, and lock the wizard.
-     */
-    public function store(Request $request): RedirectResponse|View
+    public function store(Request $request)
     {
-        abort_if($this->alreadyInstalled(), 404);
-        abort_unless($this->consumeToken((string) $request->input('install_token')), 419);
+        if ($this->tooManyHits('post', 10)) {
+            return response('Too Many Attempts', 429);
+        }
 
-        $data = $request->validate([
-            'app_name' => ['required', 'string', 'max:100'],
-            'app_url' => ['required', 'url:http,https', 'max:200'],
-            'db_host' => ['required', 'string', 'max:100'],
-            'db_port' => ['required', 'integer', 'min:1', 'max:65535'],
-            'db_database' => ['required', 'string', 'max:64'],
-            'db_username' => ['required', 'string', 'max:64'],
-            'db_password' => ['nullable', 'string', 'max:200'],
-            'admin_name' => ['required', 'string', 'max:100'],
-            'admin_email' => ['required', 'email:rfc', 'max:190'],
-            'admin_password' => ['required', 'string', 'min:10', 'max:200', 'confirmed'],
+        if ($this->alreadyInstalled()) {
+            abort(404);
+        }
+
+        // One-shot token check (there is no session/CSRF on this route).
+        $expected = (string) @file_get_contents(storage_path('install-token'));
+        if ($expected === '' || ! hash_equals($expected, (string) $request->input('token'))) {
+            abort(419, 'Invalid or expired installer token. Reload the page.');
+        }
+
+        $form = [
+            'app_name' => (string) $request->input('app_name'),
+            'app_url' => (string) $request->input('app_url'),
+            'db_host' => (string) $request->input('db_host'),
+            'db_port' => (string) $request->input('db_port'),
+            'db_database' => (string) $request->input('db_database'),
+            'db_username' => (string) $request->input('db_username'),
+            'db_password' => (string) $request->input('db_password'),
+            'admin_name' => (string) $request->input('admin_name'),
+            'admin_email' => (string) $request->input('admin_email'),
+            'admin_password' => '',
+            'admin_password_confirmation' => '',
+        ];
+
+        $validator = Validator::make($request->all(), [
+            'app_name' => 'required|string|max:100',
+            'app_url' => 'required|url|max:200',
+            'db_host' => 'required|string|max:100',
+            'db_port' => 'required|numeric|between:1,65535',
+            'db_database' => 'required|string|max:64',
+            'db_username' => 'required|string|max:64',
+            'db_password' => 'nullable|string|max:200',
+            'admin_name' => 'required|string|max:100',
+            'admin_email' => 'required|email|max:190',
+            'admin_password' => 'required|string|min:'.self::MIN_PASSWORD.'|confirmed',
+        ], [
+            'admin_password.confirmed' => 'The password confirmation does not match.',
+            'admin_password.min' => 'The password must be at least '.self::MIN_PASSWORD.' characters.',
         ]);
 
-        // Values end up in the .env file: strip anything that could break out
-        // of a single line (quotes, backslashes, newlines).
-        foreach ($data as $key => $value) {
-            if (is_string($value)) {
-                $data[$key] = $this->envSafe($value);
-            }
+        if ($validator->fails()) {
+            return $this->renderForm($request, $form, $validator->errors());
         }
+
+        $appKey = 'base64:'.base64_encode(random_bytes(32));
+
+        $envLines = [
+            'APP_NAME='.$this->envSafe($form['app_name']),
+            'APP_ENV=production',
+            'APP_KEY='.$appKey,
+            'APP_DEBUG=false',
+            'APP_URL='.$this->envSafe(rtrim($form['app_url'], '/')),
+            'APP_LOCALE=en',
+            'APP_FALLBACK_LOCALE=en',
+            'SESSION_DRIVER=file',
+            'SESSION_LIFETIME=120',
+            'SESSION_ENCRYPT=true',
+            'SESSION_SECURE_COOKIE=true',
+            'CACHE_STORE=file',
+            'QUEUE_CONNECTION=sync',
+            'FILESYSTEM_DISK=public',
+            'DB_CONNECTION=mysql',
+            'DB_HOST='.$this->envSafe($form['db_host']),
+            'DB_PORT='.$this->envSafe($form['db_port']),
+            'DB_DATABASE='.$this->envSafe($form['db_database']),
+            'DB_USERNAME='.$this->envSafe($form['db_username']),
+            'DB_PASSWORD='.$this->envSafe($form['db_password']),
+            'MAIL_MAILER=log',
+            'LOG_CHANNEL=single',
+        ];
+
+        // ---- 1. Test the database connection (in-process config only) ----
+        config([
+            'database.connections.install_test' => [
+                'driver' => 'mysql',
+                'host' => $form['db_host'],
+                'port' => $form['db_port'],
+                'database' => $form['db_database'],
+                'username' => $form['db_username'],
+                'password' => $form['db_password'],
+                'charset' => 'utf8mb4',
+                'collation' => 'utf8mb4_unicode_ci',
+                'prefix' => '',
+                'strict' => true,
+            ],
+        ]);
 
         try {
-            $this->testDatabase($data);
+            $pdo = DB::connection('install_test')->getPdo();
+            $version = $pdo->getAttribute(PDO::ATTR_SERVER_VERSION);
         } catch (Throwable $e) {
-            return back()
-                ->withErrors(['db' => 'Could not connect to the database: ' . $e->getMessage()])
-                ->withInput();
+            return $this->renderForm($request, $form, new MessageBag([
+                'db_database' => ['Could not connect to the database: '.$e->getMessage()],
+            ]));
         }
 
-        // Migrations and seeders run inside this request, so the connection and
-        // admin credentials are injected into the live config/environment.
+        // ---- 2. Migrate + seed (still with in-process config) ----
         config([
-            'database.default' => 'mysql',
-            'database.connections.mysql.driver' => 'mysql',
-            'database.connections.mysql.host' => $data['db_host'],
-            'database.connections.mysql.port' => $data['db_port'],
-            'database.connections.mysql.database' => $data['db_database'],
-            'database.connections.mysql.username' => $data['db_username'],
-            'database.connections.mysql.password' => (string) ($data['db_password'] ?? ''),
-            'database.connections.mysql.charset' => 'utf8mb4',
-            'database.connections.mysql.collation' => 'utf8mb4_unicode_ci',
+            'database.default' => 'install_test',
+            'app.key' => $appKey, // the generated key, in-process only
         ]);
-
-        foreach ([
-            'SEED_ADMIN_NAME' => $data['admin_name'],
-            'SEED_ADMIN_EMAIL' => $data['admin_email'],
-            'SEED_ADMIN_PASSWORD' => $data['admin_password'],
-        ] as $envKey => $envValue) {
-            putenv($envKey . '=' . $envValue);
-            $_ENV[$envKey] = $envValue;
-            $_SERVER[$envKey] = $envValue;
-        }
 
         try {
             Artisan::call('migrate', ['--force' => true]);
             Artisan::call('db:seed', ['--force' => true]);
         } catch (Throwable $e) {
-            return back()
-                ->withErrors(['db' => 'Setup failed: ' . $e->getMessage() . ' Fix the issue and submit again (safe to re-run).'])
-                ->withInput();
+            return $this->renderForm($request, $form, new MessageBag([
+                'db_database' => ['Database setup failed: '.$e->getMessage().' (the database itself was reachable — server version '.$version.')'],
+            ]));
         }
 
-        // Only after everything succeeded: write the real .env and lock the
-        // wizard. The file carries the generated APP_KEY for future requests.
-        file_put_contents(base_path('.env'), $this->envFile($data));
-        file_put_contents(storage_path(self::LOCK_FILE), now()->toIso8601String());
+        // ---- 3. Only now write .env and the installed lock ----
+        $env = "# Generated by the FundCMS installer.\n".implode("\n", $envLines)."\n";
+        if (@file_put_contents(base_path('.env'), $env) === false) {
+            return $this->renderForm($request, $form, new MessageBag([
+                'db_database' => ['Could not write the .env file. Make sure laravel-app/ is writable, then submit again.'],
+            ]));
+        }
+        @file_put_contents(storage_path('installed.lock'), now()->toIso8601String());
+        @unlink(storage_path('install-token'));
 
-        return view('install.done', [
-            'adminEmail' => $data['admin_email'],
-            'appUrl' => rtrim($data['app_url'], '/'),
+        return response()->view('install.done', ['adminEmail' => $form['admin_email']]);
+    }
+
+    /** Re-render the form with errors and the submitted values (no session). */
+    private function renderForm(Request $request, array $form, MessageBag $errors)
+    {
+        $checks = $this->requirementReport();
+
+        return response()->view('install.index', [
+            'token' => $this->token(),
+            'checks' => $checks,
+            'ok' => ! in_array(false, array_column($checks, 'ok'), true),
+            'errors' => $errors,
+            'form' => $form,
+            'phpVersion' => PHP_VERSION,
         ]);
+    }
+
+    private function requirementReport(): array
+    {
+        $hasPdo = extension_loaded('pdo_mysql');
+
+        return [
+            ['name' => 'PHP >= 8.4 (found '.PHP_VERSION.')', 'ok' => PHP_VERSION_ID >= 80400],
+            ['name' => 'PDO MySQL extension', 'ok' => $hasPdo],
+            ['name' => 'Storage directory writable', 'ok' => is_writable(storage_path())],
+            ['name' => 'View cache writable (storage/framework/views)', 'ok' => is_writable(storage_path('framework/views'))],
+            ['name' => 'Bootstrap cache writable (bootstrap/cache)', 'ok' => is_writable(base_path('bootstrap/cache'))],
+            ['name' => 'Front-end build present (public/build)', 'ok' => is_dir(public_path('build')) && is_file(public_path('build/manifest.json'))],
+        ];
+    }
+
+    /**
+     * One-shot install token kept in a file (there is no session available
+     * before the application is configured).
+     */
+    private function token(): string
+    {
+        $path = storage_path('install-token');
+        $token = @file_get_contents($path);
+        if (! $token && @file_put_contents($path, $token = bin2hex(random_bytes(16)))) {
+            return $token;
+        }
+
+        return (string) $token;
     }
 
     private function alreadyInstalled(): bool
     {
-        if (is_file(storage_path(self::LOCK_FILE))) {
+        if (file_exists(storage_path('installed.lock'))) {
             return true;
         }
 
-        $env = is_file(base_path('.env')) ? (string) file_get_contents(base_path('.env')) : '';
+        $env = base_path('.env');
 
-        return str_contains($env, 'APP_KEY=base64:');
+        return is_file($env) && str_contains((string) @file_get_contents($env), 'APP_KEY=base64:');
     }
 
-    private function testDatabase(array $data): void
-    {
-        $dsn = sprintf(
-            'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-            $data['db_host'],
-            $data['db_port'],
-            $data['db_database'],
-        );
-
-        new PDO($dsn, $data['db_username'], (string) ($data['db_password'] ?? ''), [
-            PDO::ATTR_TIMEOUT => 5,
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        ]);
-    }
-
+    /** Strips characters that would break dotenv parsing. */
     private function envSafe(string $value): string
     {
-        return trim((string) preg_replace('/[\r\n"\\\\]/', '', $value));
+        return str_replace(["\r", "\n", '"', '\\'], '', $value);
     }
 
-    private function envFile(array $data): string
+    /** Tiny file-based rate limit — the cache cannot be used before install. */
+    private function tooManyHits(string $bucket, int $max): bool
     {
-        $key = 'base64:' . base64_encode(random_bytes(32));
-
-        $lines = [
-            'APP_NAME="' . $data['app_name'] . '"',
-            'APP_ENV=production',
-            'APP_KEY=' . $key,
-            'APP_DEBUG=false',
-            'APP_URL=' . $data['app_url'],
-            '',
-            'LOG_CHANNEL=stack',
-            'LOG_LEVEL=warning',
-            '',
-            'DB_CONNECTION=mysql',
-            'DB_HOST=' . $data['db_host'],
-            'DB_PORT=' . $data['db_port'],
-            'DB_DATABASE=' . $data['db_database'],
-            'DB_USERNAME=' . $data['db_username'],
-            'DB_PASSWORD="' . ($data['db_password'] ?? '') . '"',
-            '',
-            'SESSION_DRIVER=file',
-            'SESSION_SECURE_COOKIE=true',
-            '',
-            'CACHE_STORE=file',
-            'QUEUE_CONNECTION=sync',
-            '',
-            'MAIL_MAILER=log',
-            '',
-            'RESPONSE_CACHE_ENABLED=true',
-            '',
-            'SEED_ADMIN_NAME="' . $data['admin_name'] . '"',
-            'SEED_ADMIN_EMAIL="' . $data['admin_email'] . '"',
-            'SEED_ADMIN_PASSWORD="' . $data['admin_password'] . '"',
-            '',
-        ];
-
-        return implode("\n", $lines);
-    }
-
-    /**
-     * @return array<int, array{label: string, ok: bool, detail: string}>
-     */
-    private function requirements(): array
-    {
-        $extensions = ['openssl', 'pdo_mysql', 'mbstring', 'tokenizer', 'xml', 'ctype', 'json', 'fileinfo'];
-
-        $checks = [
-            ['label' => 'PHP 8.4 or newer', 'ok' => PHP_VERSION_ID >= 80400, 'detail' => 'Running ' . PHP_VERSION],
-        ];
-
-        foreach ($extensions as $extension) {
-            $checks[] = [
-                'label' => 'PHP extension: ' . $extension,
-                'ok' => extension_loaded($extension),
-                'detail' => extension_loaded($extension) ? 'Loaded' : 'Missing',
-            ];
+        $path = storage_path('install-hits');
+        $now = time();
+        $all = json_decode((string) @file_get_contents($path), true) ?: [];
+        $hits = array_values(array_filter((array) ($all[$bucket] ?? []), fn ($t) => (int) $t > $now - 60));
+        if (count($hits) >= $max) {
+            return true;
         }
+        $hits[] = $now;
+        $all[$bucket] = $hits;
+        @file_put_contents($path, json_encode($all));
 
-        $checks[] = [
-            'label' => 'Composer dependencies (vendor/)',
-            'ok' => is_file(base_path('vendor/autoload.php')),
-            'detail' => is_file(base_path('vendor/autoload.php')) ? 'Present' : 'Run composer install --no-dev locally and upload vendor/',
-        ];
-        $checks[] = [
-            'label' => 'storage/ writable',
-            'ok' => is_writable(storage_path()),
-            'detail' => is_writable(storage_path()) ? 'Writable' : 'Not writable — chmod 755/775',
-        ];
-        $checks[] = [
-            'label' => 'bootstrap/cache writable',
-            'ok' => is_writable(base_path('bootstrap/cache')),
-            'detail' => is_writable(base_path('bootstrap/cache')) ? 'Writable' : 'Not writable — chmod 755/775',
-        ];
-        $checks[] = [
-            'label' => 'Built front-end assets (public/build)',
-            'ok' => is_file(public_path('build/manifest.json')),
-            'detail' => is_file(public_path('build/manifest.json')) ? 'Present' : 'Missing — run npm run build locally before packaging (site will be unstyled until then)',
-        ];
-
-        return $checks;
-    }
-
-    private function issueToken(): string
-    {
-        $token = bin2hex(random_bytes(16));
-        file_put_contents(storage_path(self::TOKEN_FILE), $token);
-
-        return $token;
-    }
-
-    private function consumeToken(string $given): bool
-    {
-        $path = storage_path(self::TOKEN_FILE);
-
-        if (! is_file($path)) {
-            return false;
-        }
-
-        $valid = hash_equals(trim((string) file_get_contents($path)), $given);
-        @unlink($path);
-
-        return $valid;
+        return false;
     }
 }
