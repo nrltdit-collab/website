@@ -68,7 +68,7 @@ class InstallController extends Controller
 
         // One-shot token check (there is no session/CSRF on this route).
         $expected = (string) @file_get_contents(storage_path('install-token'));
-        if ($expected === '' || ! hash_equals($expected, (string) $request->input('token'))) {
+        if ($expected === '' || ! hash_equals($expected, (string) $request->input('install_token'))) {
             abort(419, 'Invalid or expired installer token. Reload the page.');
         }
 
@@ -183,7 +183,10 @@ class InstallController extends Controller
         @file_put_contents(storage_path('installed.lock'), now()->toIso8601String());
         @unlink(storage_path('install-token'));
 
-        return response()->view('install.done', ['adminEmail' => $form['admin_email']]);
+        return response()->view('install.done', [
+            'appUrl' => rtrim($form['app_url'], '/'),
+            'adminEmail' => $form['admin_email'],
+        ]);
     }
 
     /** Re-render the form with errors and the submitted values (no session). */
@@ -206,12 +209,12 @@ class InstallController extends Controller
         $hasPdo = extension_loaded('pdo_mysql');
 
         return [
-            ['name' => 'PHP >= 8.4 (found '.PHP_VERSION.')', 'ok' => PHP_VERSION_ID >= 80400],
-            ['name' => 'PDO MySQL extension', 'ok' => $hasPdo],
-            ['name' => 'Storage directory writable', 'ok' => is_writable(storage_path())],
-            ['name' => 'View cache writable (storage/framework/views)', 'ok' => is_writable(storage_path('framework/views'))],
-            ['name' => 'Bootstrap cache writable (bootstrap/cache)', 'ok' => is_writable(base_path('bootstrap/cache'))],
-            ['name' => 'Front-end build present (public/build)', 'ok' => is_dir(public_path('build')) && is_file(public_path('build/manifest.json'))],
+            ['label' => 'PHP >= 8.4', 'detail' => 'Found '.PHP_VERSION, 'ok' => PHP_VERSION_ID >= 80400],
+            ['label' => 'PDO MySQL extension', 'detail' => $hasPdo ? 'Loaded' : 'Enable pdo_mysql under cPanel → Select PHP Version → Extensions', 'ok' => $hasPdo],
+            ['label' => 'Storage directory writable', 'detail' => 'laravel-app/storage', 'ok' => is_writable(storage_path())],
+            ['label' => 'View cache writable', 'detail' => 'laravel-app/storage/framework/views', 'ok' => is_writable(storage_path('framework/views'))],
+            ['label' => 'Bootstrap cache writable', 'detail' => 'laravel-app/bootstrap/cache', 'ok' => is_writable(base_path('bootstrap/cache'))],
+            ['label' => 'Front-end build present', 'detail' => 'public/build', 'ok' => is_dir(public_path('build')) && is_file(public_path('build/manifest.json'))],
         ];
     }
 
