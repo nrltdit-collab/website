@@ -5,21 +5,14 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web installer (frozen after first successful install)
+| Installer routes
 |--------------------------------------------------------------------------
 |
-| These routes are registered outside the "web" middleware group on purpose:
-| on a fresh upload there is no .env / APP_KEY yet, and the session/cookie
-| stack would fail without one. The controller refuses to run once
-| storage/installed.lock exists (or a configured .env is present), so the
-| wizard is a one-time setup step.
+| These run before the application is configured: on a fresh upload there is
+| no .env / APP_KEY yet, so they must stay off the session, cache and
+| database. Rate limiting is handled inside the controller with a file.
 |
 */
 
-Route::get('/install', [InstallController::class, 'show'])
-    ->middleware('throttle:20,1')
-    ->name('install.show');
-
-Route::post('/install', [InstallController::class, 'store'])
-    ->middleware('throttle:10,1')
-    ->name('install.store');
+Route::get('/install', [InstallController::class, 'index']);
+Route::post('/install', [InstallController::class, 'store']);

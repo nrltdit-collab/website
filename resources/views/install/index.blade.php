@@ -62,9 +62,9 @@
     <div class="card">
       <h2>Site</h2>
       <label for="app_name">Site name</label>
-      <input id="app_name" name="app_name" value="{{ old('app_name', $suggestedName) }}" required maxlength="100">
+      <input id="app_name" name="app_name" value="{{ $form['app_name'] }}" required maxlength="100">
       <label for="app_url">Site URL</label>
-      <input id="app_url" name="app_url" value="{{ old('app_url', $suggestedUrl) }}" required maxlength="200">
+      <input id="app_url" name="app_url" value="{{ $form['app_url'] }}" required maxlength="200">
       <div class="hint">Use the final https:// address (e.g. https://yourdomain.com) — required for secure cookies behind Cloudflare.</div>
     </div>
 
@@ -73,19 +73,19 @@
       <div class="grid">
         <div>
           <label for="db_host">Host</label>
-          <input id="db_host" name="db_host" value="{{ old('db_host', 'localhost') }}" required maxlength="100">
+          <input id="db_host" name="db_host" value="{{ $form['db_host'] }}" required maxlength="100">
         </div>
         <div>
           <label for="db_port">Port</label>
-          <input id="db_port" name="db_port" value="{{ old('db_port', '3306') }}" required inputmode="numeric">
+          <input id="db_port" name="db_port" value="{{ $form['db_port'] }}" required inputmode="numeric">
         </div>
         <div>
           <label for="db_database">Database name</label>
-          <input id="db_database" name="db_database" value="{{ old('db_database') }}" required maxlength="64">
+          <input id="db_database" name="db_database" value="{{ $form['db_database'] }}" required maxlength="64">
         </div>
         <div>
           <label for="db_username">Username</label>
-          <input id="db_username" name="db_username" value="{{ old('db_username') }}" required maxlength="64">
+          <input id="db_username" name="db_username" value="{{ $form['db_username'] }}" required maxlength="64">
         </div>
       </div>
       <label for="db_password">Password</label>
@@ -97,11 +97,11 @@
       <div class="grid">
         <div>
           <label for="admin_name">Name</label>
-          <input id="admin_name" name="admin_name" value="{{ old('admin_name', 'Admin') }}" required maxlength="100">
+          <input id="admin_name" name="admin_name" value="{{ $form['admin_name'] }}" required maxlength="100">
         </div>
         <div>
           <label for="admin_email">Email</label>
-          <input id="admin_email" name="admin_email" type="email" value="{{ old('admin_email') }}" required maxlength="190">
+          <input id="admin_email" name="admin_email" type="email" value="{{ $form['admin_email'] }}" required maxlength="190">
         </div>
         <div>
           <label for="admin_password">Password (min 10 characters)</label>
