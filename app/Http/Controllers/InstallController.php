@@ -283,6 +283,15 @@ class InstallController extends Controller
         @file_put_contents(storage_path('installed.lock'), now()->toIso8601String());
         @unlink(storage_path('install-token'));
 
+        // Seed public/sitemap.xml for the installed site — URLs come from
+        // APP_URL, never the host this install happened to run under. A
+        // failure must never block the install; the dashboard's
+        // "Update sitemap" button can always retry.
+        try {
+            Artisan::call('sitemap:generate');
+        } catch (\Throwable) {
+        }
+
         return response()->view('install.done', [
             'appUrl' => rtrim($form['app_url'], '/'),
             'adminEmail' => $form['admin_email'],

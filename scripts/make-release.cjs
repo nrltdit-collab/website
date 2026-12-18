@@ -104,6 +104,11 @@ for (const dir of runtimeDirs) {
 const publicDir = path.join(root, 'public');
 for (const entry of fs.readdirSync(publicDir)) {
     if (entry === 'hot') continue;
+    // Generated artifact: a locally generated sitemap.xml would carry the
+    // local APP_URL (e.g. http://localhost:8000) into production. The server
+    // regenerates it during install and from the dashboard's Update sitemap
+    // button, so never ship it.
+    if (entry === 'sitemap.xml') continue;
     const from = path.join(publicDir, entry);
     if (fs.lstatSync(from).isSymbolicLink()) {
         // Typically the local "php artisan storage:link" symlink. Uploads are
