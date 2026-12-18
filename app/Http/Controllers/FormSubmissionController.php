@@ -21,13 +21,7 @@ class FormSubmissionController extends Controller
      */
     private function turnstileRejected(): JsonResponse
     {
-        $reason = (string) $this->turnstileVerifier->lastFailure();
-        $message = match (true) {
-            $reason === 'no-token' => 'Please complete the Cloudflare Turnstile check and try again.',
-            $reason === 'unreachable' => 'The security check could not reach Cloudflare. Please try again in a moment.',
-            str_starts_with($reason, 'rejected:') => 'Cloudflare rejected the security check (code: '.substr($reason, 9).'). Site owner: make sure this exact domain is listed in the Turnstile widget and the secret key matches the site key.',
-            default => 'Security verification failed. Please try again.',
-        };
+        $message = $this->turnstileVerifier->failureMessage();
 
         return response()->json([
             'message' => $message,

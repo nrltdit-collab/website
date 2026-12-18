@@ -47,6 +47,16 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
+        // Cloudflare Turnstile check (skipped when no keys are configured).
+        $turnstile = app(\App\Services\TurnstileVerifier::class);
+        if (! $turnstile->verify($this->input('cf-turnstile-response'), $this->ip())) {
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'cf-turnstile-response' => [$turnstile->failureMessage()],
+            ]);
+        }
+
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 

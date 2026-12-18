@@ -144,6 +144,26 @@ fs.writeFileSync(path.join(stage, 'index.php'), index);
 // 5. Deployment guide alongside the app for reference on the server.
 fs.cpSync(path.join(root, 'DEPLOY.md'), path.join(stage, 'DEPLOY.md'));
 
+// 6. Release marker: one look on the server shows which code is live.
+let commit = 'unknown';
+try {
+    commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+} catch {
+    /* not a git checkout — marker still written without the hash */
+}
+fs.writeFileSync(
+    path.join(stage, 'RELEASE.txt'),
+    [
+        'FundCMS release marker',
+        'commit: ' + commit,
+        'built: ' + new Date().toISOString(),
+        '',
+        'If this file is missing or shows an old date after an upload,',
+        'the upload/extract did not replace the files on the server.',
+        '',
+    ].join('\n'),
+);
+
 // ---------------------------------------------------------------------------
 // Archive
 // ---------------------------------------------------------------------------

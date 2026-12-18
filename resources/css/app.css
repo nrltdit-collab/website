@@ -8,3 +8,14 @@
   --color-navy-950: #061021; --color-navy-900: #0B1933; --color-navy-800: #13284C;
   --color-royal-700: #0E4DA4; --color-royal-600: #1665D8; --color-royal-500: #257BF4; --color-sky-50: #F0F6FF;
 }
+
+/* Cloudflare Turnstile — full-width and responsive */
+.cf-turnstile {
+  width: 100%;
+  max-width: 100%;
+}
+.cf-turnstile > div,
+.cf-turnstile iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+}
