@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -116,21 +117,36 @@ class InstallController extends Controller
             'APP_URL='.$this->envSafe(rtrim($form['app_url'], '/')),
             'APP_LOCALE=en',
             'APP_FALLBACK_LOCALE=en',
-            'SESSION_DRIVER=file',
-            'SESSION_LIFETIME=120',
-            'SESSION_ENCRYPT=true',
-            'SESSION_SECURE_COOKIE=true',
-            'CACHE_STORE=file',
-            'QUEUE_CONNECTION=sync',
-            'FILESYSTEM_DISK=public',
+            'APP_FAKER_LOCALE=en_US',
+            'APP_MAINTENANCE_DRIVER=file',
+            'BCRYPT_ROUNDS=12',
+            'LOG_CHANNEL=stack',
+            'LOG_STACK=single',
+            'LOG_LEVEL=error',
             'DB_CONNECTION=mysql',
             'DB_HOST='.$this->envSafe($form['db_host']),
             'DB_PORT='.$this->envSafe($form['db_port']),
             'DB_DATABASE='.$this->envSafe($form['db_database']),
             'DB_USERNAME='.$this->envSafe($form['db_username']),
             'DB_PASSWORD='.$this->envSafe($form['db_password']),
+            'SESSION_DRIVER=file',
+            'SESSION_LIFETIME=120',
+            'SESSION_ENCRYPT=true',
+            'SESSION_PATH=/',
+            'SESSION_DOMAIN=null',
+            'SESSION_SECURE_COOKIE=true',
+            'BROADCAST_CONNECTION=log',
+            'FILESYSTEM_DISK=public',
+            'QUEUE_CONNECTION=sync',
+            'CACHE_STORE=file',
             'MAIL_MAILER=log',
-            'LOG_CHANNEL=single',
+            'MAIL_FROM_ADDRESS="hello@example.com"',
+            'MAIL_FROM_NAME="'.$this->envSafe($form['app_name']).'"',
+            'SLACK_WEBHOOK_URL=',
+            'TURNSTILE_SITE_KEY=',
+            'TURNSTILE_SECRET_KEY=',
+            'SEED_ADMIN_NAME='.$this->envSafe($form['admin_name']),
+            'SEED_ADMIN_EMAIL='.$this->envSafe($form['admin_email']),
         ];
 
         // ---- 1. Test the database connection (in-process config only) ----
@@ -164,6 +180,17 @@ class InstallController extends Controller
             'app.key' => $appKey, // the generated key, in-process only
         ]);
 
+        // Seeders read SEED_ADMIN_* from the environment — pass the admin
+        // account from the form (the password is NOT persisted to .env).
+        foreach ([
+            'SEED_ADMIN_NAME' => $form['admin_name'],
+            'SEED_ADMIN_EMAIL' => $form['admin_email'],
+            'SEED_ADMIN_PASSWORD' => $form['admin_password'],
+        ] as $key => $value) {
+            $_ENV[$key] = $_SERVER[$key] = $value;
+            putenv($key.'='.$value);
+        }
+
         try {
             $exit = Artisan::call('migrate', ['--force' => true]);
             if ($exit !== 0) {
@@ -177,6 +204,19 @@ class InstallController extends Controller
                 return $this->renderForm($request, $form, new MessageBag([
                     'db_database' => ['Seeding failed: '.trim(Artisan::output())],
                 ]));
+            }
+
+            // Make certain the dashboard admin matches the form credentials
+            // (the hashed cast handles hashing), and remove the seeder's
+            // fallback account so no default-credential login survives.
+            $admin = User::query()->firstOrNew(['email' => $form['admin_email']]);
+            $admin->name = $form['admin_name'];
+            $admin->password = $form['admin_password'];
+            $admin->email_verified_at = now();
+            $admin->save();
+
+            if ($form['admin_email'] !== 'admin@example.com') {
+                User::query()->where('email', 'admin@example.com')->delete();
             }
         } catch (Throwable $e) {
             return $this->renderForm($request, $form, new MessageBag([
