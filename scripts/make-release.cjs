@@ -62,7 +62,16 @@ const runtimeDirs = [
 
 const skip = (src) => {
     const rel = path.relative(root, src).split(path.sep).join('/');
-    return !runtimeDirs.some((dir) => rel === dir || rel.startsWith(dir + '/'));
+    if (runtimeDirs.some((dir) => rel === dir || rel.startsWith(dir + '/'))) {
+        return false;
+    }
+    // Symlinks/junctions cannot be recreated on Windows without elevation,
+    // so they are skipped and replaced with real directories where needed.
+    try {
+        return !fs.lstatSync(src).isSymbolicLink();
+    } catch {
+        return false;
+    }
 };
 
 // 1. Application core -> laravel-app/
@@ -95,10 +104,29 @@ for (const dir of runtimeDirs) {
 const publicDir = path.join(root, 'public');
 for (const entry of fs.readdirSync(publicDir)) {
     if (entry === 'hot') continue;
-    fs.cpSync(path.join(publicDir, entry), path.join(stage, entry), { recursive: true });
+    const from = path.join(publicDir, entry);
+    if (fs.lstatSync(from).isSymbolicLink()) {
+        // Typically the local "php artisan storage:link" symlink. Uploads are
+        // written to a real public/storage directory at runtime, so create
+        // that directory instead of copying the link.
+        if (entry === 'storage') {
+            fs.mkdirSync(path.join(stage, entry), { recursive: true });
+        }
+        continue;
+    }
+    fs.cpSync(from, path.join(stage, entry), { recursive: true });
 }
 
-// 3. Front controller: point the requires into laravel-app/ and tell Laravel
+// 3. Ship existing dashboard uploads to where the server serves them from.
+const uploadsDir = path.join(root, 'storage', 'app', 'public');
+if (fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(path.join(stage, 'storage'), { recursive: true });
+    for (const entry of fs.readdirSync(uploadsDir)) {
+        fs.cpSync(path.join(uploadsDir, entry), path.join(stage, 'storage', entry), { recursive: true });
+    }
+}
+
+// 4. Front controller: point the requires into laravel-app/ and tell Laravel
 //    that this folder is the public path.
 let index = fs.readFileSync(path.join(publicDir, 'index.php'), 'utf8');
 index = index.split("__DIR__.'/../").join("__DIR__.'/laravel-app/");
@@ -113,7 +141,7 @@ index = index.replace(
 );
 fs.writeFileSync(path.join(stage, 'index.php'), index);
 
-// 4. Deployment guide alongside the app for reference on the server.
+// 5. Deployment guide alongside the app for reference on the server.
 fs.cpSync(path.join(root, 'DEPLOY.md'), path.join(stage, 'DEPLOY.md'));
 
 // ---------------------------------------------------------------------------
