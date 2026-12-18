@@ -8,6 +8,17 @@ use Throwable;
 
 class TurnstileVerifier
 {
+    private ?string $lastFailure = null;
+
+    /**
+     * Machine-readable reason of the last failed verification:
+     * no-token | unreachable | rejected:<error-codes> | siteverify-http-<status>
+     */
+    public function lastFailure(): ?string
+    {
+        return $this->lastFailure;
+    }
+
     /**
      * Determine whether Cloudflare Turnstile verification is enabled.
      */
@@ -25,11 +36,15 @@ class TurnstileVerifier
      */
     public function verify(?string $token, ?string $ipAddress = null): bool
     {
+        $this->lastFailure = null;
+
         if (! $this->isEnabled()) {
             return true;
         }
 
         if (! is_string($token) || trim($token) === '') {
+            $this->lastFailure = 'no-token';
+
             return false;
         }
 
@@ -51,15 +66,24 @@ class TurnstileVerifier
                 Log::warning('Cloudflare Turnstile verification HTTP failure.', [
                     'status' => $response->status(),
                 ]);
+                $this->lastFailure = 'siteverify-http-'.$response->status();
 
                 return false;
             }
 
-            return (bool) $response->json('success', false);
+            $ok = (bool) $response->json('success', false);
+            if (! $ok) {
+                $codes = implode(',', array_map('strval', (array) $response->json('error-codes', [])));
+                Log::warning('Cloudflare Turnstile rejected the token.', ['error_codes' => $codes]);
+                $this->lastFailure = $codes !== '' ? 'rejected:'.$codes : 'rejected';
+            }
+
+            return $ok;
         } catch (Throwable $exception) {
             Log::warning('Cloudflare Turnstile verification threw an exception.', [
                 'message' => $exception->getMessage(),
             ]);
+            $this->lastFailure = 'unreachable';
 
             return false;
         }

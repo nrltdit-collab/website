@@ -17,17 +17,33 @@ class FormSubmissionController extends Controller
     ) {}
 
     /**
+     * Turnstile rejection with a reason the site owner can act on.
+     */
+    private function turnstileRejected(): JsonResponse
+    {
+        $reason = (string) $this->turnstileVerifier->lastFailure();
+        $message = match (true) {
+            $reason === 'no-token' => 'Please complete the Cloudflare Turnstile check and try again.',
+            $reason === 'unreachable' => 'The security check could not reach Cloudflare. Please try again in a moment.',
+            str_starts_with($reason, 'rejected:') => 'Cloudflare rejected the security check (code: '.substr($reason, 9).'). Site owner: make sure this exact domain is listed in the Turnstile widget and the secret key matches the site key.',
+            default => 'Security verification failed. Please try again.',
+        };
+
+        return response()->json([
+            'message' => $message,
+            'errors' => [
+                'cf-turnstile-response' => [$message],
+            ],
+        ], 422);
+    }
+
+    /**
      * Store a 60-second eligibility check submission and notify Slack.
      */
     public function storePreQualification(Request $request): JsonResponse
     {
         if (! $this->turnstileVerifier->verify($request->input('cf-turnstile-response'), $request->ip())) {
-            return response()->json([
-                'message' => 'Security verification failed. Please complete the Cloudflare Turnstile check and try again.',
-                'errors' => [
-                    'cf-turnstile-response' => ['Security verification failed. Please try again.'],
-                ],
-            ], 422);
+            return $this->turnstileRejected();
         }
 
         $validated = $request->validate([
@@ -68,12 +84,7 @@ class FormSubmissionController extends Controller
     public function storeContact(Request $request): JsonResponse
     {
         if (! $this->turnstileVerifier->verify($request->input('cf-turnstile-response'), $request->ip())) {
-            return response()->json([
-                'message' => 'Security verification failed. Please complete the Cloudflare Turnstile check and try again.',
-                'errors' => [
-                    'cf-turnstile-response' => ['Security verification failed. Please try again.'],
-                ],
-            ], 422);
+            return $this->turnstileRejected();
         }
 
         $validated = $request->validate([
