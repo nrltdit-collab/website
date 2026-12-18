@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Spatie\ResponseCache\Facades\ResponseCache;
 
 class SettingsController extends Controller
 {
@@ -15,9 +17,35 @@ class SettingsController extends Controller
      */
     public function edit(): View
     {
+        $sitemap = public_path('sitemap.xml');
+
         return view('dashboard.settings', [
             'schema' => Setting::schema(),
+            'appUrl' => rtrim((string) config('app.url'), '/'),
+            'sitemapUpdatedAt' => is_file($sitemap) ? date('Y-m-d H:i', (int) filemtime($sitemap)) : null,
         ]);
+    }
+
+    /**
+     * Clear every server-side cache: response cache, app cache, view cache.
+     */
+    public function clearCache(): RedirectResponse
+    {
+        ResponseCache::clear();
+        Artisan::call('cache:clear');
+        Artisan::call('view:clear');
+
+        return redirect()->route('settings.edit')->with('status', 'cache-cleared');
+    }
+
+    /**
+     * Rebuild public/sitemap.xml from the configured APP_URL.
+     */
+    public function updateSitemap(): RedirectResponse
+    {
+        Artisan::call('sitemap:generate');
+
+        return redirect()->route('settings.edit')->with('status', 'sitemap-updated');
     }
 
     /**

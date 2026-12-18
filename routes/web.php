@@ -51,6 +51,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/settings', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::get('/dashboard/settings/{group}', [SettingsController::class, 'show'])->name('settings.group');
     Route::post('/dashboard/settings', [SettingsController::class, 'update'])->name('settings.update');
+    Route::post('/dashboard/settings/clear-cache', [SettingsController::class, 'clearCache'])->name('settings.clear-cache');
+    Route::post('/dashboard/settings/update-sitemap', [SettingsController::class, 'updateSitemap'])->name('settings.update-sitemap');
 
     Route::get('/dashboard/funding-options', [\App\Http\Controllers\FundingOptionController::class, 'index'])->name('funding-options.index');
     Route::get('/dashboard/funding-options/create', [\App\Http\Controllers\FundingOptionController::class, 'create'])->name('funding-options.create');
