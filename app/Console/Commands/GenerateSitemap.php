@@ -6,6 +6,7 @@ use App\Models\BlogPost;
 use App\Models\FundingOption;
 use App\Models\Industry;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\URL;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
@@ -30,6 +31,11 @@ class GenerateSitemap extends Command
      */
     public function handle(): int
     {
+        // Anchor every generated URL to APP_URL. Without this, running the
+        // command while browsing on a local address writes a localhost
+        // sitemap — which then ships to production.
+        URL::forceRootUrl(rtrim((string) config('app.url'), '/'));
+
         $sitemap = Sitemap::create();
 
         $sitemap->add(
