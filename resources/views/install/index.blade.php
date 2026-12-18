@@ -56,7 +56,7 @@
     </table>
   </div>
 
-  <form method="POST" action="/install">
+  <form method="POST" action="{{ url('/install') }}">
     <input type="hidden" name="install_token" value="{{ $token }}">
 
     <div class="card">

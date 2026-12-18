@@ -15,25 +15,31 @@ npm run build
 node scripts/make-release.cjs
 ```
 
-This produces `release/fundcms-deploy.tar.gz` containing the application,
-`vendor/`, and the built front-end assets. Your local `.env` is **not**
-included — the installer creates it on the server.
+This produces `release/fundcms-deploy.tar.gz`. The archive is laid out for
+shared hosting: its contents are already a complete web root (front
+`index.php` + `.htaccess` + assets) with the application in `laravel-app/`.
+Your local `.env` is **not** included — the installer creates it on the server.
 
 ## 2. Upload and extract
 
-1. cPanel → *File Manager* → upload `fundcms-deploy.tar.gz`.
-2. Extract it into a folder **outside** `public_html`, e.g. `~/apps/fundcms`
-   (or `~/public_html/fundcms` if you prefer — the folder just must not be
-   the web root itself).
-3. Point the domain's document root at the `public` folder of the app:
-   cPanel → *Domains* → set *Document Root* to e.g. `/home/USER/apps/fundcms/public`.
-4. Make sure `storage/` and `bootstrap/cache/` are writable (755 usually works).
+1. cPanel → *File Manager* → go to `public_html` (or the folder your domain
+   serves — an addon domain usually has its own folder like
+   `public_html/yourdomain.com`).
+2. Upload `fundcms-deploy.tar.gz` **there** and extract it. The folder should
+   end up containing `index.php`, `.htaccess`, `build/`, `images/`,
+   `laravel-app/`, and so on directly — not a single wrapper folder.
+3. Make sure `laravel-app/storage/` and `laravel-app/bootstrap/cache/` are
+   writable (755 usually works).
+
+No Document Root changes are needed: whatever folder you extracted into is
+the web root.
 
 ## 3. Run the installer
 
 Open `https://yourdomain.com/install` and fill in:
 
-- the final **https** site URL,
+- the final **https** site URL (include a subdirectory if you extracted into
+  one, e.g. `https://yourdomain.com/fundcms`),
 - the cPanel database credentials,
 - the dashboard administrator account (email + password, min 10 characters).
 
@@ -48,22 +54,31 @@ admin user, and then **locks itself** — `/install` returns 404 afterwards.
 - *Always Use HTTPS*: On.
 - Do **not** enable "Cache Everything" page rules for HTML — the application
   has its own page cache and Cloudflare HTML caching will serve stale pages.
-- Optional: Security → create a WAF rule to block `/install`.
 
 ## 5. Verify
 
 - `https://yourdomain.com/up` returns 200.
 - `https://yourdomain.com/login` — sign in with the admin account from step 3.
 - `https://yourdomain.com/sitemap.xml` (generate with `php artisan sitemap:generate`
-  if it is missing — cPanel *Terminal* or locally against the production DB).
+  from cPanel *Terminal* inside `laravel-app/` if it is missing).
 
 ## Security notes
 
-- The installer refuses to run twice (it writes `storage/installed.lock` and
-  also detects a configured `.env`).
-- `.env` is outside the web root and Apache rules in `public/.htaccess` deny
+- The installer refuses to run twice (it writes `laravel-app/storage/installed.lock`
+  and also detects a configured `.env`).
+- `.env` lives in `laravel-app/`, outside the web root, and `.htaccess` denies
   dotfiles as a second line of defense.
 - All `/dashboard` routes require login; public forms are CSRF-protected,
   honeypot-filtered, and rate-limited.
 - Security headers (HSTS in production, X-Frame-Options, nosniff,
   Referrer-Policy, Permissions-Policy) are applied by middleware.
+- Dashboard uploads are stored under `public/storage/` in the web root — no
+  `php artisan storage:link` step is needed.
+
+## Troubleshooting
+
+**"Not Found — The requested URL was not found on this server." on /install**
+That is Apache's 404, meaning the request never reached the application. The
+archive contents are not where the domain is looking. In File Manager, the
+folder the domain serves must directly contain `index.php` and `laravel-app/`.
+Re-extract the archive there (or move the extracted files up one level).

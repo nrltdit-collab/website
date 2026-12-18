@@ -2,9 +2,17 @@
 //
 //   node scripts/make-release.cjs
 //
-// Produces release/fundcms-deploy.tar.gz containing everything the server
-// needs (app code, vendor/, built assets, database migrations/seeders) and
-// excluding local-only files (.git, node_modules, .env, tests, logs).
+// Produces release/fundcms-deploy.tar.gz in a shared-hosting-ready layout:
+//
+//   index.php        <- front controller (points into laravel-app/, public
+//                       path = this folder, so no Document Root changes)
+//   .htaccess        <- Laravel rewrite rules + caching + dotfile protection
+//   build/, images/  <- the front-end assets from public/
+//   laravel-app/     <- application core (app, bootstrap, config, database,
+//                       resources, routes, storage, vendor)
+//
+// Extract the archive's CONTENTS into public_html (or any folder the domain
+// serves) and open https://yourdomain/install — nothing else to configure.
 //
 // Run these first:
 //   composer install --no-dev --optimize-autoloader
@@ -15,6 +23,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const releaseDir = path.join(root, 'release');
+const stage = path.join(releaseDir, 'stage');
 const archive = path.join(releaseDir, 'fundcms-deploy.tar.gz');
 
 function fail(message) {
@@ -34,30 +43,87 @@ if (fs.existsSync(path.join(root, '.env'))) {
     console.log('note: .env is excluded from the archive (the installer creates it on the server).');
 }
 
+// ---------------------------------------------------------------------------
+// Stage the deployment layout
+// ---------------------------------------------------------------------------
+fs.rmSync(stage, { recursive: true, force: true });
+const appDir = path.join(stage, 'laravel-app');
+fs.mkdirSync(appDir, { recursive: true });
+
+// Runtime-generated directories must not travel with local junk; they are
+// recreated empty so the server has them from the start.
+const runtimeDirs = [
+    'storage/logs',
+    'storage/framework/cache',
+    'storage/framework/sessions',
+    'storage/framework/views',
+    'bootstrap/cache',
+];
+
+const skip = (src) => {
+    const rel = path.relative(root, src).split(path.sep).join('/');
+    return !runtimeDirs.some((dir) => rel === dir || rel.startsWith(dir + '/'));
+};
+
+// 1. Application core -> laravel-app/
+for (const entry of [
+    'app',
+    'bootstrap',
+    'config',
+    'database',
+    'resources',
+    'routes',
+    'storage',
+    'vendor',
+    'artisan',
+    'composer.json',
+    'composer.lock',
+    '.env.example',
+]) {
+    const from = path.join(root, entry);
+    if (!fs.existsSync(from)) {
+        fail(entry + ' is missing from the project root.');
+    }
+    fs.cpSync(from, path.join(appDir, entry), { recursive: true, filter: skip });
+}
+
+for (const dir of runtimeDirs) {
+    fs.mkdirSync(path.join(appDir, dir.split('/').join(path.sep)), { recursive: true });
+}
+
+// 2. Web root -> archive root (everything from public/, minus the dev marker)
+const publicDir = path.join(root, 'public');
+for (const entry of fs.readdirSync(publicDir)) {
+    if (entry === 'hot') continue;
+    fs.cpSync(path.join(publicDir, entry), path.join(stage, entry), { recursive: true });
+}
+
+// 3. Front controller: point the requires into laravel-app/ and tell Laravel
+//    that this folder is the public path.
+let index = fs.readFileSync(path.join(publicDir, 'index.php'), 'utf8');
+index = index.split("__DIR__.'/../").join("__DIR__.'/laravel-app/");
+
+const bootLine = "$app = require_once __DIR__.'/laravel-app/bootstrap/app.php';";
+if (!index.includes(bootLine)) {
+    fail('public/index.php has unexpected contents; update scripts/make-release.cjs.');
+}
+index = index.replace(
+    bootLine,
+    bootLine + "\n\n// Shared-hosting layout: this folder is the web root.\n$app->usePublicPath(__DIR__);",
+);
+fs.writeFileSync(path.join(stage, 'index.php'), index);
+
+// 4. Deployment guide alongside the app for reference on the server.
+fs.cpSync(path.join(root, 'DEPLOY.md'), path.join(stage, 'DEPLOY.md'));
+
+// ---------------------------------------------------------------------------
+// Archive
+// ---------------------------------------------------------------------------
 fs.mkdirSync(releaseDir, { recursive: true });
 fs.rmSync(archive, { force: true });
 
-const excludes = [
-    '--exclude=.git',
-    '--exclude=.claude',
-    '--exclude=.env',
-    '--exclude=node_modules',
-    '--exclude=release',
-    '--exclude=tests',
-    '--exclude=.github',
-    '--exclude=public/hot',
-    '--exclude=storage/installed.lock',
-    '--exclude=storage/install-token',
-    '--exclude=storage/logs',
-    '--exclude=storage/framework/cache',
-    '--exclude=storage/framework/sessions',
-    '--exclude=storage/framework/views',
-    '--exclude=.DS_Store',
-    '--exclude=*.log',
-];
-
 try {
-    execFileSync('tar', ['-a', '-cf', archive, ...excludes, '.'], { cwd: root, stdio: 'inherit' });
+    execFileSync('tar', ['-a', '-cf', archive, '-C', stage, '.'], { cwd: root, stdio: 'inherit' });
 } catch {
     fail('tar failed. On Windows 10+ tar is built in; otherwise install a tar-compatible tool.');
 }
@@ -65,4 +131,4 @@ try {
 const sizeMb = fs.statSync(archive).size / (1024 * 1024);
 console.log('');
 console.log('Release archive: ' + path.relative(root, archive) + ' (' + sizeMb.toFixed(1) + ' MB)');
-console.log('Upload it to the server, extract it, then open https://yourdomain/install');
+console.log('Extract its CONTENTS into public_html, then open https://yourdomain/install');
