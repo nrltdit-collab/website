@@ -82,3 +82,18 @@ That is Apache's 404, meaning the request never reached the application. The
 archive contents are not where the domain is looking. In File Manager, the
 folder the domain serves must directly contain `index.php` and `laravel-app/`.
 Re-extract the archive there (or move the extracted files up one level).
+
+**Cannot log in to /login (password rejected)**
+
+1. In File Manager create an **empty file** named `reset-admin` inside
+   `laravel-app/storage/`.
+2. Open `https://yourdomain.com/install` — it now shows a *Reset admin
+   password* form instead of 404.
+3. Enter the dashboard email and a new password. The recovery file is removed
+   automatically (and the mode expires by itself after 24 hours).
+
+**Where are the logs?**
+`laravel-app/storage/logs/laravel.log` is created only when something is
+actually logged — on a healthy site it may not exist at all. The *Forgot
+password* flow emails through the `log` mailer, so its reset link (if you use
+that flow) lands in that file once it exists.

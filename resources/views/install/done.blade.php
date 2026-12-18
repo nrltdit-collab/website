@@ -30,6 +30,7 @@
     <h2>Next steps</h2>
     <ul>
       <li>Sign in at <a href="{{ $appUrl }}/login">{{ $appUrl }}/login</a> with <strong>{{ $adminEmail }}</strong> and the password you set.</li>
+      <li>If login ever rejects the password: create an empty file <code>laravel-app/storage/reset-admin</code> in File Manager, open <code>/install</code>, and set a new password — the file removes itself afterwards.</li>
       <li>Check the public site at <a href="{{ $appUrl }}">{{ $appUrl }}</a>.</li>
       <li>If you use Cloudflare, set SSL mode to <strong>Full (strict)</strong> and leave HTML caching off (the site handles its own page cache).</li>
     </ul>

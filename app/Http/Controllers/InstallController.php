@@ -31,6 +31,15 @@ class InstallController extends Controller
         }
 
         if ($this->alreadyInstalled()) {
+            if ($this->inRecoveryMode()) {
+                return response()->view('install.reset', [
+                    'token' => $this->token(),
+                    'errors' => new MessageBag(),
+                    'form' => ['email' => ''],
+                    'success' => false,
+                ]);
+            }
+
             abort(404);
         }
 
@@ -65,6 +74,10 @@ class InstallController extends Controller
         }
 
         if ($this->alreadyInstalled()) {
+            if ($this->inRecoveryMode() && $request->input('mode') === 'reset-admin') {
+                return $this->handlePasswordReset($request);
+            }
+
             abort(404);
         }
 
@@ -216,6 +229,14 @@ class InstallController extends Controller
             $admin->email_verified_at = now();
             $admin->save();
 
+            // Self-check: prove the stored hash really matches the form
+            // password before declaring success.
+            if (! Hash::check($form['admin_password'], (string) $admin->password)) {
+                return $this->renderForm($request, $form, new MessageBag([
+                    'db_database' => ['The admin password could not be stored reliably. Please submit again.'],
+                ]));
+            }
+
             if ($form['admin_email'] !== 'admin@example.com') {
                 User::query()->where('email', 'admin@example.com')->delete();
             }
@@ -254,6 +275,72 @@ class InstallController extends Controller
         return response()->view('install.done', [
             'appUrl' => rtrim($form['app_url'], '/'),
             'adminEmail' => $form['admin_email'],
+        ]);
+    }
+
+    /**
+     * Recovery mode: when the file storage/reset-admin exists (created via
+     * File Manager), /install shows a password reset form instead of 404.
+     * Self-expiring: the flag is ignored after 24 hours and removed after a
+     * successful reset — no email or artisan access needed.
+     */
+    private function inRecoveryMode(): bool
+    {
+        $path = storage_path('reset-admin');
+
+        return is_file($path) && (time() - (int) filemtime($path)) < 86400;
+    }
+
+    private function handlePasswordReset(Request $request)
+    {
+        if ($this->tooManyHits('reset', 5)) {
+            return response('Too Many Attempts', 429);
+        }
+
+        $expected = (string) @file_get_contents(storage_path('install-token'));
+        if ($expected === '' || ! hash_equals($expected, (string) $request->input('install_token'))) {
+            abort(419, 'Invalid or expired token. Reload the page.');
+        }
+
+        $email = (string) $request->input('email');
+
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email|max:190',
+            'password' => 'required|string|min:'.self::MIN_PASSWORD.'|confirmed',
+        ], [
+            'password.confirmed' => 'The password confirmation does not match.',
+            'password.min' => 'The password must be at least '.self::MIN_PASSWORD.' characters.',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->renderReset($email, $validator->errors(), false);
+        }
+
+        $user = User::query()->where('email', $email)->first();
+        if ($user === null) {
+            return $this->renderReset($email, new MessageBag(['email' => ['No dashboard account exists with that email.']]), false);
+        }
+
+        $user->password = (string) $request->input('password');
+        $user->save();
+
+        if (! Hash::check((string) $request->input('password'), (string) $user->password)) {
+            return $this->renderReset($email, new MessageBag(['password' => ['The password could not be stored reliably. Please try again.']]), false);
+        }
+
+        @unlink(storage_path('reset-admin'));
+        @unlink(storage_path('install-token'));
+
+        return $this->renderReset($email, new MessageBag(), true);
+    }
+
+    private function renderReset(string $email, MessageBag $errors, bool $success)
+    {
+        return response()->view('install.reset', [
+            'token' => $success ? '' : $this->token(),
+            'errors' => $errors,
+            'form' => ['email' => $email],
+            'success' => $success,
         ]);
     }
 
