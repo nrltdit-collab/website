@@ -37,7 +37,7 @@ class InstallController extends Controller
         return response()->view('install.index', [
             'token' => $this->token(),
             'checks' => $checks,
-            'ok' => ! in_array(false, array_column($checks, 'ok'), true),
+            'allPassed' => ! in_array(false, array_column($checks, 'ok'), true),
             'errors' => new MessageBag(),
             'form' => [
                 'app_name' => 'FundCMS',
@@ -197,7 +197,7 @@ class InstallController extends Controller
         return response()->view('install.index', [
             'token' => $this->token(),
             'checks' => $checks,
-            'ok' => ! in_array(false, array_column($checks, 'ok'), true),
+            'allPassed' => ! in_array(false, array_column($checks, 'ok'), true),
             'errors' => $errors,
             'form' => $form,
             'phpVersion' => PHP_VERSION,
