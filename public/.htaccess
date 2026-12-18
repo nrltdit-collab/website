@@ -33,3 +33,8 @@
     ExpiresByType image/png "access plus 1 month"
     ExpiresByType image/svg+xml "access plus 1 month"
 </IfModule>
+
+# Never serve dotfiles (.env, .git, ...) even if the deployment root is wrong.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
