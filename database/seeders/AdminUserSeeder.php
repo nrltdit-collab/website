@@ -25,6 +25,7 @@ class AdminUserSeeder extends Seeder
     {
         $email = env('SEED_ADMIN_EMAIL', 'admin@example.com');
         $password = env('SEED_ADMIN_PASSWORD');
+        $password = ($password === '' || $password === null) ? null : $password;
 
         $user = User::query()->firstOrNew(['email' => $email]);
         $isNew = ! $user->exists;
