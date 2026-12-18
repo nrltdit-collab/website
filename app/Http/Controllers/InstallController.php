@@ -216,6 +216,14 @@ class InstallController extends Controller
             $admin->email_verified_at = now();
             $admin->save();
 
+            // Self-check: prove the stored hash really matches the form
+            // password before declaring success.
+            if (! Hash::check($form['admin_password'], (string) $admin->password)) {
+                return $this->renderForm($request, $form, new MessageBag([
+                    'db_database' => ['The admin password could not be stored reliably. Please submit again.'],
+                ]));
+            }
+
             if ($form['admin_email'] !== 'admin@example.com') {
                 User::query()->where('email', 'admin@example.com')->delete();
             }
