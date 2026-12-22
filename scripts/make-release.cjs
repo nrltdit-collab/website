@@ -35,6 +35,13 @@ if (!fs.existsSync(path.join(root, 'vendor', 'autoload.php'))) {
     fail('vendor/ is missing. Run "composer install --no-dev --optimize-autoloader" first.');
 }
 
+if (fs.existsSync(path.join(root, 'vendor', 'phpunit'))) {
+    console.log('');
+    console.log('WARNING: vendor/ contains dev-only packages (phpunit found).');
+    console.log('Run "composer install --no-dev --optimize-autoloader" before building');
+    console.log('the release so test/tooling packages are not shipped to the server.');
+}
+
 if (!fs.existsSync(path.join(root, 'public', 'build', 'manifest.json'))) {
     fail('public/build is missing. Run "npm run build" first.');
 }

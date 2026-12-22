@@ -6,7 +6,6 @@ use App\Models\BlogPost;
 use App\Models\FundingOption;
 use App\Models\Industry;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\URL;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
@@ -33,8 +32,10 @@ class GenerateSitemap extends Command
     {
         // Anchor every generated URL to APP_URL. Without this, running the
         // command while browsing on a local address writes a localhost
-        // sitemap — which then ships to production.
-        URL::forceRootUrl(rtrim((string) config('app.url'), '/'));
+        // sitemap — which then ships to production. (The facade is called
+        // fully-qualified: importing it would collide with Spatie's Url tag,
+        // since PHP class names are case-insensitive.)
+        \Illuminate\Support\Facades\URL::forceRootUrl(rtrim((string) config('app.url'), '/'));
 
         $sitemap = Sitemap::create();
 
